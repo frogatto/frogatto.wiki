@@ -16,6 +16,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
   * {{{ angle(x1, y1, x2, y2) -> int }}}: Returns the angle, from 0°, made by the line described by the two points (x1, y1) and (x2, y2).
   * {{{ angle_delta(a, b) -> int }}}: Given two angles, returns the smallest rotation needed to make a equal to b.
+  * {{{ animate(custom_obj obj, map attr, map options) }}}: Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as {{{ {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null} }}}. Additional easings (as visualised on [[easings.net|easings.net]]) can be found in lib.math. Simple example: {{{animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })}}}
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
   * {{{ asin(x) }}}: Standard arc sine function.
   * {{{ asinh(x) }}}: Standard arc hyperbolic sine function.
