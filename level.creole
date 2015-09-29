@@ -1,26 +1,25 @@
 The {{{level}}} variable can be accessed anywhere, from any object. It returns a variety of values accessible via the dot operator. For example, to get a list of objects in the level, we might ask for {{{level.chars}}}. Here is a list of all the data in level:
-|//name//|//rights//|//contents//|
-|active_chars|r||
+|//name//||//description//|
+|active_chars|r|A list of every active object in the level. An inactive object doesn't have (engine?) events fired on it and doesn't draw to screen.|
 |camera_position|rw|Returns list containing the upper-left corner x/y coordinates of the screen and the width/height of the screen. It may be set to a two-element list containing an x/y pair to instantly snap the camera to a position. Note that, unlike most variables, the value you set it to is different than the value it returns.|
-|chars_immune_from_freeze|w||
+|chars_immune_from_freeze|w|Probably an exemption list for whatever time_freeze does.|
 |chars|r|Contains a list of every object in the level.|
 |cycle|r|An integer value telling how many frames have passed since the level was loaded.|
 |debug_properties|rw|A list of variables of each object to print on-screen, in front of the object. Example: In the debug console, try {{{set(level.debug_properties, ['type', 'x', 'y', 'hitpoints'])}}}.|
-|dimensions|rw||
+|dimensions|rw|A list in the format of xyxy describing the level boundaries.|
 |editor_selection|r|A list containing the currently selected editor objects.|
-|focus|rw||
-|gui|r||
-|id|r||
-|in_dialog|r||
-|in_dialog|w||
-|in_editor|r||
+|focus|rw|??|
+|gui|r|Obsolete. Used to set properties for the engine GUI. Now done in FFL.|
+|id|r|The id of the level. (It's canonical file name.)|
+|in_dialog|rw|true if engine is displaying a speech dialog|
+|in_editor|r|true if engine editor is open|
 |is_paused|r|Returns true if the game is currently paused. Useful in some cases in the editor.|
-|local_player|r|
-|lock_screen|w||
-|num_active|r|
-|num_segments|r||
-|player|r| The player object.|
-|segment_height|r||
-|segment_width|r||
-|time_freeze|rw||
-|zoom|rw||
+|local_player|r|In a multiplayer game, returns the local player. Since multiplayer was removed, however, this variable is equivalent to {{{player}}}.
+|lock_screen|w|Set to lock the level camera somewhere. For fine-grained control, use instead the camera_controller object.|
+|num_active|r|Probably related to arcade mode level segments.|
+|num_segments|r|Probably related to arcade mode level segments.|
+|player|rw|The player object.|
+|segment_height|r|Probably related to arcade mode level segments.|
+|segment_width|r|Probably related to arcade mode level segments.|
+|time_freeze|rw|??|
+|zoom|rw|How zoomed in on the level we are. Default 1. Set to 2 for a double-sized level, and to 0.5 for a half-sized level.|
