@@ -2,13 +2,13 @@ The {{{level}}} variable can be accessed anywhere, from any object. It returns a
 |//name//||//description//|
 |active_chars|r|A list of every active object in the level. An inactive object doesn't have (engine?) events fired on it and doesn't draw to screen.|
 |camera_position|rw|Returns list containing the upper-left corner x/y coordinates of the screen and the width/height of the screen. It may be set to a two-element list containing an x/y pair to instantly snap the camera to a position. Note that, unlike most variables, the value you set it to is different than the value it returns.|
-|chars_immune_from_freeze|w|Probably an exemption list for whatever time_freeze does.|
+|chars_immune_from_freeze|w|Removed in favour of pausing individual objects.|
 |chars|r|Contains a list of every object in the level.|
 |cycle|r|An integer value telling how many frames have passed since the level was loaded.|
 |debug_properties|rw|A list of variables of each object to print on-screen, in front of the object. Example: In the debug console, try {{{set(level.debug_properties, ['type', 'x', 'y', 'hitpoints'])}}}.|
 |dimensions|rw|A list in the format of xyxy describing the level boundaries.|
 |editor_selection|r|A list containing the currently selected editor objects.|
-|focus|rw|??|
+|focus|rw|Set to an object, such as Berd, to have the engine camera look at it.|
 |gui|r|Obsolete. Used to set properties for the engine GUI. Now done in FFL.|
 |id|r|The id of the level. (It's canonical file name.)|
 |in_dialog|rw|true if engine is displaying a speech dialog|
@@ -21,5 +21,5 @@ The {{{level}}} variable can be accessed anywhere, from any object. It returns a
 |player|rw|The player object.|
 |segment_height|r|Probably related to arcade mode level segments.|
 |segment_width|r|Probably related to arcade mode level segments.|
-|time_freeze|rw|??|
+|time_freeze|rw|Removed in favour of pausing individual objects.|
 |zoom|rw|How zoomed in on the level we are. Default 1. Set to 2 for a double-sized level, and to 0.5 for a half-sized level.|
