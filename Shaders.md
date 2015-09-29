@@ -73,3 +73,4 @@ If nothing is drawn on the zorders a global shader is active on, the shader will
 
 ##Passing Values
 Some data, such as the current cycle, is passed in automatically to a shader. For example, `u_anura_cycle` is a uniform floating point value which matches FFL's decimal value `cycle`. _foilage.cfg_ might be a good place to see some of these. For an example of data being passed from FFL to a shader, look at how the `wind_distort` global shader is driven by _wind_distortion_controller.cfg_.
+You can set a shader's uniform values by setting it's key in the `shader.uniform_commands` map. For a simple example of this, check out _shader_example_data.cfg_.
