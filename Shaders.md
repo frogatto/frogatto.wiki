@@ -1,9 +1,9 @@
 This page documents the Frogatto team's rather tenuous grasp of the Anura engine's shaders.
 
 ##Introduction
-Shaders in Anura are written with the GLSL (OpenGL Shading Language), not FFL. (However, values can be passed to a shader by setting keys of `uniform_commands`. See the section titled **Passing Values** for details.) A shader is made of two parts, a vertex shader and a fragment shader. Roughly speaking, the first deals with shape, the other with colour.
+Shaders in Anura are written with the GLSL (OpenGL Shading Language), not FFL. A shader is made of two parts, a vertex shader and a fragment shader. Roughly speaking, the first deals with shape, the other with colour. For details on GLSL, see https://www.opengl.org/registry/doc/GLSLangSpec.Full.1.10.59.pdf.
 
-There are two types of shaders, global shaders and object shaders. Global shaders apply to entire z-orders, while object shaders apply only to their specific object. Due to their more limited scope, object shaders are much faster than global shaders. Object shaders are also easier to organize over a large project.
+We also have two categories of shaders, global shaders and object shaders. Global shaders apply to entire z-orders, while object shaders apply only to their specific object. Due to their more limited scope, object shaders are much faster than global shaders. Object shaders are also easier to organize over a large project.
 
 ##Object Shaders
 To give an object a shader, set the object's `shader` field to a FSON object with the keys `name`, `vertex`, and `fragment`. For example, a do-nothing shader definition from _shader_example_minimal.cfg_:
