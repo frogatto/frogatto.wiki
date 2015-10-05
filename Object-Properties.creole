@@ -46,7 +46,7 @@ These properties are available on all objects.
 |invincible|s|rw|t/f|Can be set to 'true' or 'false'. When true, the object does not take damage or react to a damaging event.||
 |is_human|s|rw|t/f|Is the object controllable by a player? Having more than one is_human object causes Frogatto to start an internet multiplayer game.||
 |is_standing|s|r|t/f|Is the object standing on anything?||
-|is_standing_on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
+|is_standing_ on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
 |jumped_on_by|s|r|name|The name of the object that just landed on this one.||
 |label|s|rw| |An identifying string. Can be set in the editor.||
 |[[level|level]]||r|name|The current level. See it's page for a description of the variables in it.||
@@ -79,7 +79,7 @@ These properties are available on all objects.
 |stood_on_by|o|r| |The name of the thing that is standing on the current object.||
 |tags| | | | |?|
 |time_in_animation|i|r|ticks|How many cycles the object is into the current animation.||
-|time_in_animation_delta|i|rw|ticks|How fast the animation advances. eg, 0 would pause the animation, 1 is the default of playing back one frame per cycle, and a value of 2 would result in double-speed animations. This has no effect on the logic going on inside the object except to change the timing of frame-triggered events. ||
+|time_in_ animation_delta|i|rw|ticks|How fast the animation advances. eg, 0 would pause the animation, 1 is the default of playing back one frame per cycle, and a value of 2 would result in double-speed animations. This has no effect on the logic going on inside the object except to change the timing of frame-triggered events. ||
 |tmp| |rw| |A temporary variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(tmp.variable, 10). These values are _not_ saved.|v|
 |traction|i|r|1000 = 100%|How strongly an object is able to accelerate itself in the x direction (does not affect y) when its feet are touching ground.  Internally, it reduces or increases accel_x proportionally; a value of 500 will reduce an object's acceleration by half.  (Note: {{{traction_in_air}}} and {{{traction_in_water}}} could reasonably be replaced by boolean flags, since any objects that travel between mediums generally change their type upon entering a new medium, which could provide a different numerical value if necessary.)||
 |traction_in_air|i|r|1000 = 100%|Like {{{traction}}}, but affects an object regardless of whether its feet are touching the ground.  Separate from traction, because fliers should always be able to propel themselves anywhere, but walkers should only be able to propel themselves on land.  Not cumulative with {{{traction.}}}||
