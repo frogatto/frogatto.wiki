@@ -16,7 +16,7 @@
 
   * **--music, --no-music** - Enables/disables the background music.  This is a persistent value recorded in the preferences/settings file, and will continue its effect on subsequent launches unless the opposite setting is passed.
 
-  * **--native** - Sets game resolution to the native resolution of the screen, with one game pixel corresponding to one screen pixel, instead of the default double-sized mode where one game pixel is enlarged to a 2x2 square of 4 pixels. This should be set after the window dimensions are set; without setting them, this defaults to the normal 800x600 screen.
+  * **--native** - (Removed.) Sets game resolution to the native resolution of the screen, with one game pixel corresponding to one screen pixel, instead of the default double-sized mode where one game pixel is enlarged to a 2x2 square of 4 pixels. This should be set after the window dimensions are set; without setting them, this defaults to the normal 800x600 screen.
 
   * **--reload-modified-objects** - Reload .cfg files that have changed, regardless of if you are in the editor or not. If an object is instantiated from a class, only the base class will get reloaded - the individual instances will not, but they will have the type_updated event fired on them. (example: {{{on_type_updated: "fire_event('create')"}}})
 
