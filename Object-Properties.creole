@@ -16,6 +16,7 @@ These properties are available on all objects.
 |always_active|b|||Determines whether the object should ever deactivate, to save processing time? An object with always_active set to true will always appear in the level.active_chars list. We use this variable for some important, short-lived objects such as projectile shots, and for some objects whose active_rect is very hard to determine.|t|
 |animation|s|rw|name|What animation the object is currently in. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
 |animation_obj|m|r|current animation|A map containing key/values for the current animation. For example, {{{animation_obj.duration}}} gives the duration a frame is displayed for in the current animation being played.||
+|arg|m|r||A map containing event-specific values. For example; in the mouse_down event, arg has mouse_x and mouse_y.||
 |attached_objects|l|rw|objects|A list containing strings that name any objects attached to this one.||
 |available_animations|l|r|list|A list containing all the animation names available to the object.||
 |back|i|r|px|Returns the {{{x}}} position value. Duplicates {{{front}}}.||
