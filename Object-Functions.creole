@@ -87,6 +87,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ hex_pixel_coords(x,y) -> [x,y] }}}: Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
   * {{{ if(ffl_1, ffl_2[, ffl_3]) }}}: When ffl_1 evaluates to a true value, return (and run) ffl_2. Otherwise, return ffl_3 if it's defined, and null if it's not.
   * {{{ index(list, value) -> index of value in list }}}: Returns the index of the value in the list or -1 if value wasn't found in the list.
+  * {{{ instrument(string name, commands ffl) -> int }}}: Has no effect on the ffl passed in, but prints how long it took to run. (Search for "\nInstrument:" to find the output.)
   * {{{ integer(value) -> int }}}: converts the value to an integer
   * {{{ is_bool(any var) }}} -> Returns true if the variable passed in is {{{true}}} or {{{false}}}.
   * {{{ is_decimal(any var) }}} -> Returns true if the variable passed in is a decimal.
