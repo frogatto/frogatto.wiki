@@ -1,5 +1,7 @@
 An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties of the object and change as the object changes. To change a property yourself, use {{{set(property, value)}}} or {{{add(property, value}}}. For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type, including {{{integer}}}, {{{decimal}}} (six points of precision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
 
+The canonical list of properties may be found at https://github.com/anura-engine/anura/blob/trunk/src/custom_object.inc
+
 == General Properties ==
 This is a table of values available to a custom_obj in the Anura engine.
 === Table Keys ===
