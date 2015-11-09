@@ -28,7 +28,7 @@ Anura has its own pure-functional programming language called the **Frogatto For
 
 ###### Advanced FFL Topics
 * **[FFL Classes](Ffl-classes)** — Lightweight data structures which combine data and related functions
-* **[List-Comprehension](List-Comprehension)** A shortcut for taking a list of items, filtering it down to a subset of them, and running some code on each item.
+* **[List Comprehensions](List-Comprehension)** — A shortcut for taking a list of items, filtering it down to a subset of them, and running some code on each item.
 
 
 #### Anura API Reference
