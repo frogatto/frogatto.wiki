@@ -29,5 +29,5 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 * **Object Functions** — The calls available to an object. This is the core of FFL.
 * **Object Properties** The many values an object has.
 * **[Level Variables](level)** — Values in the level variable.
-* **(FFL Classes)** — How classes work in FFL.
+* **<FFL Classes>** — How classes work in FFL.
 * **[FFL Type System](http://www.frogatto.com/forum/index.php?topic=533.0)** — How variable types work in FFL.
