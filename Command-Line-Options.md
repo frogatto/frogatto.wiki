@@ -2,7 +2,7 @@
 
   * **--config-path="PATH"** - Sets the path to the user configuration area.
 
-  * **--difficulty** - Sets the game to a given difficulty value; i.e. difficulty=0 or difficulty=casual; can use constants from ~/data/difficulty.cfg which map to integers.  Typically used with --level, a later level far into the game, and a cheat code (see frogatto_playable.cfg) to test a later level in the game at a high difficulty level.
+  * **--difficulty** - Sets the game to a given difficulty value; i.e. difficulty=0 or difficulty=casual; can use constants from `~/data/difficulty.cfg` which map to integers.  Typically used with `--level`, a later level far into the game, and a cheat code (see `frogatto_playable.cfg`) to test a later level in the game at a high difficulty level.
 
   * **--fullscreen** - Sets the game to start in fullscreen mode.
 
@@ -39,7 +39,7 @@
 
 ## Diagnostic Options
 
-  * **--debug, --no-debug** - Enables/disables the onscreen display of "debug" output.  We have an onscreen console which can be triggered by debug() commands in FFL (our in-game scripting language), and which can be invoked to type in expressions with control-d.  This option silences the display of this text, or if the display has been disabled by default (as it is on mobile devices), this can turn it back on.
+  * **--debug, --no-debug** - Enables/disables the onscreen display of "debug" output.  We have an onscreen console which can be triggered by `debug()` commands in FFL (our in-game scripting language), and which can be invoked to type in expressions with control-d.  This option silences the display of this text, or if the display has been disabled by default (as it is on mobile devices), this can turn it back on.
 
   * **--fps, --no-fps** - Enables/disables framerate display; displaying framerate by default was something we used to do, but the current default is not to display the FPS indicator, so the latter option is useless at the moment.
 
@@ -57,11 +57,11 @@
   * **--benchmarks=name** - runs just the named benchmark, rather than all of them.
 
   * **--compiled** - Uses precalculated tile patterns and object data, rather than calculating which individual graphics should be used for each tile on startup.  This is used for performance and memory optimization.  Requires that you have an up-to-date set of compiled tile data, which is created by running the game with **--utilities=compile_levels**.
-  * **--max_ffl_recursion=10 - Get a shorter stack trace when recursing to death.
+  * **--max_ffl_recursion=10** - Get a shorter stack trace when recursing to death.
 
   * **--no-compiled** - Disables **--compiled** if the setting defaults to true on a given platform (currently true only on mobile devices), which causes the game to load the regular game data and images instead.
 
-  * **--set-fps=10** - Sets the framerate to 10 frames per second (or whatever value you provide), slowing down the action proportionally.  This is useful for diagnosing the behavior of high-speed animations to make sure things happen in proper sequence.
+  * **--set-fps=10** - Sets the framerate to 10 frames per second (or whatever value you provide), slowing down the action proportionally.  That's right - this does not run the game physics at the same speed with less frequent graphical updates; the game-world actually executes slower.  This is useful for diagnosing high-speed animations (or other behaviors happening within tiny timeframes - such as anything below 100ms), since at normal playback speed, it's often the case that something behaving incorrectly within those short of timeframes will be really inscrutable - it'll look odd, but contrary to expectations, it often doesn't look obviously _wrong/broken_.  I've had a number of high-speed behaviors like this that I've only been able to diagnose and understand when I slowed them down.
 
   * **--show-hitboxes**  - Shows the collision boxes for all of the in-game objects.  Useful for tweaking said collision boxes to line up right with the actual graphics.
 
@@ -73,7 +73,7 @@
 
   * **--notests** -  Normally, our unit tests are run automatically on each launch (although they don't exit the program like in the "--tests" option.  This causes them not to be run at all.
 
-  * **--utility=xx** - Allows you to run any chunk of code defined in an instance of "UTILITY(xx) { ...bunch of code... }" in the existing C++ code.  These are documented below.
+  * **--utility=xx** - Allows you to run any chunk of code defined in an instance of `UTILITY(xx) { ...bunch of code... }` in the existing C++ code.  These are documented below.
 
   * **--level-path="path"** - Sets the folder to look for levels in. Useful for mod writers.
 
@@ -114,5 +114,5 @@ Finally, to actually use the option, you'd run Anura like so: `./anura --some_ar
 
  * **--utility=query** Example syntax: `data/level/ "map(filter(doc.character, value.type = 'ant_black'), add(value.y, -20))"`  This runs an FFL formula against all levels, allowing us to globally modify data; this can access any FSON value, allowing us to apply nearly any modification to all instances of an object, a tileset, or anything.  `doc` represents the current level, and any sub-values there are the same as nested values in the FSON document.
 
-## Note on ~/
-   When we refer to: "~~/", we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the "~~/" folder is the one inside "Contents" called "Resources".
+## Note on `~/`
+   When we refer to: `~/`, we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the `~/` folder is the one inside "Contents" called "Resources".
