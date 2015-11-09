@@ -19,13 +19,16 @@ Frogatto is built on an engine called [Anura](https://github.com/anura-engine/an
 
 #### The FFL Programming Language
 Anura has its own pure-functional programming language called the **Frogatto Formula Language**, or simply, **FFL**.  This is a list of the core engine concepts/features.
-* **[A Gentle Introduction to FFL](https://github.com/frogatto/frogatto/wiki/A-Gentle-Introduction-to-Frogatto-Formula-Language) – a straightforward tutorial
+* **[A Gentle Introduction to FFL](https://github.com/frogatto/frogatto/wiki/A-Gentle-Introduction-to-Frogatto-Formula-Language)** — a straightforward overview of both FFL, and how to wire together a simple test game in Anura
 * **[FFL-FAQ](FFL-FAQ)** — Frequently Asked Questions
 * **[Conditionals](Conditional-Code-Evaluation)** — if/else, switch, and other control-flow statements
+* **[Variables](How-to-make-Variables,-or-what-we-call-"Properties")** — a quick writeup on how to store data
 * **[Data Types](Data-Types)** — how variables, containers, and functions are expressed
-* **[Variables](How-to-make-Variables,-or-what-we-call-"Properties")**
 * **[FFL Type System](http://www.frogatto.com/forum/index.php?topic=533.0)** — How variable types work in FFL
+
+###### Advanced FFL Topics
 * **[FFL Classes](Ffl-classes)** — Lightweight data structures which combine data and related functions
+* **[List-Comprehension](List-Comprehension)** A shortcut for taking a list of items, filtering it down to a subset of them, and running some code on each item.
 
 
 #### Anura API Reference
