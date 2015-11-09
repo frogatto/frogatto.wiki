@@ -9,7 +9,7 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 * **[General FAQ](General-FAQ)** — General questions and known issues of interest to players.
 
 ## For Developers
-Frogatto is built on an engine called [Anura](https://github.com/anura-engine/anura), which provides its own markup language, **FSON**, its own logic language, **FFL**, and comes with its own graphical level-editor.  It even comes with a lightweight, built-in code editor.
+Frogatto is built on an engine called [Anura](https://github.com/anura-engine/anura), which provides its own markup language, **FSON**, its own logic language, **FFL**, and comes with its own graphical level-editor.  It even comes with a lightweight, built-in code editor (accessible from inside the level editor).
 
 #### Overview
 * **[General Game Making Intro](General-Game-Making-Intro)** — So, you want to work in the Frogatto engine? Read this first.
@@ -19,9 +19,14 @@ Frogatto is built on an engine called [Anura](https://github.com/anura-engine/an
 
 #### The FFL Programming Language
 Anura has its own pure-functional programming language called the **Frogatto Formula Language**, or simply, **FFL**.  This is a list of the core engine concepts/features.
-* **[FFL-FAQ](FFL-FAQ)** — Frequently asked questions
-* **[FFL Classes](Ffl-classes)** — How classes work in FFL
+* **[A Gentle Introduction to FFL](https://github.com/frogatto/frogatto/wiki/A-Gentle-Introduction-to-Frogatto-Formula-Language) – a straightforward tutorial
+* **[FFL-FAQ](FFL-FAQ)** — Frequently Asked Questions
+* **[Conditionals](Conditional-Code-Evaluation)** — if/else, switch, and other control-flow statements
+* **[Data Types](Data-Types)** — how variables, containers, and functions are expressed
+* **[Variables](How-to-make-Variables,-or-what-we-call-"Properties")**
 * **[FFL Type System](http://www.frogatto.com/forum/index.php?topic=533.0)** — How variable types work in FFL
+* **[FFL Classes](Ffl-classes)** — Lightweight data structures which combine data and related functions
+
 
 #### Anura API Reference
 When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what context:
