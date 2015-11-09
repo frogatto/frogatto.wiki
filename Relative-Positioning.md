@@ -6,10 +6,12 @@ This is an opt-in feature which is only used when you need it; whether you opt-i
 
 ***
 
-### Ad-hoc solutions
-Prior to having a built-in system to handle Relative Positioning, we would connect objects to each other by manually setting their (absolute) position every frame - we would maintain a reference to the object we wanted to be connected to, and run `on_process="set(x, creator.x)"` every frame.  This was bad in two ways; it was bad because it required a lot of boilerplate code and manual management, but it was also bad because it was a performance hit (since the position was being set by executing an FFL function, rather than being automatically positioned via built-in positioning behavior). 
+### Prior Ad-hoc solutions
+Prior to having a built-in system to handle Relative Positioning, we would connect objects to each other by manually setting their (absolute) position every frame - we would maintain a reference to the object we wanted to be connected to, and run `on_process="set(x, creator.x)"` every frame.  This was bad in two ways; it was bad because it required a lot of boilerplate code and manual management, but it was also bad because it was a performance hit (since the position was being set by executing an FFL function, rather than being automatically positioned via built-in positioning behavior).
 
-One other feature we had was `attached_objects`, which was an early hack we had to connect two objects together - amongst other things it didn't let you alter the position of the connected objects, and furthermore attached objects were removed from regular processing (though they were visible within the game world).  We used it early in development to do a few tricks like having a separate pilot object for our "airplane boss" in Frogatto, or to handle ants coming out of anthills, but it was insufficient for anything more complex.  We needed a better solution, wherein we could customize the offset of the object, and which would handle basic transformations.
+It is worth noting that if some special transformation (like orbiting the parent) needs to be applied to an object's relative positioning, this is still more or less how it's done - via updating `relative_x`/`relative_y` every frame in `on_process`.
+
+One other feature we had was `attached_objects`, which was an early hack we had to connect two objects together - amongst other things it didn't let you alter the position of the connected objects, and furthermore attached objects were removed from regular processing/collision/physics (though they were visible within the game world).  We used it early in development to do a few tricks like having a separate pilot object for our "airplane boss" in Frogatto, or to handle ants coming out of anthills, but it was insufficient for anything more complex.  We needed a better solution, wherein we could customize the offset of the object, and which would handle basic transformations.
 
 
 ### Proper Relative Positioning
