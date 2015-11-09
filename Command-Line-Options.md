@@ -79,7 +79,7 @@
 
   * **--reload-modified-objects** - Watches object files for edits (from an external editor), and immediately reloads them upon being altered.
 
-== Experimental MP Options ==
+## Experimental MP Options
 Frogatto has a functional but unfinished multiplayer system; these set options 
   * **--host** - Sets the game server host address.
 
@@ -95,7 +95,7 @@ This (for example) would cause the variable to default to true, if the user does
 
 Finally, to actually use the option, you'd run Anura like so: `./anura --some_arg_name=false`.
 
-== Developer Utilities ==
+## Developer Utilities
   * **--utility=document_object_functions** - Our FFL scripting language has a collection of functions accessible in it, written in C++.  Each of these has inline documentation written in the C++ code; passing this option **TODO** does something to output this data; I need to determine what.
 
   * **--utility=object_definition** - This option launches our in-game code editor, and opens the script file corresponding to this particular object, allowing you to immediately edit it.  **TODO** this is a complete guess, we need to verify if this is true.
