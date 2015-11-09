@@ -1,17 +1,31 @@
-All objects in frogatto have a position value which is the "absolute position" in terms of level coordinates.  A common desire is to make one object (say, a separate turret object mounted on a tank) follow another object.  Formerly, the only means we had to do this was to use an `on_process="set(x, creator.x)"`, and have a reference to another object we wanted to follow;  on each frame, the 'child' would manually set its absolute postion to match the object that created it.  This is messy, but it's also a performance hit, because it involves interpreting a formula, per each object, every cycle.  If many objects have children, this rapidly adds up.
+**A common desire in sprite-based games is to attach one sprite to another; to make one object appear to be attached to another object**; for example, a turret appearing to be mounted on a tank.  The key rationale behind this, rather than merging the two into one image, is that the two can animate and behave independently, and this can save enormous amounts of labor-intensive animation (in the case of the tank; the turret could be freely rotated, independent of the vehicle). 
 
-We've made a new system to specifically support this, which has better performance, and is cleaner.
+Anura accomplishes this with a tool we call **Relative Positioning**.
+
+This is an opt-in feature which is only used when you need it; whether you opt-in or not, all objects inside Anura also have an absolute position, which is given in level coordinates (a cartesian x/y plane, which goes both negative and positive, and doesn't have any special significance for the origin point besides it happening to be valued `0,0`).  The absolute position gets set and read via the standard positioning variables such as `x`, `y`, `mid_x`, `x2`, etc.
+
+***
+
+### Ad-hoc solutions
+Prior to having a built-in system to handle Relative Positioning, we would connect objects to each other by manually setting their (absolute) position every frame - we would maintain a reference to the object we wanted to be connected to, and run `on_process="set(x, creator.x)"` every frame.  This was bad in two ways; it was bad because it required a lot of boilerplate code and manual management, but it was also bad because it was a performance hit (since the position was being set by executing an FFL function, rather than being automatically positioned via built-in positioning behavior). 
+
+One other feature we had was `attached_objects`, which was an early hack we had to connect two objects together - amongst other things it didn't let you alter the position of the connected objects, and furthermore attached objects were removed from regular processing (though they were visible within the game world).  We used it early in development to do a few tricks like having a separate pilot object for our "airplane boss" in Frogatto, or to handle ants coming out of anthills, but it was insufficient for anything more complex.  We needed a better solution, wherein we could customize the offset of the object, and which would handle basic transformations.
+
+
+### Proper Relative Positioning
+We've made a new system to specifically support Relative Positioning, it has the high performance of (for trivial cases) not requiring any per-frame FFL behavior, and natively handles certain conveniences like flipping around the midpoint when `facing` gets reversed.  (NB: it does not natively handle either rotation, or scaling.  It would be nice to add these down the road, but for the time-being those have to be manually-applied via FFL.)
 
 To make an object automatically follow another, you set the object to have that other as its parent - this will not be set automatically when a different object "spawns" another, it has to be done explicitly.  Once you do this, it will automatically stay that relative distance away from the parent without any further intervention.  A common idiom is to, in the spawn command, add:   `spawn('object_name', x, y, facing, set(parent, me))`  Once this is done, you can set/query the values "relative_x" and "relative_y", which otherwise work exactly like the regular x,y values.
 
-	// For example, from object_tracked_dungeon.cfg, the platform object spawns a sound controller.
-	spawn('sound_source_individual', 0,0, { //since we're parenting, the x and y are ignored
-		parent:me, 
-		relative_x:me.img_w/2-img_w/2, //center the sound source on platform
-		relative_y:me.img_h/2-img_h/2, 
-		sound_file:'ambient/Metal-squeak.ogg',
-	})
-
+```
+// For example, from object_tracked_dungeon.cfg, the platform object spawns a sound controller.
+spawn('sound_source_individual', 0,0, { //since we're parenting, the x and y are ignored
+	parent:me, 
+	relative_x:me.img_w/2-img_w/2, //center the sound source on platform
+	relative_y:me.img_h/2-img_h/2, 
+	sound_file:'ambient/Metal-squeak.ogg',
+})
+```
 
 For certain usages, you need the ability to modify what point the child object is positioned relative to.  For a simple example in game, if frogatto were given a "hat" as a child object, it would look very odd if the hat did not bob along with him in his standing position.  Both different animations, and even individual frames within animations, would need custom offsets.  To do this, you specify what is called a "pivot point".  Pivot points each have a different name, which allows multiple pivot points to be created and tracked.  For example, if one were creating a large creature out of multiple objects, you might have one pivot point for an arm, and a separate pivot point for the head.
 
