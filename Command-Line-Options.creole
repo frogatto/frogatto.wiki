@@ -87,6 +87,14 @@ Frogatto has a functional but unfinished multiplayer system; these set options
 
   * **--utility=hole_punch_test**  **TODO**
 
+== Mod-Specific Options ==
+Any individual module in anura can actually define its own unique options, which can be read inside any object once the game has launched.  You can use this to allow any totally arbitrary variable to be set via the command-line when the game launches.  There are three parts to using this.  First, you need to define what the variables are going to be, within your `module.cfg` file.  You do this by adding:
+`custom_arguments: { some_arg_name: true },`
+
+This (for example) would cause the variable to default to true, if the user doesn't actually specify it on the commandline.  Second, you'll need to write code that actually uses this object - within your module, it's accessible as the following variable: `MODULE_OPTIONS.some_arg_name`.
+
+Finally, to actually use the option, you'd run Anura like so: `./anura --some_arg_name=false`.
+
 == Developer Utilities ==
   * **--utility=document_object_functions** - Our FFL scripting language has a collection of functions accessible in it, written in C++.  Each of these has inline documentation written in the C++ code; passing this option **TODO** does something to output this data; I need to determine what.
 
