@@ -1,24 +1,24 @@
 #summary How to generate our tileset definitions.
 
-==== Introduction ====
+#### Introduction
 
-make-tileset.pl is a perl script which outputs text.  If you're unfamiliar with how to use a unix command and output its result to a file, that's beyond the scope of this tutorial, and you'll need to look up a tutorial on that online (I recommend the excellent book "Think Unix").  It's worth hinting that `perl make-tileset.pl (options) > my_tileset.cfg` is the general usage, but if you're unfamiliar with unix, there's no better time to learn.
+`make-tileset.pl` is a perl script which outputs text.  If you're unfamiliar with how to use a unix command and output its result to a file, that's beyond the scope of this tutorial, and you'll need to look up a tutorial on that online (I recommend the excellent book "Think Unix").  It's worth hinting that `perl make-tileset.pl (options) > my_tileset.cfg` is the general usage, but if you're unfamiliar with unix, there's no better time to learn.
 
-make-tileset.pl was a script we wrote to automate the layout of a "single-tile-pattern"-based tileset that has an image for every combinatorially possible arrangement for a tile type.  This comes out to slightly less than 50 little 16x16 images, IIRC.  Because this is a nice, clean standard, we wrote a script to automatically generate the tileset files for such an arrangement - if you draw all the images, generate a file with the script, and place references to it in editor.cfg, and tiles.cfg, the tiles in the image should then be useable in frogatto.
+`make-tileset.pl` was a script we wrote to automate the layout of a "single-tile-pattern"-based tileset that has an image for every combinatorially possible arrangement for a tile type.  This comes out to slightly less than 50 little 16x16 images, IIRC.  Because this is a nice, clean standard, we wrote a script to automatically generate the tileset files for such an arrangement - if you draw all the images, generate a file with the script, and place references to it in editor.cfg, and tiles.cfg, the tiles in the image should then be useable in frogatto.
 
-==== Autotiling and Frogatto ====
+#### Autotiling and Frogatto
 
 Autotiling is a standard convention for automatically placing visual transitions/borders between tiles of different types in a tile based game.  Rather than having to carefully place dozens of different border tiles in precisely the right arrangements by hand (a painstaking and error prone process), the computer automates the process by pattern matching.  You, the level-maker, simply pick a kind of tile, and the computer will automatically draw in the border tiles for you.
 
-Frogatto is very unusual in that it's entirely built around autotiling.  In our map files, there a no *specific* tile images placed in individual locations, rather, all that is placed at different x,y locations is which *type* of tile will be there.  This is very different from most tile-based videogames, which simply assign every tile or tile transition image a numerical ID, and input those IDs directly into the maps.
+Frogatto is very unusual in that it's entirely built around autotiling.  In our map files, there are no *specific* tile images placed in individual locations, rather, all that is placed at different x,y locations is which *type* of tile will be there.  This is very different from most tile-based videogames, which simply assign every tile or tile transition image a numerical ID, and input those IDs directly into the maps.
 
-==== Other Notes ====
+#### Other Notes
 
 Frogatto leverages regex to do its pattern matching.  Regex (aka "regular expressions") is a programming language used to specify and match patterns of text.  Once again, though, even writing all the regexes to define how certain tiles should arrange is typically "painstaking and error prone", so this is also automated for normal-sized "complete" tile types.  For a conventionally accepted arrangement of graphics in a tile sheet (which can be seen on our grey stones in rocks.png), this script will automatically define all the regexes needed to autotile it.
 
 Frogatto's maps are also done in z-order (depth) layers, positive being nearer.  Tiles with a different z-order will not autotile with each other, they will simply overlap.  The z-order of a given tile is not specified in the tile itself, it is specifed in editor.cfg (which lists which tile types are in the editor's palette).  Setting this causes the editor to place said tile in a given z-order layer.
 
-==== Details ====
+#### Details
 
 The syntax is `<tilename> <base> <image>`
 
