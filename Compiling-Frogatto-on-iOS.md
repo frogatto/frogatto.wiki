@@ -1,4 +1,4 @@
-(work in progress)
+(work in progress - was written around iOS 4.3)
 
 ## Acquiring and Packaging Libraries and Frameworks:
 For undisclosed reasons (likely security) Apple has disable dynamic-library inclusion in an app bundle, as you would do on Mac OS X.  Nor can you link to any system dylibs besides those provided by apple; thus, any libraries need to be either statically linked or need to have their source files directly compiled into the application.  Solutions for each library are a bit different, and are posted as follows:
