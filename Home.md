@@ -1,4 +1,4 @@
-![Frogatto Banner Image](http://www.frogatto.com/images/banner-ad-frogatto-huge.png)
+![Frogatto Banner Image](http://frogatto.github.io/frogatto/images/wiki-banner.png)
 This wiki provides documentation for the latest, in-development version of Frogatto. (There isn't any available for the stable 1.3 version which is currently floating around the net.) If you are looking for the latest stable release, forums, and news, please visit **<http://www.frogatto.com/>**. Enjoy the game!
 
 **[SEARCH ALL DOCUMENTATION](https://www.google.com/cse/publicurl?cx=000115727618772711016:hkzy3hz60xc)**
