@@ -14,13 +14,13 @@ Frogatto is built on an engine called [Anura](https://github.com/anura-engine/an
 #### Overview
 * **[General Game Making Intro](General-Game-Making-Intro)** — So, you want to work in the Frogatto engine? Read this first.
 * **[General Game Making FAQ](General-Game-Making-FAQ)** — How to approach general things like scripting and blitting in frogatto's engine.
-* **[Game Object Programming Guide](Game-Object-Programming-Guide)** — A handy walkthrough on making new objects.
 * **[Developer Utilities](Developer-Utilities)** — Utilities that come with the game and are useful for a variety of purposes.
 
 #### The FFL Programming Language
 Anura has its own pure-functional programming language called the **Frogatto Formula Language**, or simply, **FFL**.  This is a list of the core engine concepts/features.
 * **[A Gentle Introduction to FFL](https://github.com/frogatto/frogatto/wiki/A-Gentle-Introduction-to-Frogatto-Formula-Language)** — a straightforward overview of both FFL, and how to wire together a simple test game in Anura
 * **[FFL-FAQ](FFL-FAQ)** — Frequently Asked Questions
+* **[[Operators]]** — Addition, Subtraction, boolean logic, etc
 * **[Conditionals](Conditional-Code-Evaluation)** — if/else, switch, and other control-flow statements
 * **[Variables](How-to-make-Variables,-or-what-we-call-"Properties")** — a quick writeup on how to store data
 * **[Data Types](Data-Types)** — how variables, containers, and functions are expressed
@@ -38,13 +38,48 @@ When writing code in FFL, you have access to a wide library of engine-supplied f
 * **[Object Properties](Object-Properties)** The many values an object has.
 * **[Level Variables](level)** — Values in the level variable.
 
+#### Anura Data Formats
+* **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
+* **[Using our Tileset Generation Script](MakeTileset)** — a script for auto-generating the predefined single-tile-pattern combinations
+* **[Creating Parallax Backgrounds](Background-Markup)** — How to wire in scrolling, parallax backgrounds
+* **[[Palette-Shifting]]** — Altering game-art by changing its colors programmatically
+
+#### Core Engine Concepts
+* **[Editor](Editor)** — how to use Anura's Level Editor
+* **[Collision Detection and Handling](Collision-Detection-and-Handling)** — implementing behavior that triggers when objects collide with each other or terrain 
+
 #### Miscellaneous Engine Reference
 A collection of various documents describing data formats and so on for different parts of the engine. 
 * **[Audio and Image File Formats](Audio-and-Image-File-Formats)** — What formats (and special rules) our Image and Audio files must conform to.
-* **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
+* **[Command Line Options](Command-Line-Options)** — a list of what Anura responds to
+* **[Repeating Segmented Levels](Creating-Repeating-Arcade-Levels)** — as seen in the 'arcade' segment of Frogatto.
+* **[[Custom-drawing-with-uv-mapping]]** — How to deform sprites from their normal, rectangular shape
 * **[Debugging Utilities](Debugging-Utilities)** — Tools to diagnose why things you're writing aren't working right.
+* **[Developer Utilities](Developer-Utilities)** — The `query` tool, which allows mass-modification of level (or game) data, and a tool to export images of a level's layout for external use.
+* **[[Module-Server-FFL-API]]** — Anura has an online package-manager for game mods; this is the FFL API for it.
+* **[[Relative-Positioning]]** — How to attach one sprite to another, and have it follow the other sprite around automatically.
+* **[Shaders]** — using advanced OpenGL features for graphical effects
+* **[[Stats-System-Developer-Info]]** — using our online usage-statistics tracking
+* **[[Utilities]]** — A collection of command-line utilities to aid development
 
+***
+
+#### Scratchpad
+A bunch of random articles about various various engine features or whatnot that need to be cleaned up and organized into readable, useful documents.  Stuff that's not ready for primetime.
+* [[Adding-Engine-Function-Calls]]
+* [[Attract-Mode]]
+* [[Frame-Blending-Modes]]
+* **[Game Object Programming Guide](Game-Object-Programming-Guide)** — A handy walkthrough on making new objects.
+* [[Gotchas-and-Unstated-Assumptions]]
+* [[Object-Hosted-Vertex-Shaders]]
+* [[Properties-(Object-Variables)]]
+* [[Recipes]]
+* [[Strict-Mode]]
+* [[Style-Guide-for-2014]]
+* [[The-Animate-Function]]
 
 #### Legacy
 Stuff we should probably remove - I'm collecting it here to have a once-over before we delete the pages in question.  These refer to engine features which have been either heavily deprecated, or completely removed, in the latest version of Anura.  Don't use any of the features referenced here, for obvious reasons.
 * **[GUI FML](GUI-FML)** — How to make and edit the heads-up display, such as the coin and health counters.
+* [[FFL-Button-System-Manual]]
+* [[Widgets]]
