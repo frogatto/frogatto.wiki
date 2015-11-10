@@ -11,6 +11,9 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 ## For Developers
 Frogatto is built on an engine called [Anura](https://github.com/anura-engine/anura), which provides its own markup language, **FSON**, its own logic language, **FFL**, and comes with its own graphical level-editor.  It even comes with a lightweight, built-in code editor (accessible from inside the level editor).
 
+##### How to compile and/or get the engine:
+We have compilation tutorials for [Windows[(https://github.com/anura-engine/anura/wiki/Building-On-Windows), [Mac](Compiling-Frogatto-on-Mac-OS-X), [iOS](Compiling-Frogatto-on-iOS), and [Android](Compiling-Frogatto-on-Android).  We also have [pre-built binaries](https://github.com/anura-engine/anura/wiki/Prebuilt-Binaries) for most platforms.
+
 #### Overview
 * **[General Game Making Intro](General-Game-Making-Intro)** — So, you want to work in the Frogatto engine? Read this first.
 * **[General Game Making FAQ](General-Game-Making-FAQ)** — How to approach general things like scripting and blitting in frogatto's engine.
@@ -31,24 +34,25 @@ Anura has its own pure-functional programming language called the **Frogatto For
 * **[List Comprehensions](List-Comprehension)** — A shortcut for taking a list of items, filtering it down to a subset of them, and running some code on each item.
 
 
-#### Anura API Reference
-When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what context:
+#### Engine Reference
+###### FFL API Reference
+When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what contexts:
 * **[Object Events](Object-Events)** — An object's engine-fired events.
 * **[Object Functions](Object-Functions)** — The calls available to an object. This is the core of FFL.
 * **[Object Properties](Object-Properties)** The many values an object has.
 * **[Level Variables](level)** — Values in the level variable.
 
-#### Anura Data Formats
+###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
 * **[Using our Tileset Generation Script](MakeTileset)** — a script for auto-generating the predefined single-tile-pattern combinations
 * **[Creating Parallax Backgrounds](Background-Markup)** — How to wire in scrolling, parallax backgrounds
 * **[[Palette-Shifting]]** — Altering game-art by changing its colors programmatically
 
-#### Core Engine Concepts
+###### Core Engine Concepts
 * **[Editor](Editor)** — how to use Anura's Level Editor
 * **[Collision Detection and Handling](Collision-Detection-and-Handling)** — implementing behavior that triggers when objects collide with each other or terrain 
 
-#### Miscellaneous Engine Reference
+###### Miscellaneous Engine Reference
 A collection of various documents describing data formats and so on for different parts of the engine. 
 * **[Audio and Image File Formats](Audio-and-Image-File-Formats)** — What formats (and special rules) our Image and Audio files must conform to.
 * **[Command Line Options](Command-Line-Options)** — a list of what Anura responds to
@@ -58,7 +62,7 @@ A collection of various documents describing data formats and so on for differen
 * **[Developer Utilities](Developer-Utilities)** — The `query` tool, which allows mass-modification of level (or game) data, and a tool to export images of a level's layout for external use.
 * **[[Module-Server-FFL-API]]** — Anura has an online package-manager for game mods; this is the FFL API for it.
 * **[[Relative-Positioning]]** — How to attach one sprite to another, and have it follow the other sprite around automatically.
-* **[Shaders]** — using advanced OpenGL features for graphical effects
+* **[[Shaders]]** — using advanced OpenGL features for graphical effects
 * **[[Stats-System-Developer-Info]]** — using our online usage-statistics tracking
 * **[[Utilities]]** — A collection of command-line utilities to aid development
 
