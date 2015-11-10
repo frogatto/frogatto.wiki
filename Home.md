@@ -12,7 +12,7 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 Frogatto is built on an engine called [Anura](https://github.com/anura-engine/anura), which provides its own markup language, **FSON**, its own logic language, **FFL**, and comes with its own graphical level-editor.  It even comes with a lightweight, built-in code editor (accessible from inside the level editor).
 
 ##### How to compile and/or get the engine:
-We have compilation tutorials for [Windows[(https://github.com/anura-engine/anura/wiki/Building-On-Windows), [Mac](Compiling-Frogatto-on-Mac-OS-X), [iOS](Compiling-Frogatto-on-iOS), and [Android](Compiling-Frogatto-on-Android).  We also have [pre-built binaries](https://github.com/anura-engine/anura/wiki/Prebuilt-Binaries) for most platforms.
+We have compilation tutorials for [Windows](https://github.com/anura-engine/anura/wiki/Building-On-Windows), [Mac](Compiling-Frogatto-on-Mac-OS-X), [iOS](Compiling-Frogatto-on-iOS), and [Android](Compiling-Frogatto-on-Android).  We also have [pre-built binaries](https://github.com/anura-engine/anura/wiki/Prebuilt-Binaries) for most platforms.
 
 #### Overview
 * **[General Game Making Intro](General-Game-Making-Intro)** — So, you want to work in the Frogatto engine? Read this first.
