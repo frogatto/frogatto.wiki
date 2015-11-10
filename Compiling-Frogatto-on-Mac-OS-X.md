@@ -1,4 +1,5 @@
 (Current as of 10.11 "El Capitan")
+
 Assumes unix knowledge, does **not** assume knowledge of mac programming esoterica.
 
 First, you'll need to <a href="source">download our source tree from git.</a>  Once you have it, it'll have several key folders that need to get put into XCode.  All of the direct resources/etc needed by frogatto are in our source tree, the one category of items that are not provided are our library/framework dependencies.  Instructions on how and where to get these are provided later.
