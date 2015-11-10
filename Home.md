@@ -83,5 +83,4 @@ A bunch of random articles about various various engine features or whatnot that
 #### Legacy
 Stuff we should probably remove - I'm collecting it here to have a once-over before we delete the pages in question.  These refer to engine features which have been either heavily deprecated, or completely removed, in the latest version of Anura.  Don't use any of the features referenced here, for obvious reasons.
 * **[GUI FML](GUI-FML)** — How to make and edit the heads-up display, such as the coin and health counters.
-* [[FFL-Button-System-Manual]]
 * [[Widgets]]
