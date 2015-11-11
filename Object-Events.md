@@ -86,12 +86,32 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 ##### Editor events
-* **`on_editor_added`**: Fired when an object is added, in the editor. 
-* **`on_editor_removed`**: See on_editor_added. 
-* **`on_editor_changed_variable`**: Ran when an editor variable has been changed. This event's effects are non-transitory, unlike most other events. This event is only fired in the editor view.
-* **`on_editor_changing_variable`**: Ran right before an editor variable is changed. See on_editor_changed_variable for more info.
+Before having a live editor, we didn't have any of these events; it complicated things considerably for a worthwhile payoff.
+
+
+###### Setup/Destruction
+Quite a few pieces of code in our objects depend on prior setup, and fully assume that certain things about the object (such as position) will not change.  For a simple example, some objects (which are assumed to be permanent, non-moving scenery) spawn extra objects that appear to be attached to them.  Since they position these just once, during `on_create`, any subsequent movement of the object in the editor would not update the position of the child objects.  What we do to fix this, is we provide a bunch of events that will trigger anytime an object is altered.  Typically, it's a good idea to wrap any of your setup commands for an object into a single property, and call it not only in `on_create`, but also in one of these editor events.
+
+We do actually handle a few trivial cases automatically - if there are child objects spawned by a another object, we automatically destroy them if the user deletes the creator.  As a result of this, there aren't a lot of obvious use-cases for the `on_editor_added`/`…removed` events, but they're included nonetheless if you've got an odd use-case you need to cover.
+
+* **`on_editor_added`**: Fired when you use the "Add Objects..." mouse-driven tool in the editor to click on the level and place a new object.
+* **`on_editor_removed`**: Fired any time you select an object in the editor, and delete it.
 * **`on_level_tiles_refreshed`**: Triggered in the editor, when level tiles and their solidity are recalculated. This should be used by objects that use set_solid() to modify the normal solidity of a level to re-apply whatever changes they want to make. 
-* **`on_type_updated`**: Triggered when an object is reloaded in the live editor or with the command-line option `--reload-modified-objects`. This is useful for instantiated classes, where the reloading of the base class normally does not reload the instantiated class. For example, the grey gazer instantiates the motion_distort class with `construct('motion_distort', {obj:me, squash:false})`. If we wanted the motion distortion to reset to 'no distort' when the base class was reloaded, we could use on_type_updated to do so. 
+* **`on_type_updated`**: Triggered when an object is reloaded in the live editor, or triggered in the regular, non-editor execution of Anura if you've set the command-line option `--reload-modified-objects`. This is useful for instantiated classes, where the reloading of the base class normally does not reload the instantiated class. For example, a monster in Frogatto called `gazer_grey` does some stretch-and-squish animation by attaching a secondary object to itself (a class object called `motion_distort`), which does the animation procedurally by tracking the object's movement and stretching the sprite accordingly.  It instantiates this `motion_distort` class with `construct('motion_distort', {obj:me, squash:false})`. If we wanted the motion distortion to reset to 'no distort' when the base class was reloaded, we could use `on_type_updated` to do so. 
+
+
+###### Changing written-to-disk variables on objects
+Our live editor makes certain very complicated realtime puzzles (regardless of genre) easy to lay out, because you can see the execution of them in realtime, and adjust very complicated timings to match up correctly, rather than having to reboot the whole game and hope that the values you plugged in were correct.  However, this throws a bunch of complications **which an object writer needs to be aware of** into the matter of "How is our editor supposed to draw things?".  In a non-live editor, this is simple; any object that gets moved from point A to point B is destroyed, and a new copy is instantiated at point B (the same holds true for any other settings manually applied to an object).  Whatever new value you change the variable to, is exactly what is displayed.
+
+**This rule goes out the window the moment any "written to disk" value gets changed, by game-execution, to something different than what you would prefer to have written to the disk.**  To illustrate this, we'll consider an example of a platform in a platformer game like Frogatto - for a platform, many puzzles built on it are built around the phase that not just one platform, but several platforms in a group, are set to in their back-and-forth oscillation.  It's very common to write a puzzle where you have to wait for a brief moment when two physically separate platforms move close to each other, to make a difficult jump - to make this possible, it's crucial that these two move out of phase, rather than following each other in sync.
+
+If we drag around an object in the editor, we cannot just "reboot" the object with a time-elapsed value (aka `cycle`) of zero (which would be a wonderfully simple, clean approach), because doing so would destroy this "phase" information.  But at the same time, we're in a bind, because we really do want to be able to update the position of whatever the modder changed whilst editing - if you drag one end of the path downwards so that a horizontal path becomes diagonal, you do want to see that.  You not only want to see the path change, but you want the live position of the object to be in the correct, phase-adjusted position as though it had started with the initial endpoints of the path where they are now.
+
+To accomodate this, we have a distinction between events that will apply temporary, runtime changes to something, and permanent, written-to-disk changes to something.  We rely on first updating the 'live/temporary' value of the object in the `on_editor_changing_variable` event, and then the object is expected to use this new "live/temporary" value, within `on_editor_changed_variable`, to write to disk the final value.  **`set()` commands within these two events therefore have a different meaning - temporary in `…changing…` and permanent/serialized in `…changed…`.**
+
+* **`on_editor_changed_variable`**: Ran after `on_editor_changing_variable`, to allow you to read the new, live value, derive a new on-disk value from it, and write it to disk.
+* **`on_editor_changing_variable`**: Ran prior to `on_editor_changed_variable` to update the live/realtime value of the variable in the editor.
+
 
 
 
