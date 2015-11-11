@@ -1,4 +1,4 @@
-Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler.  Events are easily one of the single most important concepts in frogatto - they, and the [[FFL|A-Gentle-Introduction-to-Frogatto-Formula-Language]] code inside them handle virtually all of the controls and game logic.  Events typically are triggered in one of a few ways; either some game state automatically triggers them (such as two objects colliding, or an object being created), some periodic timer fires an event (such as `on_process`, or `on_timer`), or objects can explicitly fire events at themselves or another object via the `fire_event()` function.  This page documents all the events that objects can receive and when they receive them.  The vast majority of events will only be fired once their target object is active, although there are exceptions to this rule (such as `on_start_level`) - this means most events fired at a sleeping/inactive object will wait in a queue and be executed once the object is activated again.  Typically, "being active" means an object needs to be on-screen, but it's also possible to set flags that make an object always active, or that make objects activate within a wide margin of the screen.
+Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler.  Events are easily one of the single most important concepts in frogatto - they, and the FFL code inside them handle virtually all of the controls and game logic.  Events typically are triggered in one of a few ways; either some game state automatically triggers them (such as two objects colliding, or an object being created), some periodic timer fires an event (such as `on_process`, or `on_timer`), or objects can explicitly fire events at themselves or another object via the `fire_event()` function.  This page documents all the events that objects can receive and when they receive them.  The vast majority of events will only be fired once their target object is active, although there are exceptions to this rule (such as `on_start_level`) - this means most events fired at a sleeping/inactive object will wait in a queue and be executed once the object is activated again.  Typically, "being active" means an object needs to be on-screen, but it's also possible to set flags that make an object always active, or that make objects activate within a wide margin of the screen.
 
 Some events have arguments. In non-strict mode, these are automatically inserted into scope. In strict mode, they are accessed through the `arg` variable. For example, in `on_click`, you could get the position of the mouse with `[arg.mouse_x, arg.mouse_y]`.
 
@@ -8,7 +8,7 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Periodic Events
+#### Periodic Events
 * **`on_process`**: One of the two most-useful events - this is triggered every "cycle" (1/50 of a second), if an object is active.  Unlike the similar `on_draw` event, this will fire even if the game skips frames for performance (that is, when the game starts skipping frames, it only skips drawing - it still calculates object behavior during those skipped frames.  If you have stuff that's _purely_ visual, putting it in `on_draw` would be a manual optimization hint.). 
 * **`on_process`_(xxx)``**: Triggered at the start of an active object's processing cycle if its current animation is '`xxx`' 
 * **`on_timer`**: Triggered at the start of every n processing cycles for an active object. n is given by the object's timer_frequency attribute. 
@@ -17,7 +17,7 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Creation events
+#### Creation events
 * **`on_start_level`**: Triggered when the level starts its first cycle. Triggered for all objects in the level whether they are active or not. Not executed when loading a save. Not executed on spawned objects.  This should generally be avoided for object setup, in favor of on_create, because if for some reason an object is not present on the first cycle of a level (perhaps being spawned a frame late for some reason), it will not receive this event.
 * **`on_create`**: Triggered the cycle an object is created; for objects that are pre-placed on a level this works rather like on_start_level, except without the problematic need to be present on the level's first cycle.  For objects that would be inactive, this will fire, execute its behavior, and then the object will go inactive.  This event is generally ideal for object setup.  This fires both for new levels, and spawning an object, but not for existing objects when loading a save.
 * **`on_first_cycle`**: Differs from on_create in that it fires the moment an object is first _active_.  If an object is on the other side of a level, this will not execute until you walk over and cause the object to activate by it coming on-screen. 
@@ -30,14 +30,14 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Destruction events
+#### Destruction events
 * **`on_die`**: Triggered when an object's hitpoints are reduced to 0 or less, or when die() is called on the object. Not called when an object is removed using remove_object(). 
 * **`on_being_removed`**: Triggered when an object is being removed from the level, not just by death as with on_die.
 
 
 
 
-##### Animation Change Events
+#### Animation Change Events
 * **`on_enter_anim`**: Triggered when the object enters a new animation 
 * **`on_enter`_(xxx)_`anim`**: Triggered when the object enters the animation '`xxx`' 
 * **`on_end_anim`**: Triggered when the object reaches the end of an animation. Only triggered if the object naturally reaches the end of an animation rather than terminating it early. 
@@ -48,7 +48,7 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Collision/Damage Events
+#### Collision/Damage Events
 * **`on_surface_damage`**: Triggered when the object is standing on a tile that causes damage.
 * **`on_collide_object_(xxx)`**: Triggered when the named area (xxx) collides with another area of the same name.
 * **`on_collide_level`**: Triggered when an object's non-solid area collides with part of a tile. 
@@ -64,7 +64,7 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Keyboard/Input Events
+#### Keyboard/Input Events
 * **`on_interact`**: Triggered when the player interacts with the object. 
 
 * **`on_begin_dialog`**: Triggered whenever a dialog begins. 
@@ -74,7 +74,7 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Mouse Events
+#### Mouse Events
 * **`on_mouse_(xxx)`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`. Triggered by mouse buttons being pressed/released or mouse motion over an active object at the mouse location. mouse_x, mouse_y are the current level x and y locations.  mouse_index is a number, most useful in the case of touchscreen devices where every finger touch is a different mouse.  mouse_button is a the mouse button being pressed, left=1, middle=2, right=3, mouse wheel up=4, mouse wheel down=5, 6&7 are side buttons if the mouse supports them. mouse_button is not passed to the on_mouse_move event. Note that all args need to be accessed through the `arg` variable in strict mode, eg, `mouse_index` is referenced by `arg.mouse_index`. 
 * **`on_click`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`. Click event passed to the item at the top of the z-order when items are stacked together.  The order of testing is z-order, then sub-z-order, then the item with the highest midpoint value of the z-order and sub-z-order are the same for multiple items.  See `on_mouse_(xxx)` for a discussion regarding the arguments passed to the handler. 
 * **`on_mouse_(xxx)`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`, `handled`. Triggered by mouse buttons being pressed/released and mouse motion.  The full set of names is on_mouse_up*, on_mouse_down*, on_mouse_move*.  These events are given to *every* object on a level, though the expectation is that the number of objects actually implementing handlers would be small. The arguments to the function are interpreted in the same way as for the `on_mouse_(xxx)` handlers.  The exception being the handled parameter which indicates that there was an active object under the mouse position that got the message first. 
@@ -85,7 +85,7 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 
-##### Editor events
+#### Editor events
 Before having a live editor, we didn't have any of these events; it complicated things considerably for a worthwhile payoff.
 
 
@@ -107,7 +107,7 @@ Our live editor makes certain very complicated realtime puzzles (regardless of g
 
 If we drag around an object in the editor, we cannot just "reboot" the object with a time-elapsed value (aka `cycle`) of zero (which would be a wonderfully simple, clean approach), because doing so would destroy this "phase" information.  But at the same time, we're in a bind, because we really do want to be able to update the position of whatever the modder changed whilst editing - if you drag one end of the path downwards so that a horizontal path becomes diagonal, you do want to see that.  You not only want to see the path change, but you want the live position of the object to be in the correct, phase-adjusted position as though it had started with the initial endpoints of the path where they are now.
 
-To accomodate this, we have a distinction between events that will apply temporary, runtime changes to something, and permanent, written-to-disk changes to something.  We rely on first updating the 'live/temporary' value of the object in the `on_editor_changing_variable` event, and then the object is expected to use this new "live/temporary" value, within `on_editor_changed_variable`, to write to disk the final value.  **`set()` commands within these two events therefore have a different meaning - temporary in `…changing…` and permanent/serialized in `…changed…`.**
+To accomodate this, we have a distinction between events that will apply temporary, runtime changes to something, and permanent, written-to-disk changes to something.  There are two events for this - they both receive a "what would be written to disk" value for the variable, **but the meaning of the `set()` command is different in each of these! It's temporary/runtime in `…changing…` and permanent/serialized in `…changed…`.**  Since the value in the function that handles writing it to disk (`…changed…`) is already "what would be written to disk", you usually don't need to do anything to it - you can just `set()` it (or skip writing this event entirely).  However, within the function to update the runtime appearance (`…changing…`), you'll need to pass it through whatever function you have to get the new value of the variable as a function of time, before setting it.  If you don't have such a thing (if the position of the object is non-deterministic), then you'll need to just live with 'live' positions of the object which may fall out of sync with the actual game if you sufficiently modify the values in the editor.
 
 * **`on_editor_changed_variable`**: Ran after `on_editor_changing_variable`, to allow you to read the new, live value, derive a new on-disk value from it, and write it to disk.
 * **`on_editor_changing_variable`**: Ran prior to `on_editor_changed_variable` to update the live/realtime value of the variable in the editor.
@@ -116,7 +116,7 @@ To accomodate this, we have a distinction between events that will apply tempora
 
 
 
-##### Error-handling Events
+#### Error-handling Events
 * **`on_change_solid_dimensions_fail`**: Args: `collide_with`. Triggered when an attempt is made to change an object's solid dimensions, but this would cause a collision. 
 * **`on_add_object_fail`**: Triggered when an attempt is made to add an object but it can't be added due to there being no room and causing a solid collision. 
 * **`on_change_animation_failure`**: Args: `previous_animation`. Triggered when an attempt is made to change an object's animation but the new animation has different solid area and would cause a collision. 
