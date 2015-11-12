@@ -69,7 +69,7 @@ Water is an engine-level feature of Anura, used heavily in Frogatto that marks o
 * **`on_exit_water`**: Triggered when an active object that was in water exists the water.
 
 ###### Other
-* **`on_interact`**: This is a special event which was built-into the engine for performance reasons, even though for most intents-and-purposes it's just a basic collision-area event.  This will trigger any time the player 'interacts' with an object which has an interact_area specified in one of its animations.  We put this in the engine a long time ago to make it easier to update an old C++ based HUD, with information about whether the player was currently overlapping such an object.  We left it in because it wasn't broken.
+* **`on_interact`**: This is a special event which was built into the engine for performance reasons, even though for most intents-and-purposes it's just a basic collision-area event.  This will trigger any time the player 'interacts' (stands in front of and presses up) with an object which has an interact_area specified in one of its animations (this means the player's interact_area has to be overlapping the other object's interact_area).  We put this in the engine a long time ago to make it easier to update an old C++ based HUD with information about whether the player was currently overlapping such an object.  We left it in because it wasn't broken.
 
 
 
