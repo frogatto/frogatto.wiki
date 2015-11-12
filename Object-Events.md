@@ -1,4 +1,4 @@
-Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler.  Events are easily one of the single most important concepts in frogatto - they, and the FFL code inside them handle virtually all of the controls and game logic.  Events typically are triggered in one of a few ways; either some game state automatically triggers them (such as two objects colliding, or an object being created), some periodic timer fires an event (such as `on_process`, or `on_timer`), or objects can explicitly fire events at themselves or another object via the `fire_event()` function.  This page documents all the events that objects can receive and when they receive them.  The vast majority of events will only be fired once their target object is active, although there are exceptions to this rule (such as `on_start_level`) - this means most events fired at a sleeping/inactive object will wait in a queue and be executed once the object is activated again.  Typically, "being active" means an object needs to be on-screen, but it's also possible to set flags that make an object always active, or that make objects activate within a wide margin of the screen.
+Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler.  Events are easily one of the single most important concepts in frogatto - they, and the [[FFL|A-Gentle-Introduction-to-Frogatto-Formula-Language]] code inside them handle virtually all of the controls and game logic.  Events typically are triggered in one of a few ways; either some game state automatically triggers them (such as two objects colliding, or an object being created), some periodic timer fires an event (such as `on_process`, or `on_timer`), or objects can explicitly fire events at themselves or another object via the `fire_event()` function.  This page documents all the events that objects can receive and when they receive them.  The vast majority of events will only be fired once their target object is active, although there are exceptions to this rule (such as `on_start_level`) - this means most events fired at a sleeping/inactive object will wait in a queue and be executed once the object is activated again.  Typically, "being active" means an object needs to be on-screen, but it's also possible to set flags that make an object always active, or that make objects activate within a wide margin of the screen.
 
 Some events have arguments. In non-strict mode, these are automatically inserted into scope. In strict mode, they are accessed through the `arg` variable. For example, in `on_click`, you could get the position of the mouse with `[arg.mouse_x, arg.mouse_y]`.
 
@@ -49,28 +49,37 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 #### Collision/Damage Events
-* **`on_surface_damage`**: Triggered when the object is standing on a tile that causes damage.
 * **`on_collide_object_(xxx)`**: Triggered when the named area (xxx) collides with another area of the same name.
 * **`on_collide_level`**: Triggered when an object's non-solid area collides with part of a tile. 
 * **`on_collide_head`**: Args: `area`, `collide_with`, `collide_with_area`. Triggered when the top of an object's solid area collides with a solid part of the level or another solid object. 
 * **`on_collide_feet`**: Args: `area`, `collide_with`, `collide_with_area`. Triggered when the bottom of an object's solid area collides with a solid part of the level or another solid object. 
 * **`on_collide_side`**: Args: `area`, `collide_with`, `collide_with_area`. Triggered when the side of an object's solid area collides with a solid part of the level or another solid object. 
-* **`on_collide_damage`**: Args: `surface_damage`. Triggered when an object collides with a tile that does damage. 
-* **`on_stuck`**: Triggered when an object is 'stuck' in a small pit without its feet able to touch the ground. 
-* **`on_jumped_on`**: Args: `jumped_on_by`. Triggered when an object is jumped on by another object. 
+
+
+###### Miscellaneous Collisions 
+* **`on_collide_damage`**: Args: `surface_damage`. Triggered when an object collides with a tile that does damage. **TODO:  why is this present when surface_damage also is?
+
+* **`on_surface_damage`**: A legacy feature in our engine is the ability to flag a tile with a damage value.  The tile has to be solid (this cannot be applied to tiles the player is able to pass through).  When the player's `solid_area` touches one of these, it will trigger this collision.
+* **`on_stuck`**: Triggered when an object is 'stuck' in a small pit without its feet able to touch the ground.  Objects-with-feet in frogatto have a `solid_area` that's essentially an upside-down "isosceles right pentagon" (aka the shape of a baseball home plate).  The peak of this pentagon is right in the middle, at an object's bottom edge.  This allows them to ascend 45° angles, and clip into the terrain, correctly.  It is possible for an object to drop into some obstruction where both sides of this pentagon are touching solid terrain, but the peak representing the "feet" are not.  When this happens an object is assumed to have gotten "stuck" somehow, and this event is fired to allow it to execute some recovery behavior.  In Frogatto, we typically make them bounce upwards and slightly to the side.
+* **`on_jumped_on`**: Args: `jumped_on_by`. Triggered when the "feet" portion of another object collide with the upper surface of this object's `solid_area`.
+
+###### Water Collisions 
+Water is an engine-level feature of Anura, used heavily in Frogatto that marks off certain rectangular areas as submerged.  Within these, you automatically get (radically) different object physics, but you also get a few events you can use to further alter behavior.  Most enemies in Frogatto will die when submerged, and a few of them (such as the player) will switch to a major alternate behavior mode, with different animations, when they enter it.
 * **`on_enter_water`**: Triggered when an active object that wasn't previously in water enters water. 
 * **`on_exit_water`**: Triggered when an active object that was in water exists the water.
+
+###### Other
+* **`on_interact`**: This is a special event which was built-into the engine for performance reasons, even though for most intents-and-purposes it's just a basic collision-area event.  This will trigger any time the player 'interacts' with an object which has an interact_area specified in one of its animations.  We put this in the engine a long time ago to make it easier to update an old C++ based HUD, with information about whether the player was currently overlapping such an object.  We left it in because it wasn't broken.
 
 
 
 
 #### Keyboard/Input Events
-* **`on_interact`**: Triggered when the player interacts with the object. 
-
-* **`on_begin_dialog`**: Triggered whenever a dialog begins. 
 * **`on_ctrl`_(xxx)``**: Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)
 * **`on_end_ctrl`_(xxx)``**: Triggered when a control key stops being pressed. 
 
+###### Other
+* **`on_begin_dialog`**: Triggered whenever a dialog begins.  Dialogs are a special, engine-level behavior built for Frogatto, which lock player input, and take over the main processing loop of an object.  We use these in most of our cutscenes, and they're able to provide the player with a series of written dialog lines coming from multiple (i.e. >2) characters.  You can also nest them, have multiple branching options for player-responses, and execute almost any arbitrary commands at the start of a given line of dialogue.
 
 
 
@@ -117,6 +126,10 @@ To accomodate this, we have a distinction between events that will apply tempora
 
 
 #### Error-handling Events
-* **`on_change_solid_dimensions_fail`**: Args: `collide_with`. Triggered when an attempt is made to change an object's solid dimensions, but this would cause a collision. 
-* **`on_add_object_fail`**: Triggered when an attempt is made to add an object but it can't be added due to there being no room and causing a solid collision. 
+Most of these errors happen when an object changes something about itself, or is added to the level (including when a level first starts up, at load-time), and ends up having its solid_area overlap with solid terrain, or some other object's solid_area.  The engine doesn't do anything to try to recover from these issues, although opening a level in the editor will at least apply `move_to_standing()` to all objects that are failing this criterion.
+
+Instead, it provides you with a chance to resolve this problem if such a collision happens.  If you do not provide the corresponding event for an object, the game will immediately assert upon reaching the trigger condition.  Within these events, you typically will want to 1] first set a tracking variable that you've tried *something* to fix it, and try moving the object's position around to resolve the problem.  2] check a frame later, and if the tracking variable is set but the problem isn't solved, either assert, or remove the object.
+
+* **`on_change_solid_dimensions_fail`**: Args: `collide_with`. Triggered when an attempt is made to change an object's solid dimensions, but this would cause a collision with other objects.  Since terrain is exempt from solid_dimensions, this will only affect objects.
+* **`on_add_object_fail`**: Triggered when an attempt is made to add an object but the position it's currently set to (typically a position being read from disk at level-load) collides with solid terrain (or another object). 
 * **`on_change_animation_failure`**: Args: `previous_animation`. Triggered when an attempt is made to change an object's animation but the new animation has different solid area and would cause a collision. 
