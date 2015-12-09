@@ -16,7 +16,7 @@ The first task is to enable non-free software on Debian. To view current softwar
 	deb http://httpredir.debian.org/debian/ jessie-backports main contrib non-free
 	deb-src http://httpredir.debian.org/debian/ jessie-backports main contrib non-free
 
-Here is my basic start for any Debian-based distro I'm going to develop on:
+Now, let's install some common development tools. (This is a good start for any Debian-based distro.)
 
 	apt-get install build-essential autoconf automake cmake git gitk git-gui vim vim-scripts
 
@@ -53,11 +53,3 @@ To make faster, you can use `make -j2`, where 2 is the number of cores you have.
 To run Frogatto:
 
 	./anura
-
-To run a different module, use `./anura --module=«name of module folder»`.
-
-## Next Steps
-
-To open a specific level, use `./anura --level=to-nenes-house.cfg`. Level files are found in anura/modules/data/level. (`ls modules/frogatto/data/level/**` provides a nice list, if your shell supports `**` globbing.) For more information, see [[Command Line Options]]. 
-
-Now you're set to script Frogatto! If you're new, first join our IRC channel. (We're [irc://irc.freenode.net/#frogatto](irc://irc.freenode.net/#frogatto)) The wiki [[home]] page is a good general starting point, and [[A Gentle Introduction to Frogatto Formula Language]] is a good tutorial.
