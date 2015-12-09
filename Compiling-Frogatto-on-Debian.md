@@ -36,7 +36,7 @@ Next, since Frogatto is already has a release, we'll let apt figure out how to b
 
 	apt-get build-dep frogatto
 
-However, since that release is quite old now, we'll have to install some more dependencies. In order of the errors I got while trying to compile:
+However, since that release is quite old now, we'll have to install some more dependencies:
 
 	apt-get install libsdl2-dev libcairo-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev libboost-filesystem-dev
 
