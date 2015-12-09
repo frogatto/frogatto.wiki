@@ -1,4 +1,4 @@
-These instructions will install the tools you need to compile and run Frogatto on Debian 8 (Jesse). If you encounter any errors, please join us on irc at [irc://irc.freenode.net/#frogatto](irc://irc.freenode.net/#frogatto) Debian was installed with the following tools: Debian desktop, MATE, print server, ssh server, standard system utilities. Your selections may be viewed and updated by running `tasksel`.
+These instructions will install the tools you need to compile and run Frogatto on Debian 8 (Jesse). If you encounter any issues, please join us on irc at [irc://irc.freenode.net/#frogatto](irc://irc.freenode.net/#frogatto). Debian was installed with the following tools: Debian desktop, MATE, print server, ssh server, standard system utilities. Your selections may be viewed and updated by running `tasksel`.
 
 ## Installing Tools
 
