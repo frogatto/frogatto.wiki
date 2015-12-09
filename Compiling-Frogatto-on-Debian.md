@@ -22,7 +22,7 @@ Now, let's install some common development tools. (This is a good start for any 
 
 ## Getting the Source Code
 
-Now we need to obtain Frogatto. Frogatto is a mod for the Anura engine, so we'll need Anura first. Anura lives at https://github.com/anura-engine/anura. To get the source code for everything, run:
+Now we need to obtain Frogatto. Frogatto is a mod for the Anura engine, so we'll need Anura first. Anura lives at [https://github.com/anura-engine/anura](https://github.com/anura-engine/anura), and Frogatto at [https://github.com/frogatto/frogatto](https://github.com/frogatto/frogatto). Therefore, to get the source code for everything, run:
 
 	git clone https://github.com/anura-engine/anura.git
 	cd anura/modules
