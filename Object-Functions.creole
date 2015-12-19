@@ -139,6 +139,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ report() }}}: Write a key and a value into [custom] in the stats.
   * {{{ reduce() }}}: See {{{fold()}}}.
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles. If called with no arguments other than the object, will try desperately to place the object in the level.
+  * {{{ resume_level() }}}: Resume the most recently suspended level. See suspend_level(string) for details.
   * {{{ reverse(list) }}}: reverses the given list
   * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
   * {{{ save_game() }}}: saves the current game state
@@ -172,6 +173,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains standable space within the given (x,y,w,h) rectangle
   * {{{ stop_sound(string id) }}}: stops the sound that the current object is playing with the given id
   * {{{ sum(list[, counter]) }}}: Adds all elements of the list together. If counter is supplied, all elements of the list are added to the counter instead of to 0.
+  * {{{ suspend_level(string level_file_name) }}}: Similar to {{{teleport('level.cfg')}}}, but stores the previous level as {{{level.suspended_level}}} in the new level. Calling resume_level() will restore the old level. Multiple calls to suspend_level are allowed, and will stack appropriately. As opposed to using {{{level.paused}}} when drawing a pause dialog, {{{suspend_level}}} gives better isolation to the dialog code. However, you can't display a suspended level behind the pause dialog. For cutscenes, however, this isn't an issue.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ swallow_mouse_event() }}}: when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
   * {{{ switch(A, B, C[, D, E[, F, G [, ..., ..., [, Z]]]]) }}}: Evaluate A. If B equals A, run C. Otherwise, if D equals A, evaluate E. Repeat for all args. If we have at the end one even-lettered arg without an odd match to run, this becomes the default value of the function which is evaluated if all else fails.
