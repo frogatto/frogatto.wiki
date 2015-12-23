@@ -52,7 +52,7 @@ This is good, but we are working toward better. Now that we pass along the types
 Just having vague types like 'list' doesn't tell you much though. How do you know what kinds of elements the list contains? I've developed a syntax to allow for that. Here are some examples:
 
 - [int] -- a list of integers
-- [[int]] -- a list of lists of integers
+- [\[int\]] -- a list of lists of integers
 - {int -> string } -- a map of ints to strings
 - { [int] -> {string -> string} } -- a map of lists of integers to a map of strings to strings.
 
