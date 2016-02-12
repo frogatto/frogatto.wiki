@@ -31,9 +31,15 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 
 #### Destruction events
-* **`on_die`**: Triggered when an object's hitpoints are reduced to 0 or less, or when die() is called on the object. Not called when an object is removed using remove_object(). 
-* **`on_being_removed`**: Triggered when an object is being removed from the level, not just by death as with on_die.
+* **`on_die`**: Triggered when an object's hitpoints are reduced to 0 or less, or when `die()` is called on the object. Not called when an object is removed using `remove_object()`.
 
+> **Usage:** a major issue with `on_die` that we've had to work around in Frogatto is that whilst it will reliably fire whenever an object's hitpoints reach zero, it won't give you any information about **why** that happened.  If you're making a game where all deaths are functionally the same (i.e. the dying enemy/shot/etc always plays the same animation regardless of the cause), then it's fine to use this to handle death.
+
+> In Frogatto, we wanted to have a sophisticated system where enemies could not merely respond to different kinds of damage in different cosmetic ways, but also in different behavioral ways (such as transforming into a different object if attacked by certain damage types, or dying in an explosive, area-of-effect damage treatment if attacked with the right kind of damage.)  Because of this, we opted to make our own function to wrap any calls that would trigger death - we did this by hand-calculating any circumstances where a creature would die inside our own code, rather than only relying on the engine's own hitpoint calculations - and then within this code, triggering our custom death function whenever a creature would die.  Because you, the modder, have to hand-apply any hitpoint-losses anyways (generally inside `on_collide_object_body` or whatever collision responder you chose to use), we had full control over how many hitpoints would get removed at any point in time.
+
+* **`on_being_removed`**: Triggered when an object is being removed from the level, not just by death as with `on_die`.
+
+> **Usage:** this should basically be considered what most languages call a 'destructor'; we've set up the game to _always_ trigger this; if you're running into a situation where this doesn't fire, file a bug.  I don't think, at the time of this writing, that this will trigger when leaving a level (at which point all objects on the level get deallocated), but in all other situations where an object gets removed (whether by dying, being removed via `remove_object(object)`, or via `dies_on_inactive: true,`) this will get triggered.  Thus, it's typically most useful for cleanup code.
 
 
 
