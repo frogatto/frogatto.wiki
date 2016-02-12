@@ -50,7 +50,12 @@ For an example of a basic event, in an object `on_create="debug('hi')"` prints '
 
 #### Collision/Damage Events
 * **`on_collide_object_(xxx)`**: Triggered when the named area (xxx) collides with another area of the same name.
-* **`on_collide_level`**: Triggered when an object's non-solid area collides with part of a tile. 
+* **`on_collide_level`**: Triggered when an object's opaque pixels collide with any solid pixels specifically provided by tiles (Anura provides solid areas that come from both objects, and the tiles on the level, this event applies only to those provided by tiles).  This offers no integration with modder-named rectangles of opaque pixels (i.e. `body_area`, etc), it just indiscriminately applies to all opaque pixels.
+
+> **Usage:**  This is generally a function used for damage, or the self-destruction of shots - it has no positional info, so it's difficult to use for movement and such, since you effectively have to guess which side of your object is making contact.  Because of the limitation where this is indiscriminate about which modder-named collision-rect hits, we feel like this is basically a convenience function.  You don't get to discriminate about which part of your object triggers this - it's all or nothing.
+
+> This convenience can work, because it's pretty common to have games where the full visual/sprite size of an object is equal to its hitbox - things like shots, for example.  In quite a few games, though, it's common for the sprite to be much larger than the actual hit-box, and that's where this event stops being useful.  In those cases, the best bet for detecting whether you're hitting the level is to actually define a solid area, and use the `on_collide_side`, `on_collide_feet`, `on_collide_head` functions - typically writing a single function, and calling the same function in all three.
+
 * **`on_collide_head`**: Args: `area`, `collide_with`, `collide_with_area`. Triggered when the top of an object's solid area collides with a solid part of the level or another solid object. 
 * **`on_collide_feet`**: Args: `area`, `collide_with`, `collide_with_area`. Triggered when the bottom of an object's solid area collides with a solid part of the level or another solid object. 
 * **`on_collide_side`**: Args: `area`, `collide_with`, `collide_with_area`. Triggered when the side of an object's solid area collides with a solid part of the level or another solid object. 
