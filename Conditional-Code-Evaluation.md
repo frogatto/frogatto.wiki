@@ -6,7 +6,7 @@ Our strict typing system does a lot of its type-checking and type-inference when
 
 
 ##if
-The `if` statement is one of the most timeless and common control-flow statements in any programming language, since it's similar to a very basic part of assembly/machine-code.  It shows up all the time because it's so close to how the actual machine works.  Our `if` statement in frogatto works about the way you'd expect - it tests a single boolean expression, and if it's true, it executes the first branch of code, whereas if it's false, it executes the second branch of code.  Unlike a number of C-style languages, we do **not** have any sort of `else if` clause.  If you find yourself needing such a thing, you're really looking for our `switch` statement.  Because our `if` statements are just functions like everything else, you can freely nest them _ad nauseum_.
+The `if` statement is perhaps the most common control flow statement across most programming languages, and our `if` statement in Anura works about the way you'd expect - it tests a single boolean expression, and then runs one of two branches of code depending on whether that boolean was true, or false.  Unlike a number of C-style languages, we do **not** have any sort of `else if` clause.  If you find yourself needing such a thing, our `switch` statement is probably a better fit for your needs.  Because our `if` statements are just functions like everything else, you can freely nest them _ad nauseum_.
 
 There are two forms of this; the second form is shorthand for those situations where there's only "something to actually do" if the condition is true.
 ```
@@ -21,7 +21,7 @@ if( bool expression, [any] true_clause ) -> [any]|null
 if( `this is not false` , `do this` , `otherwise do this` )
 
 ## switch
-The switch statement in Anura fits the same role as the switch statement in C, Javascript and all the rest - and just like those same switch statements, its usage overlaps heavily with the use of `if`,`else if` ... `else if`,`else` chains.  We chose to not even allow else if chains as syntactic sugar, partly because out switch statement is much cleaner than in most langauges (it doesn't have `break`/`continue` commands, and it doesn't have the concept of `fallthrough`.
+The switch statement in Anura fits the same role as the switch statement in C, Javascript and all the rest - and just like those same switch statements, its usage overlaps heavily with the use of `if`,`else if` ... `else if`,`else` chains.  We chose to not even allow `else if` chains as syntactic sugar, partly because out switch statement is much cleaner than in most languages (it doesn't have `break`/`continue` commands, and it doesn't have the concept of `fallthrough`).
 
 Basically, the switch statement takes one expression (we'll call it **A**) and compares it to a whole series of other expressions, where each member of this series is paired with "stuff to do" if it ends up being the first one to be equal to "expression **A**".  There are two little subtleties - that first one I dropped there is a big deal; the switch statement is "first come, first-served"; it looks through them in order, and if more than one matches, only the very first one that matches gets evaluated.  All the others get left out.  The second subtlety is that there's a "default" clause - it's what happens if none of the series of possibilities matches.
 
@@ -48,14 +48,23 @@ switch( `compare this value to all the others`,
 `and if it didn't match anything at all, then do this`)
 
 # Loops
-So I mentioned above, that we don't have loops.  Here's what we've got to fill the need:
-##map
-The map operation takes a list of objects and does a corresponding expression for each member.
+So I mentioned above, that we don't have loops - we don't have `for(i=0;i<10;++i){}` or `while(i<10){}` or similar sorts of things that you might expect to find in javascript/C/etc.  Here's what we've got to fill some common needs:
+##map (looping over all elements of a list)
+The map operation takes a list of objects and evaluates a corresponding expression for each member.
+
+There are two forms of our map function; in the first one, you provide the list and an expression, and within that expression, it's implied that the individual element being operated on (the iteratee) is called `value`.  This has a little problem, which is that if you've got more than one map operation nested inside itself, since they all call the iteratee by the same name, you can no longer refer to an iteratee of a parent because they all have the same name.  To get around this, we made a second form of our map function that has 3 arguments - the second argument is a string that will become the name of the value being operated on.
+
+```
+map([any] list, expression)
+```
+```
+map([any] list, string name, expression) 
+```
 
 ##### In other words:
 map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
 
-map itself returns a list of the results of the last arg. You can map over the returned list, of course. Map neatly eliminates 99% of the use of the next section.
+
 
 ===and
 
