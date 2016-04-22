@@ -64,11 +64,61 @@ map([any] list, string name, expression)
 ##### In other words:
 map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
 
+##### Notes/Examples:
+Map really has two major different 'ideas' it tackles - it tackles the idea of "doing something to every element of a list" (for example, finding every enemy of a certain type on the level, and sending a command to them).  Here's a really simple example - if we wanted to issue a deletion command to everything on the current level in Anura (including the player!), we could run the following:
+
+```
+map(level.chars, remove_object(value))
+```
+
+However, map isn't just for issuing commands – it also allows you to just build a list, and let _something else_ do something with it.  All it returns is a list of expressions; those expressions don't have to be `command` expressions.  A common use of this is to extract some single thing from much more complicated objects.
+
+For example, let's say we're making a game where we have some reason to care about the current 'fraction' of hitpoints all enemies have - perhaps for our example's sake, our main character is thematically some sort of 'bloodthirsty berserker' who gets some sort of bonus when enemies are wounded.  For further example's sake, the character trait is agnostic to who it is that's actually hurt; it just matters that something is, somewhere on the level.  So we want to grab a list of all enemies anywhere, and extract their current HP fraction.
+
+```
+map(level.chars, value.hitpoints / value.max_hitpoints)
+```
+This might result in something like the following, if we had 4 objects on the level:
+```
+[ 0.8, 0.35, 1.0, 1.0 ]
+```
+
+What we do with that list later is up for grabs - we could sort it, and maybe use the highest one to calculate our bonus; we could average them out - it doesn't matter.  The important thing is just knowing how to get the list in the first place.  It's an ingredient in later calculations.
 
 
-===and
+##range (get a list of integers)
+`range` isn't super useful on its own (though it definitely _has_ uses); it really shines when combined with `map`.  `range` is a very simple function that allows you to get a list of integers.  It's got two forms; the first form gives you a list of integers from 0, that's a certain length long.  The second form lets you specify where this list starts, rather than starting it at zero.
+```
+range(3)
+```
+Would give you:
+```
+[0,1,2]
+```
 
-##### In other words:
-`This` and `That`
+##map & range (doing something a certain number of times)
+A really common use of loops is doing something a fixed number of times - for example, if you were making a 'shotgun' attack for a simple shooting game, you might want to spawn five 'bullet' objects.  In quite a few programming languages, you would use a loop to do this - you'd loop five times, and run a spawn command each time.
 
-results in either `true` or `false`. It's not actually a function, and so doesn't need commas. However, it deserves mention here because it short-circuiting - if This evaluates to false, then there is no point evaluating That. Since there is no point, That is not evaluated. Since code that is not evaluated can't crash, you can check if the index you're trying to access is actually *in* the list before trying to access it. For example, with a variable-length {{{list}}}, {{{index > 0 and index < size(list) and list[index] = value}}} results in {{{0}}} if the index is not equal to value or that element doesn't actually //exist//. If we just checked {{{list[index]}}}, {{{list}}} might not be that long and we'd crash the program.
+In Anura, you can accomplish the same thing by mapping over a range.  Map will do something once for each member of a list, and range gives you a dead-simple way to make a list that's a certain length.  If you put them together, you've got a way to do something 'a certain number of times'.  So for example, to spawn our five bullets:
+
+```
+map(range(5), spawn('my_bullet', x, y, facing))
+```
+
+This line of code, however, would just leave all five of these objects sitting on top of each other - they'd look to the player like just one object since they'd perfectly overlap.  So let's say for the sake of argument that we're a side-on platformer and these shots need to move in the X direction.  We can give them some random velocity that will be different for each bullet.
+
+```
+map(range(5), spawn('my_bullet', x, y, {facing: facing, velocity_x: 300, velocity_y: 100 - 1d200}))
+```
+
+So this is a viable thing to use in a real game - you've got a scatter shot of random projectiles in front of the player.  However, let's say we we don't want them to be random - let's say we want them to be a perfectly even spread pattern, as was common in a lot of older arcade/console titles (like, say, Contra's classic spread-shot gun).  Well, in order to do this, we have to involve "which item I am in the list" as part of the calculation.
+
+The trick is - what we're using is just a `map`, so the built-in expressions `map` always provides, `value` and `index` are there to be used.  We gave them a vertical spread, and if we want to control it, we can _make it depend on the index they had in the list_.  That's the key trick here - you're not just doing something a certain number of times, you can deliberately act in a different way on each step.
+
+```
+map(range(5), spawn('my_bullet', x, y, {facing: facing, velocity_x: 300, velocity_y: -100 + (200/5)*index}))
+```
+
+
+##filter (winnowing a list down to very specific things)
+A very common use of loops in most programming languages, is to take a list of objects, and build a second list that gets rid of all but certain special kinds of objects - usually so you can issue a command only at certain things.  For example, it's very common in games to have some objects that are inert scenery, and other objects that are interactive enemies.  You might wish to issue commands to "everything on the level" ... except to only do so "if it happens to be an enemy".
