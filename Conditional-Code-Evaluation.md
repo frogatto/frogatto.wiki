@@ -12,10 +12,10 @@ There are two forms of this; the second form is shorthand for those situations w
 
 ##### Syntax:
 ```
-if( bool expression, [any] true_clause, [any] false_clause ) -> [any]
+if( bool expression, any true_clause, any false_clause ) -> any
 ```
 ```
-if( bool expression, [any] true_clause ) -> [any]|null
+if( bool expression, any true_clause ) -> any|null
 ```
 
 ##### In other words:
@@ -35,7 +35,7 @@ Since it gets hard to read if you don't, we almost always tend to split switch s
 switch( any primary_expression,
         any expression_1, any expression_1_clause,
         any expression_2, any expression_2_clause,
-        default_clause) -> [any]|null
+        default_clause) -> any|null
 ```
 
 
