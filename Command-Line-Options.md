@@ -71,7 +71,7 @@
 
   * **--tests** - runs all of the unit tests, prints the results to the console, and then immediately exits the program.  Unit tests are sanity checks to make sure you're not breaking something already finished in the game when you add something new.  Our default is to run the tests and then launch the game; this differs from that by immediately quitting the game after running the tests.
 
-  * **--no-tests** -  Normally, our unit tests are run automatically on each launch (although they don't exit the program like in the "--tests" option.  This causes them not to be run at all.
+  * **--no-tests** -  Normally, our unit tests are run automatically on each launch (although they don't exit the program like in the "--tests" option).  This causes them not to be run at all.
 
   * **--utility=xx** - Allows you to run any chunk of code defined in an instance of `UTILITY(xx) { ...bunch of code... }` in the existing C++ code.  These are documented below.
 
