@@ -2,7 +2,8 @@ A bedrock feature of any programming language is **Control Flow**; the ability t
 
 We have at least two of the familiar control-flow statements, but because we're not an imperative programming language, we have a very different solution to the matter of "looping" - really, most usages of loops are done to take some data structure, and apply an operation to all members of that structure - such as doing something with all members of an array.  We use a functional-programming approach (like javascript programmers might be familiar with via libraries like `underscore` or `lodash`), where we instead use functions to do the job.
 
-Our strict typing system does a lot of its type-checking and type-inference when handling these control-flow statements - they look at the expressions in the various clauses, and understand that the final type output by a control-flow statement has to be the same type.  They also recognize when a boolean expression in the test clause of a statement "rules out" a certain type (i.e. `if(my_var is not null, ...`), which allows the language to be aware that in our example there, the "do this if it was true" clause for the `if` statement can't ever have a `my_var` in it that's `null`, which means that from then on out, any code inside there never needs to do a safety check to see if it's `null`.
+> ##### Hint:
+> Our strict typing system does a lot of its type-checking and type-inference when handling these control-flow statements - they look at the expressions in the various clauses, and understand that the final type output by a control-flow statement has to be the same type.  They also recognize when a boolean expression in the test clause of a statement "rules out" a certain type (i.e. `if(my_var is not null, ...`), which allows the language to be aware that in our example there, the "do this if it was true" clause for the `if` statement can't ever have a `my_var` in it that's `null`, which means that from then on out, any code inside there never needs to do a safety check to see if it's `null`.
 
 
 ##if
@@ -135,21 +136,9 @@ range(int start, int length)
 ```
 
 ##### Notes/Examples:
-```
-range(4)
-```
-Would give you:
-```
-[0,1,2,3]
-```
-Whereas:
-```
-range(2,4)
-```
-Gives you:
-```
-[2,3]
-```
+`range(4)` would give you: `[0,1,2,3]`
+
+`range(2,4)` gives you: `[2,3]`
 
 ##map & range (doing something a certain number of times)
 A really common use of loops is doing something a fixed number of times - for example, if you were making a 'shotgun' attack for a simple shooting game, you might want to spawn five 'bullet' objects.  In quite a few programming languages, you would use a loop to do this - you'd loop five times, and run a spawn command each time.
@@ -198,10 +187,5 @@ filter(level.chars, value.team = 'enemy')
 ```
 
 For a much simpler example featuring a list of numbers, consider:
-```
-filter([0,1,2,3,4,5,6,7], value > 3)
-```
-Would give you:
-```
-[4,5,6,7]
-```
+
+`filter([0,1,2,3,4,5,6,7], value > 3)` would give you: `[4,5,6,7]`
