@@ -13,26 +13,26 @@ Our audio engine allows us to play back audio files in either `wav` or `ogg` for
 
 #### Functions:
 ###### Sound:
-`sound(string sound_file_name, decimal volume, decimal fade_in_time, [decimal, decimal] stereo)` - Plays one instance of the named sound file; it looks for these inside your module's `sound` folder; so the path starts inside that folder and doesn't have `sounds/` as a prefix.  These can be nested inside subfolders inside the sound folder.  The `volume` parameter goes from `0.0` to `1.0`.
+* `sound(string sound_file_name, decimal volume, decimal fade_in_time, [decimal, decimal] stereo)` — Plays one instance of the named sound file; it looks for these inside your module's `sound` folder; so the path starts inside that folder and doesn't have `sounds/` as a prefix.  These can be nested inside subfolders inside the sound folder.  The `volume` parameter goes from `0.0` to `1.0`.
 
-The first parameter is mandatory; the other three are optional.  `fade_in_time` is given in ms, and `stereo` is given in the same range as volume, with one part representing the left speaker and the other the right.
+  The first parameter is mandatory; the other three are optional.  `fade_in_time` is given in ms, and `stereo` is given in the same range as volume, with one part representing the left speaker and the other the right.
 
 
-`sound_loop(string sound_file_name, decimal volume, decimal fade_in_time, [decimal, decimal] stereo)` - Same thing as `sound()`, except it loops the sound indefinitely.  Naturally, you might, at some point, want to stop this sound from playing forever - this can be done either by the level ending (I think these will also terminate when the object they got spawned by dies).  There's a specific function to do this, too, which is `stop_sound()`.
+* `sound_loop(string sound_file_name, decimal volume, decimal fade_in_time, [decimal, decimal] stereo)` — Same thing as `sound()`, except it loops the sound indefinitely.  Naturally, you might, at some point, want to stop this sound from playing forever - this can be done either by the level ending (I think these will also terminate when the object they got spawned by dies).  There's a specific function to do this, too, which is `stop_sound()`.
 
-`stop_sound(string sound_file_name, decimal fade_out_time)` - This looks in the list of sounds that are currently playing, and if there's one that _was spawned by the code this function gets called from_, then it will stop this sound from playing.  Basically the idea here is ownership - if you create a sound, you 'own' it, and you're responsible for cleaning it up.  Because of this, we often write invisible utility objects to manage sound loop playback, so that they can stick around to let a long sound loop (like a burning ember fizzling out) dwindle away, and then clean up the sound when it's no longer audible.
+* `stop_sound(string sound_file_name, decimal fade_out_time)` — This looks in the list of sounds that are currently playing, and if there's one that _was spawned by the code this function gets called from_, then it will stop this sound from playing.  Basically the idea here is ownership - if you create a sound, you 'own' it, and you're responsible for cleaning it up.  Because of this, we often write invisible utility objects to manage sound loop playback, so that they can stick around to let a long sound loop (like a burning ember fizzling out) dwindle away, and then clean up the sound when it's no longer audible.
 
-The second, optional parameter allows you to gradually 'fade out' the sound rather than instantly terminating it.
+  The second, optional parameter allows you to gradually 'fade out' the sound rather than instantly terminating it.
 
-`sound_pan(string sound_file_name, [decimal,decimal] stereo)` - using similar 'ownership' ideas as `stop_sound` does, this grabs the sound corresponding to the given name, and adjusts its current panning setting.
+* `sound_pan(string sound_file_name, [decimal,decimal] stereo)` — using similar 'ownership' ideas as `stop_sound` does, this grabs the sound corresponding to the given name, and adjusts its current panning setting.
 
-`sound_volume(int volume)` - sets the global, 'master' volume for all sound effects.  Note that music is exempt from this.
+* `sound_volume(int volume)` — sets the global, 'master' volume for all sound effects.  Note that music is exempt from this.
 
-`preload_sound(string id)` - when sounds in Anura are played, they're typically loaded on-demand, and then cached in memory - the danger here is that if the sound file in question is huge, this could induce a stutter/delay when it first loads in - this could be much less harmful if it was forced to happen at the start of loading the level (such as by us manually using this function in on_start_level or something), rather than happening in the middle of ongoing gameplay.  This function allows us to fetch them ahead of time, so that there's not a delay when they're actually loaded in.
+* `preload_sound(string id)` — when sounds in Anura are played, they're typically loaded on-demand, and then cached in memory - the danger here is that if the sound file in question is huge, this could induce a stutter/delay when it first loads in - this could be much less harmful if it was forced to happen at the start of loading the level (such as by us manually using this function in on_start_level or something), rather than happening in the middle of ongoing gameplay.  This function allows us to fetch them ahead of time, so that there's not a delay when they're actually loaded in.
 
 ###### Music:
-`music(string sound_file_name)` - loads and starts playing the sound file in question as the current, looping music track.  These have file paths that work like the `sound()` functions do, except they look in the music folder instead.
+* `music(string sound_file_name)` — loads and starts playing the sound file in question as the current, looping music track.  These have file paths that work like the `sound()` functions do, except they look in the music folder instead.
 
-`music(string sound_file_name, int fade_time)` - plays the given sound file in a loop after the current music track is done.  The `fade_time` on this describes a cross-fade between the two tracks, in milliseconds.
+* `music(string sound_file_name, int fade_time)` — plays the given sound file in a loop after the current music track is done.  The `fade_time` on this describes a cross-fade between the two tracks, in milliseconds.
 
-`music_onetime(string sound_file_name)` - same as above, with a caveat; it remembers what song we were playing before, and once this new song finishes one playthrough, it switches back to looping the prior song.
+* `music_onetime(string sound_file_name)` — same as above, with a caveat; it remembers what song we were playing before, and once this new song finishes one playthrough, it switches back to looping the prior song.
