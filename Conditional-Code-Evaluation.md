@@ -136,11 +136,19 @@ range(int start, int length)
 
 ##### Notes/Examples:
 ```
-range(3)
+range(4)
 ```
 Would give you:
 ```
-[0,1,2]
+[0,1,2,3]
+```
+Whereas:
+```
+range(2,4)
+```
+Gives you:
+```
+[2,3]
 ```
 
 ##map & range (doing something a certain number of times)
@@ -169,3 +177,31 @@ map(range(5), spawn('my_bullet', x, y, {facing: facing, velocity_x: 300, velocit
 
 ##filter (winnowing a list down to very specific things)
 A very common use of loops in most programming languages, is to take a list of objects, and build a second list that gets rid of all but certain special kinds of objects - usually so you can issue a command only at certain things.  For example, it's very common in games to have some objects that are inert scenery, and other objects that are interactive enemies.  You might wish to issue commands to "everything on the level" ... except to only do so "if it happens to be an enemy".
+
+Our filter command takes a list, and a criterion; it returns a smaller list with only the parts that are true for that criterion.
+
+##### Syntax:
+```
+filter([any] list, expression)
+```
+```
+filter([any] list, string name, expression) 
+```
+
+##### In other words:
+map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
+
+##### Notes/Examples:
+Riffing off the example given in the intro paragraph, here's a filter command that gives you only the objects on the level whose `team` property is set to `'enemy'` (note that team isn't a built-in property; it's just something a particular modder may have created).
+```
+filter(level.chars, value.team = 'enemy')
+```
+
+For a much simpler example featuring a list of numbers, consider:
+```
+filter([0,1,2,3,4,5,6,7], value > 3)
+```
+Would give you:
+```
+[4,5,6,7]
+```
