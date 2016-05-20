@@ -34,11 +34,15 @@ Anura has its own pure-functional programming language called the **Frogatto For
 
 #### Engine Reference
 ###### FFL API Reference
-When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what contexts:
+FFL provides a number of built-in variables and properties you can read and modify to alter the game state; it also provides 'events' which are triggers you can use to run your game code in response to things happening in the game's physics/etc engine, whether it's merely running code every frame, triggering something when an object is first added, etc.
+
 * **[Object Events](Object-Events)** — An object's engine-fired events.
-* **[Object Functions](Object-Functions)** — The calls available to an object. This is the core of FFL.
 * **[Object Properties](Object-Properties)** The many values an object has.
 * **[Level Variables](level)** — Values in the level variable.
+
+When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what contexts:
+* **[Object Functions](Object-Functions)** — The calls available to an object. This is the core of FFL.
+* **[Object Functions - Sound](Object-Functions:-Sound)** — all of our function calls related to sound or music.
 
 ###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
