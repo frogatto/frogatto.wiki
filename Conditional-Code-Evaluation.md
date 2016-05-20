@@ -19,9 +19,8 @@ if( bool expression, any true_clause, any false_clause ) -> any
 if( bool expression, any true_clause ) -> any|null
 ```
 
-##### In other words:
-
-if( `this is not false` , `do this` , `otherwise do this` )
+> ##### In other words:
+> if( `this is not false` , `do this` , `otherwise do this` )
 
 ## switch
 The switch statement in Anura fits the same role as the switch statement in C, Javascript and all the rest - and just like those same switch statements, its usage overlaps heavily with the use of `if`,`else if` ... `else if`,`else` chains.  We chose to not even allow `else if` chains as syntactic sugar, partly because out switch statement is much cleaner than in most languages (it doesn't have `break`/`continue` commands, and it doesn't have the concept of `fallthrough`).
@@ -40,17 +39,15 @@ switch( any primary_expression,
 ```
 
 
-##### In other words:
-
-switch( `compare this value to all the others`,
-
-`if it was this`, `then do this stuff`,
-
-`otherwise, if it was this, instead`, `then do this other stuff`,
-
-`or, if it was neither of those, and was this instead`, `then do this stuff instead`,
-
-`and if it didn't match anything at all, then do this`)
+> ##### In other words:
+> ```
+> switch( compare this value to all the others,
+>           if it was this,                                       then do this stuff,
+>           otherwise if it was this,                             then do this other stuff,
+>           or if it was neither of those and was this instead,   then do this stuff instead,
+>           and finally if it didn't match anything at all,       then fall back to doing this
+>       )
+> ```
 
 ##### Notes/Examples:
 Here's a simple example where, based on a made-up variable representing our current `character_status`, we choose to call one of 3 different made-up functions that make our character do whatever's appropriate for the situation.
@@ -101,8 +98,8 @@ map([any] list, expression)
 map([any] list, string name, expression) 
 ```
 
-##### In other words:
-map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
+> ##### In other words:
+> map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
 
 ##### Notes/Examples:
 Map really has two major different 'ideas' it tackles - it tackles the idea of "doing something to every element of a list" (for example, finding every enemy of a certain type on the level, and sending a command to them).  Here's a really simple example - if we wanted to issue a deletion command to everything on the current level in Anura (including the player!), we could run the following:
@@ -177,8 +174,8 @@ filter([any] list, expression)
 filter([any] list, string name, expression) 
 ```
 
-##### In other words:
-map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
+> ##### In other words:
+> map(`this list`, `with each element named this string`, `for each element in the list, execute this code here`)
 
 ##### Notes/Examples:
 Riffing off the example given in the intro paragraph, here's a filter command that gives you only the objects on the level whose `team` property is set to `'enemy'` (note that team isn't a built-in property; it's just something a particular modder may have created).
