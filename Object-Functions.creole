@@ -13,7 +13,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
   * {{{ animate(custom_obj obj, map attr, map options) }}}: Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as {{{ {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null} }}}. Additional easings (as visualised on [[easings.net|http://easings.net]]) can be found in lib.math. replace_existing works on animations with the same name; so if you have `foo` and `bar` both running and queue up another animation named `bar` with `replace_existing: false`, the newly-queued animation will run after bar has completed. Example: {{{animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })}}}
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
-  * {{{ benchmark(expr) }}}: Executes expr in a benchmark harness and returns a string describing its benchmark performance
   * {{{ bind_closure(fn, obj) }}}: binds the given lambda fn to the given object closure
   * {{{ blur(int alpha=0, int fade=10, int granularity=1) }}}: creates a motion blur for the current object.
   * {{{ circle_light(object, radius) }}}: creates a circle of light with the given radius
@@ -25,24 +24,17 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ cosmic_shift(int xoffset, int yoffset) }}}: adjust position of all objects and tiles in the level by the given offset
   * {{{ cost_search(weighted_directed_graph, src_node, max_cost) }}} -> A list of all possible points reachable from src_node within max_cost.
   * {{{ create_graph_from_level(level, (optional) tile_size_x, (optional) tile_size_y) -> directed graph  }}}: Creates a directed graph based on the current level.
-  * {{{ debug(...) }}}: outputs arguments to the console
-  * {{{ debug_chart(string id, decimal value) }}}: plots a sample in a graph
-  * {{{ debug_console() }}}: provides an interactive debugging console. Can also be opened with ctrl-d.
-  * {{{ debug_fn(msg, expr) }}}: evaluates and returns expr. Will print 'msg' to stderr if it's printable, or execute it if it's an executable command.
-  * {{{ debug_rect(int x, int y, (optional)int w=1, (optional) int h=1) }}} -> Draws, for one frame, a rectangle on the level
   * {{{ decimal(value) -> decimal }}}: converts the value to a decimal
   * {{{ decompress(expr) }}}: Tries to decompress the given object, returns the data if successful.
   * {{{ default(a,b) }}}: If a is false, use b instead. (Basically, wraps {{{if(a, a, b)}}}.)
   * {{{ delay_until_end_of_loading(string) }}}: delays evaluation of the enclosed until loading is finished
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
   * {{{ directed_graph(list_of_vertexes, adjacent_expression) }}} -> a directed graph
-  * {{{ dump(x) }}}: Equivalent to {{{debug_fn(x, x)}}}. Essentially a no-op code-wise, it prints whatever x is to console and returns x.
-  * {{{ dump2(x, y) }}}: Equivalent to {{{debug_fn([x, y], y)}}}. Like {{{dump()}}}, dump2 is also a no-op for your logic. However, now you can include an identifying string before the stuff to be dumped so you can actually tell which dump function is dumping what data.
   * {{{ eval(str) }}}: Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
-  * {{{ float_array(list, (opt) num_elements) -> callable }}}: Converts a list of floating point values into an efficiently accessible object.
+
   * {{{ get_all_files_under_dir(path) }}}: Returns a list of all the files in and under the given directory
   * {{{ get_clipboard_text() }}}: Get whatever's been copied to the clipboard. See also set_clipboard_text().
   * {{{ get_document(string filename) }}}: Return a reference to the given JSON document. Compliments {{{set_document(string, data)}}}.
@@ -69,13 +61,8 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
-  * {{{ objects_known_to_gc() -> [objects] }}}: Return a list of all objects. Can be compared to level.chars to detect memory leaks and profile lifetimes.
-  * {{{ performance() }}}: returns an object with current performance stats
   * {{{ pixel_to_tile_coords(args) -> [x,y] }}}: Gets the tile at the pixel position given in the arguments. The positioncan either be a single list of two values suck as [x,y] or two seperate x,y co-ordinates.
   * {{{ plot_path(level, from_x, from_y, to_x, to_y, heuristic, (optional) weight_expr, (optional) tile_size_x, (optional) tile_size_y) -> list  }}}: Returns a list of points to get from (from_x, from_y) to (to_x, to_y)
-  * {{{ plot_x(int x) }}}: plots a vertical debug line at the given position
-  * {{{ plot_y(int x) }}}: plots a horizontal debug line at the given position
-  * {{{ pp(_) }}}: **Removed in 1.4 in favour of lib.debug.pp.** Pretty-print. Returns a human-readable string describing the data structure passed in. Despite the name, does not actually *print* the string. Lossy, abbreviates long lists/maps, doesn't expand many objects. Does indentation. Was designed to, where debug() shows you the //data// of a structure, show you the //structure// of the structure.
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
   * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
   * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
@@ -85,7 +72,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ remove_level_module(string lvl) }}}: removes the given level module
   * {{{ remove_object(object) }}}: removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
   * {{{ remove_water(int x1, int y1, int x2, int y2) }}}: removes water that has the given rectangular area.
-  * {{{ report() }}}: Write a key and a value into [custom] in the stats.
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles. If called with no arguments other than the object, will try desperately to place the object in the level.
   * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
   * {{{ schedule(int cycles_in_future, list of commands) }}}: schedules the given list of commands to be run on the current object the given number of cycles in the future. Note that the object must be valid (not destroyed) and still present in the level for the commands to be run.
