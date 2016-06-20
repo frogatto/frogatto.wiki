@@ -24,9 +24,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ cosmic_shift(int xoffset, int yoffset) }}}: adjust position of all objects and tiles in the level by the given offset
   * {{{ cost_search(weighted_directed_graph, src_node, max_cost) }}} -> A list of all possible points reachable from src_node within max_cost.
   * {{{ create_graph_from_level(level, (optional) tile_size_x, (optional) tile_size_y) -> directed graph  }}}: Creates a directed graph based on the current level.
-  * {{{ decimal(value) -> decimal }}}: converts the value to a decimal
   * {{{ decompress(expr) }}}: Tries to decompress the given object, returns the data if successful.
-  * {{{ default(a,b) }}}: If a is false, use b instead. (Basically, wraps {{{if(a, a, b)}}}.)
   * {{{ delay_until_end_of_loading(string) }}}: delays evaluation of the enclosed until loading is finished
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
   * {{{ directed_graph(list_of_vertexes, adjacent_expression) }}} -> a directed graph
@@ -49,15 +47,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ hex_get_tile_at(hexmap, x, y) -> hex_tile object }}}: Finds the hex tile at the given level co-ordinates
   * {{{ hex_location(x,y,string dir) -> [x,y] }}}: calculates the co-ordinates of the tile in the given direction.
   * {{{ hex_pixel_coords(x,y) -> [x,y] }}}: Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
-  * {{{ instrument(string name, commands ffl) -> int }}}: Has no effect on the ffl passed in, but prints how long it took to run. (Search for "\nInstrument:" to find the output.)
-  * {{{ integer(value) -> int }}}: converts the value to an integer
-  * {{{ is_bool(any var) }}} -> Returns true if the variable passed in is {{{true}}} or {{{false}}}.
-  * {{{ is_decimal(any var) }}} -> Returns true if the variable passed in is a decimal.
-  * {{{ is_int(any var) }}} -> Returns true if the variable passed in is an int.
-  * {{{ is_map(any var) }}} -> Returns true if the variable passed in is a map.
-  * {{{ is_null(any var) }}} -> Returns true if the variable passed in is null.
-  * {{{ is_number(any var) }}} -> Returns true if the variable passed in is an integer or a decimal.
-  * {{{ is_string(any var) }}} -> Returns true if the variable passed in is a string.
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
