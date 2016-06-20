@@ -47,6 +47,7 @@ When writing code in FFL, you have access to a wide library of engine-supplied f
 * **[[Object Functions: Math, Trigonometry, and Geometry]]** — basic math functions, as well as some unusual convenience functions we've written
 * **[[Object Functions: Module Management]]** — our package-management system for self-contained games (or asset/code libraries) written for Anura
 * **[[Object Functions: List Manipulation and Control Flow]]** — a large collection of tools to edit/combine/alter lists
+* **[[Object Functions: Debugging Tools]]** — tools for introspection on game state
 
 ###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
