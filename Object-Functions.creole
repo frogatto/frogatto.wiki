@@ -5,23 +5,14 @@ This page contains a semi-ordered list of most defined function calls you can fi
 
 
   * {{{ a_star_search(weighted_directed_graph, src_node, dst_node, heuristic) }}} -> A list of nodes which represents the 'best' path from src_node to dst_node.
-  * {{{ abs(value) -> value }}}: evaluates the absolute value of the value given
   * {{{ achievement(id) }}}: unlocks the achievement with the given id
-  * {{{ acos(x) }}}: Standard arc cosine function.
-  * {{{ acosh(x) }}}: Standard arc hyperbolic cosine function.
   * {{{ add_level_module(string lvl, int xoffset, int yoffset) }}}: adds the level module with the given level id at the given offset
   * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
   * {{{ add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50]) }}}: adds water of the given color in the given rectangle.
   * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
-  * {{{ angle(x1, y1, x2, y2) -> int }}}: Returns the angle, from 0°, made by the line described by the two points (x1, y1) and (x2, y2).
-  * {{{ angle_delta(a, b) -> int }}}: Given two angles, returns the smallest rotation needed to make a equal to b.
   * {{{ animate(custom_obj obj, map attr, map options) }}}: Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as {{{ {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null} }}}. Additional easings (as visualised on [[easings.net|http://easings.net]]) can be found in lib.math. replace_existing works on animations with the same name; so if you have `foo` and `bar` both running and queue up another animation named `bar` with `replace_existing: false`, the newly-queued animation will run after bar has completed. Example: {{{animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })}}}
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
-  * {{{ asin(x) }}}: Standard arc sine function.
-  * {{{ asinh(x) }}}: Standard arc hyperbolic sine function.
-  * {{{ atan(x) }}}: Standard arc tangent function.
-  * {{{ atanh(x) }}}: Standard arc hyperbolic tangent function.
   * {{{ back(list) }}}: gives the last element of a list, or null for an empty list
   * {{{ benchmark(expr) }}}: Executes expr in a benchmark harness and returns a string describing its benchmark performance
   * {{{ bind_closure(fn, obj) }}}: binds the given lambda fn to the given object closure
@@ -34,8 +25,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
   * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
   * {{{ compress(string, (optional) compression_level) }}}: Compress the given string object
-  * {{{ cos(x) }}}: Standard cosine function.
-  * {{{ cosh(x) }}}: Standard hyperbolic cosine function.
   * {{{ cosmic_shift(int xoffset, int yoffset) }}}: adjust position of all objects and tiles in the level by the given offset
   * {{{ cost_search(weighted_directed_graph, src_node, max_cost) }}} -> A list of all possible points reachable from src_node within max_cost.
   * {{{ create_graph_from_level(level, (optional) tile_size_x, (optional) tile_size_y) -> directed graph  }}}: Creates a directed graph based on the current level.
@@ -51,7 +40,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ dialog(obj, template) }}}: Creates a dialog given an object to operate on and a template for the dialog.
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
   * {{{ directed_graph(list_of_vertexes, adjacent_expression) }}} -> a directed graph
-  * {{{ distance(u,v) }}}: Returns the distance between points u and v. u and v may be an x/y pair in a list, an object, or a map with keys midpoint_x and midpoint_y.
   * {{{ dump(x) }}}: Equivalent to {{{debug_fn(x, x)}}}. Essentially a no-op code-wise, it prints whatever x is to console and returns x.
   * {{{ dump2(x, y) }}}: Equivalent to {{{debug_fn([x, y], y)}}}. Like {{{dump()}}}, dump2 is also a no-op for your logic. However, now you can include an identifying string before the stuff to be dumped so you can actually tell which dump function is dumping what data.
   * {{{ eval(str) }}}: Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
@@ -92,9 +80,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ keys(map) -> list }}}: gives the keys for a map
   * {{{ map(list A, B, ffl C) }}}: For each element in list A, run C on it with the element available to C as whatever B is. B is evaluated as a string. For example, {{{map(range(10), start_number, start_number*2)}}} would return a list of even numbers from 0 to 18 inclusive.
   * {{{ mapping(x) }}}: Turns the args passed in into a map. The first arg is a key, the second a value, the third a key, the fourth a value and so on and so forth.
-  * {{{ max(args...) -> value }}}: evaluates to the maximum of the given arguments. If given a single argument list, will evaluate to the maximum of the member items.
-  * {{{ median(args...) -> value }}}: evaluates to the median of the given arguments. If given a single argument list, will evaluate to the median of the member items.
-  * {{{ min(args...) -> value }}}: evaluates to the minimum of the given arguments. If given a single argument list, will evaluate to the minimum of the member items.
   * {{{ module_client() }}}: creates a module client object. The object will immediately start retrieving basic module info from the server. module_pump() should be called on it every frame. Has the following fields: **is_complete**: true if the current operation is complete and a new operation can be started. When the module_client is first created it automatically starts an operation to get the summary of modules. **downloaded_modules**: a list of downloaded modules that are currently installed. **module_info**: info about the modules available on the server. **error**: contains an error string if the operation resulted in an error, null otherwise. **kbytes_transferred**: number of kbytes transferred in the current operation **kbytes_total**: total number of kbytes to transfer to complete the operation.
   * {{{ module_install(module_client, string module_id) }}}: begins downloading the given module and installing it. This should only be called when module_client.is_complete = true (i.e. there is no operation currently underway)
   * {{{ module_launch(string module_id) }}}: launch the game using the given module.
@@ -105,7 +90,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
   * {{{ objects_known_to_gc() -> [objects] }}}: Return a list of all objects. Can be compared to level.chars to detect memory leaks and profile lifetimes.
-  * {{{ orbit(x, y, angle, dist) -> [x,y] }}}: Returns the point as a list containing an x/y pair which is dist away from the point as defined by x and y passed in, at the angle passed in. Useful in conjunction with angle_to(obj, obj).
   * {{{ performance() }}}: returns an object with current performance stats
   * {{{ pixel_to_tile_coords(args) -> [x,y] }}}: Gets the tile at the pixel position given in the arguments. The positioncan either be a single list of two values suck as [x,y] or two seperate x,y co-ordinates.
   * {{{ plot_path(level, from_x, from_y, to_x, to_y, heuristic, (optional) weight_expr, (optional) tile_size_x, (optional) tile_size_y) -> list  }}}: Returns a list of points to get from (from_x, from_y) to (to_x, to_y)
@@ -142,24 +126,17 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ shake_screen(int x_offset, int y_offset, int x_velocity, int y_velocity) }}}: makes the screen camera shake
   * {{{ short_array(list) -> callable }}}: Converts a list of integer values into an efficiently accessible object.
   * {{{ shuffle(list) }}} - Returns a shuffled version of the list. Like shuffling cards.
-  * {{{ sign(value) -> value }}}: evaluates to 1 if positive, -1 if negative, and 0 if 0
-  * {{{ sin(x) }}}: Standard sine function.
-  * {{{ sinh(x) }}}: Standard hyperbolic sine function.
   * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1, (optional) int debug=0) -> boolean }}}: returns true iff the level contains solid space within the given (x,y,w,h) rectangle. If 'debug' is set, then the tested area will be displayed on-screen.
   * {{{ sort(list, criteria) }}}: Returns a nicely-ordered list. If you give it an optional formula such as {{{a>b}}} as the criteria it will sort it according to that. This example favours larger numbers first instead of the default of smaller numbers first. The criteria should be deterministic, or else the engine may segfault. A function, such as {{{def(a,b) a > b}}} is not deterministic and will not sort anything.
   * {{{ spawn(string type_id, int midpoint_x, int midpoint_y, int facing | {variables:values}, (optional) commands [cmd]) }}}: Will create a new object of type given by type_id with the given midpoint and facing. Immediately after creation the object will have any commands given by cmd executed on it. You can reference the spawned object with {{{child}}} here. The child object will have the spawned event sent to it, and the parent object will have the child_spawned event sent to it. Note: A similar effect may be achieved with {{{add_object(object(…))}}}, which is useful if you want to pull out the reference to the object for something else - or insert the object from a variable.
   * {{{ spawn_player(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) list of commands cmd) }}}: identical to spawn except that the new object is playable.
   * {{{ split(string, deliminator) }}}: Returns a list of strings separated by the deliminator string. eg, {{{split('test.cfg','.')}}} gives {{{['test', 'cfg']}}}
-  * {{{ sqrt(x) }}}: Returns the square root of x.
   * {{{ standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains standable space within the given (x,y,w,h) rectangle
   * {{{ sum(list[, counter]) }}}: Adds all elements of the list together. If counter is supplied, all elements of the list are added to the counter instead of to 0.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ swallow_mouse_event() }}}: when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
   * {{{ switch(A, B, C[, D, E[, F, G [, ..., ..., [, Z]]]]) }}}: Evaluate A. If B equals A, run C. Otherwise, if D equals A, evaluate E. Repeat for all args. If we have at the end one even-lettered arg without an odd match to run, this becomes the default value of the function which is evaluated if all else fails.
   * {{{ switch(value, case1, result1, case2, result2 ... casen, resultn, default) -> value }}}: returns resultn where value = casen, or default otherwise.
-  * {{{ tan(x) }}}: Standard tangent function.
-  * {{{ tanh(x) }}}: Standard hyperbolic tangent function.
-  * {{{ tween(number, number, percent) }}} -> Calculates the number //percent// of the way from //number// two to //number// one.
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
   * {{{ tbs_process(tbs_client) }}}: processes events for the tbs client
   * {{{ tbs_send(tbs_client, msg) }}}: sends a message through the given tbs_client connection
@@ -173,7 +150,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ unique(list) }}}: Returns a (sorted) list without duplicates.
   * {{{ unzip(list of lists) -> list of lists }}}: Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
   * {{{ values(map) -> list }}}: gives the values for a map
-  * {{{ wave(int) -> int }}}: a wave with a period of 1000 and height of 1000
   * {{{ write_document(string, map) }}}: String is a file name, and map is a standard FFL map of data. Writes the data to a file. The string should not be a path. Can be retrieved with {{{get_document(string)}}}.
   * {{{ weighted_graph(directed_graph, weight_expression) }}} -> a weighted directed graph
   * {{{ zip(list1, list2, expr) }}} -> list3. Each element in list 3 is the elements from list 1 and list 2 ran through expr(a, b).
