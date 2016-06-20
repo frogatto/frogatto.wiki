@@ -48,7 +48,7 @@ When writing code in FFL, you have access to a wide library of engine-supplied f
 * **[[Object Functions: Module Management]]** — our package-management system for self-contained games (or asset/code libraries) written for Anura
 * **[[Object Functions: List Manipulation and Control Flow]]** — a large collection of tools to edit/combine/alter lists
 * **[[Object Functions: Debugging Tools]]** — tools for introspection on game state
-* **[[Object Functions: Typecasting and Type Introspection]]* — tools for casting between types, and querying what kind of data a property/variable is.
+* **[[Object Functions: Typecasting and Type Introspection]]** — tools for casting between types, and querying what kind of data a property/variable is.
 
 ###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
