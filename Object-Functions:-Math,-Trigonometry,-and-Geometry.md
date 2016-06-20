@@ -1,14 +1,16 @@
 ###### Standard Trigonometry Functions
+* `sin(x)` — Standard sine function.
+* `sinh(x)` — Standard hyperbolic sine function.
+* `cos(x)` — Standard cosine function.
+* `cosh(x)` — Standard hyperbolic cosine function.
+* `tan(x)` — Standard tangent function.
+* `tanh(x)` — Standard hyperbolic tangent function.
 * `acos(x)` — Standard arc cosine function.
 * `acosh(x)` — Standard arc hyperbolic cosine function.
 * `asin(x)` — Standard arc sine function.
 * `asinh(x)` — Standard arc hyperbolic sine function.
 * `atan(x)` — Standard arc tangent function.
 * `atanh(x)` — Standard arc hyperbolic tangent function.
-* `cos(x)` — Standard cosine function.
-* `cosh(x)` — Standard hyperbolic cosine function.
-* `tan(x)` — Standard tangent function.
-* `tanh(x)` — Standard hyperbolic tangent function.
 
 ###### General Math Functions
 * `abs(value) -> value` — evaluates the absolute value of the value given
@@ -26,5 +28,3 @@
 * `angle_delta(a, b) -> int` — Given two angles, returns the smallest rotation needed to make a equal to b.
 * `distance(u,v)` — Returns the distance between points u and v. u and v may be an x/y pair in a list, an object, or a map with keys midpoint_x and midpoint_y.
 * `orbit(x, y, angle, dist) -> [x,y]` — Returns the point as a list containing an x/y pair which is dist away from the point as defined by x and y passed in, at the angle passed in. Useful in conjunction with angle_to(obj, obj).
-* `sin(x)` — Standard sine function.
-* `sinh(x)` — Standard hyperbolic sine function.
