@@ -15,14 +15,14 @@
 
 * `suspend_level(string level_file_name)` — Similar to teleport('level.cfg'), but stores the previous level as level.suspended_level in the new level. Calling resume_level() will restore the old level. Multiple calls to suspend_level are allowed, and will stack appropriately. As opposed to using level.paused when drawing a pause dialog, suspend_level gives better isolation to the dialog code. However, you can't display a suspended level behind the pause dialog. For cutscenes, however, this isn't an issue.
 
- save_game() — saves the current game state
+* `save_game()` — saves the current game state
 
-show_modal(dialog) — Displays a modal dialog on the screen.
+* `show_modal(dialog)` — Displays a modal dialog on the screen.
 
- speech_dialog(...)` — schedules a sequence of speech dialogs to be shown modally. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker. A string by itself indicates an option that should be shown for the player to select from. A string should be followed by a list of commands that will be executed should the player choose that option.
+* `speech_dialog(...)` — schedules a sequence of speech dialogs to be shown modally. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker. A string by itself indicates an option that should be shown for the player to select from. A string should be followed by a list of commands that will be executed should the player choose that option.
 
-title(string text, int duration=50) : shows level title text on the screen for duration cycles
+* `title(string text, int duration=50)` — shows level title text on the screen for duration cycles
 
-teleport(string dest_level, (optional)string dest_label, (optional)string transition, (optional)playable) : teleports the player to a new level. The level is given by dest_level, with null() for the current level. If dest_label is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names a type of transition (such as 'flip' or 'fade') which indicates the kind of visual effect to use for the transition. If a playable is specified it is placed in the level instead of the current one. If no_move_to_standing is set to true, rather than auto-positioning the player on the ground under/above the target, the player will appear at precisely the position of the destination object - e.g. this is useful if they need to fall out of a pipe or hole coming out of the ceiling.
+* `teleport(string dest_level, (optional)string dest_label, (optional)string transition, (optional)playable)` — teleports the player to a new level. The level is given by `dest_level`, with null() for the current level. If `dest_label` is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names a type of transition (such as `'flip'` or `'fade'`) which indicates the kind of visual effect to use for the transition. If a playable is specified it is placed in the level instead of the current one. If no_move_to_standing is set to true, rather than auto-positioning the player on the ground under/above the target, the player will appear at precisely the position of the destination object - e.g. this is useful if they need to fall out of a pipe or hole coming out of the ceiling.
 
-transient_speech_dialog(...) : schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
+* `transient_speech_dialog(...)` — schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
