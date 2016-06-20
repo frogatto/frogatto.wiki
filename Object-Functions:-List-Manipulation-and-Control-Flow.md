@@ -23,6 +23,7 @@
 * `unzip(list of lists) -> list of lists` — Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
 * `values(map) -> list` — gives the values for a map
 * `zip(list1, list2, expr) }}} -> list3. Each element in list 3 is the elements from list 1 and list 2 ran through expr(a, b).
+  * {{{ float_array(list, (opt) num_elements) -> callable }}}: Converts a list of floating point values into an efficiently accessible object.
 
 ###### Control Flow
 * `if(ffl_1, ffl_2[, ffl_3])` — When ffl_1 evaluates to a true value, return (and run) ffl_2. Otherwise, return ffl_3 if it's defined, and null if it's not.
