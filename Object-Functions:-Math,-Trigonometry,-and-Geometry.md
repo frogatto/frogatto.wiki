@@ -24,6 +24,7 @@
 
 
 ###### Geometry Functions
+* `rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8]` — rotates rect and returns the result
 * `angle(x1, y1, x2, y2) -> int` — Returns the angle, from 0°, made by the line described by the two points (x1, y1) and (x2, y2).
 * `angle_delta(a, b) -> int` — Given two angles, returns the smallest rotation needed to make a equal to b.
 * `distance(u,v)` — Returns the distance between points u and v. u and v may be an x/y pair in a list, an object, or a map with keys midpoint_x and midpoint_y.
