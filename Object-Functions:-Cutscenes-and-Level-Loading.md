@@ -1,25 +1,25 @@
-begin_skip_dialog_sequence() : command that will cause everything up until the next time end_skip_dialog_sequence() is called to be considered a single storyline sequence. If the player selects to skip the sequence between now and then everything up until the call to end_skip_dialog_sequence() will be skipped.
+* `begin_skip_dialog_sequence()` — command that will cause everything up until the next time `end_skip_dialog_sequence()` is called to be considered a single storyline sequence. If the player selects to skip the sequence between now and then everything up until the call to `end_skip_dialog_sequence()` will be skipped.
 
- begin_script(string id) : begins the script with the given ID.
+* `begin_script(string id)` — begins the script with the given ID.
 
- end_game() : Displays 'to be continued...', and returns to titlescreen.
- end_script() : ends the most recent script to have begun.
- end_skip_dialog_sequence() : ends the sequence begun with begin_skip_dialog_sequence().
+* `end_game()` — Displays 'to be continued...', and returns to titlescreen.
+* `end_script()` — ends the most recent script to have begun.
+* `end_skip_dialog_sequence()` — ends the sequence begun with `begin_skip_dialog_sequence()`.
 
-load_game() : loads the saved game
- load_game(transition) : loads the saved game. If transition (a string) is given, it will use that type of transition.
+* `load_game()` — loads the saved game
+* `load_game(transition)` — loads the saved game. If transition (a string) is given, it will use that type of transition.
 
- paused_speech_dialog(...) : Like speech_dialog(), except the game is paused while the dialog is displayed.
+* `paused_speech_dialog(...)` : Like `speech_dialog()`, except the game is paused while the dialog is displayed.
 
- resume_level() : Resume the most recently suspended level. See suspend_level(string) for details.
+* `resume_level()` — Resume the most recently suspended level. See suspend_level(string) for details.
 
- suspend_level(string level_file_name) : Similar to teleport('level.cfg'), but stores the previous level as level.suspended_level in the new level. Calling resume_level() will restore the old level. Multiple calls to suspend_level are allowed, and will stack appropriately. As opposed to using level.paused when drawing a pause dialog, suspend_level gives better isolation to the dialog code. However, you can't display a suspended level behind the pause dialog. For cutscenes, however, this isn't an issue.
+* `suspend_level(string level_file_name)` — Similar to teleport('level.cfg'), but stores the previous level as level.suspended_level in the new level. Calling resume_level() will restore the old level. Multiple calls to suspend_level are allowed, and will stack appropriately. As opposed to using level.paused when drawing a pause dialog, suspend_level gives better isolation to the dialog code. However, you can't display a suspended level behind the pause dialog. For cutscenes, however, this isn't an issue.
 
- save_game() : saves the current game state
+ save_game() — saves the current game state
 
-show_modal(dialog) : Displays a modal dialog on the screen.
+show_modal(dialog) — Displays a modal dialog on the screen.
 
- speech_dialog(...) : schedules a sequence of speech dialogs to be shown modally. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker. A string by itself indicates an option that should be shown for the player to select from. A string should be followed by a list of commands that will be executed should the player choose that option.
+ speech_dialog(...)` — schedules a sequence of speech dialogs to be shown modally. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker. A string by itself indicates an option that should be shown for the player to select from. A string should be followed by a list of commands that will be executed should the player choose that option.
 
 title(string text, int duration=50) : shows level title text on the screen for duration cycles
 
