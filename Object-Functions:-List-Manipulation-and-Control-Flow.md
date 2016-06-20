@@ -23,9 +23,10 @@
 * `unzip(list of lists) -> list of lists` — Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
 * `values(map) -> list` — gives the values for a map
 * `zip(list1, list2, expr) }}} -> list3. Each element in list 3 is the elements from list 1 and list 2 ran through expr(a, b).
-  * {{{ float_array(list, (opt) num_elements) -> callable }}}: Converts a list of floating point values into an efficiently accessible object.
+* `float_array(list, (opt) num_elements) -> callable` — Converts a list of floating point values into an efficiently accessible object.
 
 ###### Control Flow
 * `if(ffl_1, ffl_2[, ffl_3])` — When ffl_1 evaluates to a true value, return (and run) ffl_2. Otherwise, return ffl_3 if it's defined, and null if it's not.
 * `switch(A, B, C[, D, E[, F, G [, ..., ..., [, Z]]]])` — Evaluate A. If B equals A, run C. Otherwise, if D equals A, evaluate E. Repeat for all args. If we have at the end one even-lettered arg without an odd match to run, this becomes the default value of the function which is evaluated if all else fails.
 * `switch(value, case1, result1, case2, result2 ... casen, resultn, default) -> value` — returns resultn where value = casen, or default otherwise.
+* `default(a,b)` — If a is false, use b instead. (Basically, wraps {{{if(a, a, b)}}}.)
