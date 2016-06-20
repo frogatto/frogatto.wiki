@@ -23,8 +23,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ atan(x) }}}: Standard arc tangent function.
   * {{{ atanh(x) }}}: Standard arc hyperbolic tangent function.
   * {{{ back(list) }}}: gives the last element of a list, or null for an empty list
-  * {{{ begin_script(string id) }}}: begins the script with the given ID.
-  * {{{ begin_skip_dialog_sequence() }}}: command that will cause everything up until the next time end_skip_dialog_sequence() is called to be considered a single storyline sequence. If the player selects to skip the sequence between now and then everything up until the call to end_skip_dialog_sequence() will be skipped.
   * {{{ benchmark(expr) }}}: Executes expr in a benchmark harness and returns a string describing its benchmark performance
   * {{{ bind_closure(fn, obj) }}}: binds the given lambda fn to the given object closure
   * {{{ blur(int alpha=0, int fade=10, int granularity=1) }}}: creates a motion blur for the current object.
@@ -58,9 +56,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ distance(u,v) }}}: Returns the distance between points u and v. u and v may be an x/y pair in a list, an object, or a map with keys midpoint_x and midpoint_y.
   * {{{ dump(x) }}}: Equivalent to {{{debug_fn(x, x)}}}. Essentially a no-op code-wise, it prints whatever x is to console and returns x.
   * {{{ dump2(x, y) }}}: Equivalent to {{{debug_fn([x, y], y)}}}. Like {{{dump()}}}, dump2 is also a no-op for your logic. However, now you can include an identifying string before the stuff to be dumped so you can actually tell which dump function is dumping what data.
-  * {{{ end_game() }}}: Displays 'to be continued...', and returns to titlescreen.
-  * {{{ end_script() }}}: ends the most recent script to have begun.
-  * {{{ end_skip_dialog_sequence() }}}: ends the sequence begun with begin_skip_dialog_sequence().
   * {{{ eval(str) }}}: Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
@@ -97,8 +92,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ is_number(any var) }}} -> Returns true if the variable passed in is an integer or a decimal.
   * {{{ is_string(any var) }}} -> Returns true if the variable passed in is a string.
   * {{{ keys(map) -> list }}}: gives the keys for a map
-  * {{{ load_game() }}}: loads the saved game
-  * {{{ load_game(transition) }}}: loads the saved game. If transition (a string) is given, it will use that type of transition.
   * {{{ map(list A, B, ffl C) }}}: For each element in list A, run C on it with the element available to C as whatever B is. B is evaluated as a string. For example, {{{map(range(10), start_number, start_number*2)}}} would return a list of even numbers from 0 to 18 inclusive.
   * {{{ mapping(x) }}}: Turns the args passed in into a map. The first arg is a key, the second a value, the third a key, the fourth a value and so on and so forth.
   * {{{ max(args...) -> value }}}: evaluates to the maximum of the given arguments. If given a single argument list, will evaluate to the maximum of the member items.
@@ -117,7 +110,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
   * {{{ objects_known_to_gc() -> [objects] }}}: Return a list of all objects. Can be compared to level.chars to detect memory leaks and profile lifetimes.
   * {{{ orbit(x, y, angle, dist) -> [x,y] }}}: Returns the point as a list containing an x/y pair which is dist away from the point as defined by x and y passed in, at the angle passed in. Useful in conjunction with angle_to(obj, obj).
-  * {{{ paused_speech_dialog(...) }}}: Like speech_dialog(), except the game is paused while the dialog is displayed.
   * {{{ performance() }}}: returns an object with current performance stats
   * {{{ pixel_to_tile_coords(args) -> [x,y] }}}: Gets the tile at the pixel position given in the arguments. The positioncan either be a single list of two values suck as [x,y] or two seperate x,y co-ordinates.
   * {{{ plot_path(level, from_x, from_y, to_x, to_y, heuristic, (optional) weight_expr, (optional) tile_size_x, (optional) tile_size_y) -> list  }}}: Returns a list of points to get from (from_x, from_y) to (to_x, to_y)
@@ -155,7 +147,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ set_widgets((optional) obj, widget, ...) }}}: Adds a group of widgets to the current object, or the specified object
   * {{{ shake_screen(int x_offset, int y_offset, int x_velocity, int y_velocity) }}}: makes the screen camera shake
   * {{{ short_array(list) -> callable }}}: Converts a list of integer values into an efficiently accessible object.
-  * {{{ show_modal(dialog) }}}: Displays a modal dialog on the screen.
   * {{{ shuffle(list) }}} - Returns a shuffled version of the list. Like shuffling cards.
   * {{{ sign(value) -> value }}}: evaluates to 1 if positive, -1 if negative, and 0 if 0
   * {{{ sin(x) }}}: Standard sine function.
@@ -167,13 +158,11 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ sound_volume(int volume) }}}: sets the volume of sound effects
   * {{{ spawn(string type_id, int midpoint_x, int midpoint_y, int facing | {variables:values}, (optional) commands [cmd]) }}}: Will create a new object of type given by type_id with the given midpoint and facing. Immediately after creation the object will have any commands given by cmd executed on it. You can reference the spawned object with {{{child}}} here. The child object will have the spawned event sent to it, and the parent object will have the child_spawned event sent to it. Note: A similar effect may be achieved with {{{add_object(object(…))}}}, which is useful if you want to pull out the reference to the object for something else - or insert the object from a variable.
   * {{{ spawn_player(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) list of commands cmd) }}}: identical to spawn except that the new object is playable.
-  * {{{ speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown modally. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker. A string by itself indicates an option that should be shown for the player to select from. A string should be followed by a list of commands that will be executed should the player choose that option.
   * {{{ split(string, deliminator) }}}: Returns a list of strings separated by the deliminator string. eg, {{{split('test.cfg','.')}}} gives {{{['test', 'cfg']}}}
   * {{{ sqrt(x) }}}: Returns the square root of x.
   * {{{ standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains standable space within the given (x,y,w,h) rectangle
   * {{{ stop_sound(string id) }}}: stops the sound that the current object is playing with the given id
   * {{{ sum(list[, counter]) }}}: Adds all elements of the list together. If counter is supplied, all elements of the list are added to the counter instead of to 0.
-  * {{{ suspend_level(string level_file_name) }}}: Similar to {{{teleport('level.cfg')}}}, but stores the previous level as {{{level.suspended_level}}} in the new level. Calling resume_level() will restore the old level. Multiple calls to suspend_level are allowed, and will stack appropriately. As opposed to using {{{level.paused}}} when drawing a pause dialog, {{{suspend_level}}} gives better isolation to the dialog code. However, you can't display a suspended level behind the pause dialog. For cutscenes, however, this isn't an issue.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ swallow_mouse_event() }}}: when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
   * {{{ switch(A, B, C[, D, E[, F, G [, ..., ..., [, Z]]]]) }}}: Evaluate A. If B equals A, run C. Otherwise, if D equals A, evaluate E. Repeat for all args. If we have at the end one even-lettered arg without an odd match to run, this becomes the default value of the function which is evaluated if all else fails.
@@ -184,15 +173,12 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
   * {{{ tbs_process(tbs_client) }}}: processes events for the tbs client
   * {{{ tbs_send(tbs_client, msg) }}}: sends a message through the given tbs_client connection
-  * {{{ teleport(string dest_level, (optional)string dest_label, (optional)string transition, (optional)playable) }}}: teleports the player to a new level. The level is given by dest_level, with null() for the current level. If dest_label is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names a type of transition (such as 'flip' or 'fade') which indicates the kind of visual effect to use for the transition. If a playable is specified it is placed in the level instead of the current one.  If no_move_to_standing is set to true, rather than auto-positioning the player on the ground under/above the target, the player will appear at precisely the position of the destination object - e.g. this is useful if they need to fall out of a pipe or hole coming out of the ceiling.
   * {{{ text(string text, (optional)string font='default', (optional)int size=2, (optional)bool centered=false) }}}: adds text for the current object. Frogatto proxies this through the text_controller for more control. Uses a bitmap font, if you want a vector-based font use {{{textv()}}}.
   * {{{ textv(object, text_map, ...) }}}: Adds text objects to the object. {{{object}}} format: {{{ {text:<string>, align: "left|right|center", size:<n>, rect:[x,y,w,h]} }}}. Uses a vector font instead of a bitmap font like {{{text()}}} does.
   * {{{ tile_to_pixel_coords(x, y, (opt)string) -> [x,y] }}}: Gets the center pixel co-ordinates of a given tile co-ordinate. String can be effect the co-ordinates returned. "bounding" -> {{{[x,y,w,h]}}} Bounding rect of the tile. "center" -> {{{[x,y]}}} center co-ordinates of the tile(default)"hex" -> {{{[[x0,y0],[x1,y1],[x2,y2],[x3,y3],[x4,y4],[x5,y5]]}}} Co-ordinates of points around outside of the tile.
   * {{{ tiles_at(x, y) }}} -> [tile_object]: Gives a list of the tiles at the given x, y position. A tile_object has id, info, damage, friction, traction.
   * {{{ time() -> timestamp }}}: returns the current real time
-  * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
   * {{{ transform(list, ffl) }}}: Deprecated in favour of map().  Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
-  * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
   * {{{ translate(str) }}}: returns the translated version of the given string
   * {{{ unique(list) }}}: Returns a (sorted) list without duplicates.
   * {{{ unzip(list of lists) -> list of lists }}}: Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
