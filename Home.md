@@ -41,7 +41,6 @@ FFL provides a number of built-in variables and properties you can read and modi
 * **[Level Variables](level)** — Values in the level variable.
 
 When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what contexts:
-* **[Object Functions](Object-Functions)** — The calls available to an object. This is the core of FFL.
 * **[[Object Functions: Object Manipulation and Generic FFL Tools]]** — A large collection of general functions for modifying objects or evaluating chunks of code in various contexts
 * **[[Object Functions: Level and Object Manipulation]]** — A large collection of varied functions for manipulating levels and objects on them
 * **[[Object Functions: Sound]]** — tools for controlling the playback of sound or music.
@@ -53,6 +52,10 @@ When writing code in FFL, you have access to a wide library of engine-supplied f
 * **[[Object Functions: Typecasting and Type Introspection]]** — tools for casting between types, and querying what kind of data a property/variable is.
 * **[[Object Functions: A–Star Pathfinding]]** — Tools for finding the shortest path along a tileset
 * **[[Object Functions: String Manipulation]]** — Tools for modifying strings and displaying text
+* **[[Object Functions: File Manipulation]]** — Tools for directly writing to files
+
+* **[Object Functions](Object-Functions)** — A collection of uncategorized stuff, mostly user-defined libraries
+
 
 ###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
