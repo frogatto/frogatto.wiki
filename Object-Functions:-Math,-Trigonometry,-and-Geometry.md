@@ -16,7 +16,7 @@
 * `abs(value) -> value` — evaluates the absolute value of the value given
 * `sign(value) -> value` — evaluates to 1 if positive, -1 if negative, and 0 if 0
 * `sqrt(x)` — Returns the square root of x.
-* `tween(number, number, percent)` — Calculates the number //percent// of the way from //number// two to //number// one.
+* `tween(number, number, percent)` — Calculates the number `percent` of the way from `number` two to `number` one.
 * `wave(int) -> int` — a wave with a period of 1000 and height of 1000
 * `max(args...) -> value` — evaluates to the maximum of the given arguments. If given a single argument list, will evaluate to the maximum of the member items.
 * `median(args...) -> value` — evaluates to the median of the given arguments. If given a single argument list, will evaluate to the median of the member items.
