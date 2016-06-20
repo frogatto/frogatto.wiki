@@ -7,15 +7,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ get_document(string filename) }}}: Return a reference to the given JSON document. Compliments {{{set_document(string, data)}}}.
   * {{{ get_files_in_dir(path) }}}: Returns a list of the files in the given directory
 has the given label. The engine will throw an error and halt if the object can't be found.
-  * {{{ hex_get_random_tile(regex, (opt)count) -> hex_tile object(s) }}}: Generates either a single random tile or an array of count random tiles, picked from the given regular expression
-  * {{{ hex_get_tile(string) -> hex_tile object }}}: Returns a hex tile object with the given name.
-  * {{{ hex_get_tile_at(hexmap, x, y) -> hex_tile object }}}: Finds the hex tile at the given level co-ordinates
-  * {{{ hex_location(x,y,string dir) -> [x,y] }}}: calculates the co-ordinates of the tile in the given direction.
-  * {{{ hex_pixel_coords(x,y) -> [x,y] }}}: Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
-
-
-
-
 
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
   * {{{ tbs_process(tbs_client) }}}: processes events for the tbs client
