@@ -3,10 +3,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
 
 ----
 
-
-
-  * {{{ clear_textv(object) }}}: Clears all the custom text from the object
-
   * {{{ get_all_files_under_dir(path) }}}: Returns a list of all the files in and under the given directory
   * {{{ get_document(string filename) }}}: Return a reference to the given JSON document. Compliments {{{set_document(string, data)}}}.
   * {{{ get_files_in_dir(path) }}}: Returns a list of the files in the given directory
@@ -18,7 +14,6 @@ has the given label. The engine will throw an error and halt if the object can't
   * {{{ hex_pixel_coords(x,y) -> [x,y] }}}: Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
 
 
-  * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
 
 
 
