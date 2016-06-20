@@ -26,8 +26,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ benchmark(expr) }}}: Executes expr in a benchmark harness and returns a string describing its benchmark performance
   * {{{ bind_closure(fn, obj) }}}: binds the given lambda fn to the given object closure
   * {{{ blur(int alpha=0, int fade=10, int granularity=1) }}}: creates a motion blur for the current object.
-  * {{{ can_load_game() }}}: returns true if there is a saved game available to load
-  * {{{ checkpoint_game() }}}: saves a checkpoint of the game
   * {{{ choose(list, (optional)scoring_expr) -> value }}}: choose an item from the list according to which scores the highest according to the scoring expression, or at random by default.
   * {{{ choose(list, ffl) }}}: Returns the object which the ffl ranks highest. This works like map or filter. So, for example, to choose the smallest object in a list, we'd say {{{choose([1,2,3], -value)}}}. In this case, the list would evaluate to -1,-2,-3 and we'd choose the largest number, -1. So, because 1 evaluated to -1, we'd get 1 from the function.
   * {{{ circle_light(object, radius) }}}: creates a circle of light with the given radius
