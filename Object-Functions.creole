@@ -37,7 +37,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ decompress(expr) }}}: Tries to decompress the given object, returns the data if successful.
   * {{{ default(a,b) }}}: If a is false, use b instead. (Basically, wraps {{{if(a, a, b)}}}.)
   * {{{ delay_until_end_of_loading(string) }}}: delays evaluation of the enclosed until loading is finished
-  * {{{ dialog(obj, template) }}}: Creates a dialog given an object to operate on and a template for the dialog.
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
   * {{{ directed_graph(list_of_vertexes, adjacent_expression) }}} -> a directed graph
   * {{{ dump(x) }}}: Equivalent to {{{debug_fn(x, x)}}}. Essentially a no-op code-wise, it prints whatever x is to console and returns x.
@@ -57,7 +56,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
   * {{{ get_object(level, string label) -> object|null }}}: Returns the object that is present in the given level that has the given label, or null if it could not be found.
   * {{{ get_object_or_die(level, string label) -> object }}}: Returns the object that is present in the given level that has the given label. The engine will throw an error and halt if the object can't be found.
-  * {{{ get_save_document(int slot) }}}: gets the FFL document for the save in the given slot
   * {{{ get_widget(object obj, string id) }}}: returns the widget with the matching id for given object
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
   * {{{ head(list) }}}: gives the first element of a list, or null for an empty list
@@ -112,14 +110,12 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles. If called with no arguments other than the object, will try desperately to place the object in the level.
   * {{{ reverse(list) }}}: reverses the given list
   * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
-  * {{{ save_game() }}}: saves the current game state
   * {{{ schedule(int cycles_in_future, list of commands) }}}: schedules the given list of commands to be run on the current object the given number of cycles in the future. Note that the object must be valid (not destroyed) and still present in the level for the commands to be run.
   * {{{ screen_flash(list int[4] color, (optional) list int[4] delta, int duration) }}}: flashes the screen the given color, and keeps the flash going for duration cycles. If delta is given, the color of the flash will be changed every cycle until the duration expires.
   * {{{ scroll_to(object target) }}}: scrolls the screen to the target object
   * {{{ set_clipboard_text(str x) }}}: Equivalent of copying some text to the clipboard. Ctrl-c for FFL. See also get_clipboard_text().
   * {{{ set_group((optional)int group_id) }}}: sets the current object to have the given group id, or to be in no group if group_id is not given
   * {{{ set_mid(object, target) }}}: Sets the {{{object}}}'s midpoint to that of target. Target may be a list or another object. Set(mid_xy, obj.mid_xy) does the same thing, though, so this can be considered deprecated.
-  * {{{ set_save_slot((optional) int slot) }}}: Allows the user to select the save slot, if no slot is specified a dialog is displayed.
   * {{{ set_solid(x1, y1, x2, y2, boolean is_solid=false) }}}: modifies the solidity of the level such that the rectangle given by (x1, y1, x2, y2) will have its solidity set to the value of is_solid
   * {{{ set_var(string varname, variant value) }}}: sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
   * {{{ set_widgets((optional) obj, widget, ...) }}}: Adds a group of widgets to the current object, or the specified object
