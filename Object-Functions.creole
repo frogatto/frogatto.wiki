@@ -13,12 +13,9 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
   * {{{ animate(custom_obj obj, map attr, map options) }}}: Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as {{{ {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null} }}}. Additional easings (as visualised on [[easings.net|http://easings.net]]) can be found in lib.math. replace_existing works on animations with the same name; so if you have `foo` and `bar` both running and queue up another animation named `bar` with `replace_existing: false`, the newly-queued animation will run after bar has completed. Example: {{{animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })}}}
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
-  * {{{ back(list) }}}: gives the last element of a list, or null for an empty list
   * {{{ benchmark(expr) }}}: Executes expr in a benchmark harness and returns a string describing its benchmark performance
   * {{{ bind_closure(fn, obj) }}}: binds the given lambda fn to the given object closure
   * {{{ blur(int alpha=0, int fade=10, int granularity=1) }}}: creates a motion blur for the current object.
-  * {{{ choose(list, (optional)scoring_expr) -> value }}}: choose an item from the list according to which scores the highest according to the scoring expression, or at random by default.
-  * {{{ choose(list, ffl) }}}: Returns the object which the ffl ranks highest. This works like map or filter. So, for example, to choose the smallest object in a list, we'd say {{{choose([1,2,3], -value)}}}. In this case, the list would evaluate to -1,-2,-3 and we'd choose the largest number, -1. So, because 1 evaluated to -1, we'd get 1 from the function.
   * {{{ circle_light(object, radius) }}}: creates a circle of light with the given radius
   * {{{ clear_textv(object) }}}: Clears all the custom text from the object
   * {{{ clear_widgets(obj) }}}: Clears all widgets from the object.
@@ -44,11 +41,8 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ eval(str) }}}: Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
-  * {{{ find(list[, element_name='value'], test) }}}: Returns the first element in {{{list}}} for which test returns true, otherwise return null. The {{{test}}} code may reference the element being tested by using the element_name string, like map() and friends do. The default name is 'value'. So, for example, to search for the first truthy element in a list, we would say: {{{find(my_list, value)}}} where mylist is something like {{{[null, false, 'foo']}}}. The return value in this case would be {{{'foo'}}}. To check for values, we could say {{{find(all_scores, 'score', score>4)}}} where all_scores is a property you defined earlier, returning {{{[1,2,3]}}} at the moment. This would return null, which is falsey, because no score is above 4. To check if any element of a list is in another list, we could say: {{{find(list_one, value in list_two}}}. This would return the first element of list 1 that occurs in list 2.
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
-  * {{{ flatten(list) }}}: Returns a list with a depth of 1 containing the elements of any list passed in.
   * {{{ float_array(list, (opt) num_elements) -> callable }}}: Converts a list of floating point values into an efficiently accessible object.
-  * {{{ fold(list, expr, [default]) }}} -> value
   * {{{ get_all_files_under_dir(path) }}}: Returns a list of all the files in and under the given directory
   * {{{ get_clipboard_text() }}}: Get whatever's been copied to the clipboard. See also set_clipboard_text().
   * {{{ get_document(string filename) }}}: Return a reference to the given JSON document. Compliments {{{set_document(string, data)}}}.
@@ -58,14 +52,11 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ get_object_or_die(level, string label) -> object }}}: Returns the object that is present in the given level that has the given label. The engine will throw an error and halt if the object can't be found.
   * {{{ get_widget(object obj, string id) }}}: returns the widget with the matching id for given object
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
-  * {{{ head(list) }}}: gives the first element of a list, or null for an empty list
   * {{{ hex_get_random_tile(regex, (opt)count) -> hex_tile object(s) }}}: Generates either a single random tile or an array of count random tiles, picked from the given regular expression
   * {{{ hex_get_tile(string) -> hex_tile object }}}: Returns a hex tile object with the given name.
   * {{{ hex_get_tile_at(hexmap, x, y) -> hex_tile object }}}: Finds the hex tile at the given level co-ordinates
   * {{{ hex_location(x,y,string dir) -> [x,y] }}}: calculates the co-ordinates of the tile in the given direction.
   * {{{ hex_pixel_coords(x,y) -> [x,y] }}}: Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
-  * {{{ if(ffl_1, ffl_2[, ffl_3]) }}}: When ffl_1 evaluates to a true value, return (and run) ffl_2. Otherwise, return ffl_3 if it's defined, and null if it's not.
-  * {{{ index(list, value) -> index of value in list }}}: Returns the index of the value in the list or -1 if value wasn't found in the list.
   * {{{ instrument(string name, commands ffl) -> int }}}: Has no effect on the ffl passed in, but prints how long it took to run. (Search for "\nInstrument:" to find the output.)
   * {{{ integer(value) -> int }}}: converts the value to an integer
   * {{{ is_bool(any var) }}} -> Returns true if the variable passed in is {{{true}}} or {{{false}}}.
@@ -75,9 +66,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ is_null(any var) }}} -> Returns true if the variable passed in is null.
   * {{{ is_number(any var) }}} -> Returns true if the variable passed in is an integer or a decimal.
   * {{{ is_string(any var) }}} -> Returns true if the variable passed in is a string.
-  * {{{ keys(map) -> list }}}: gives the keys for a map
-  * {{{ map(list A, B, ffl C) }}}: For each element in list A, run C on it with the element available to C as whatever B is. B is evaluated as a string. For example, {{{map(range(10), start_number, start_number*2)}}} would return a list of even numbers from 0 to 18 inclusive.
-  * {{{ mapping(x) }}}: Turns the args passed in into a map. The first arg is a key, the second a value, the third a key, the fourth a value and so on and so forth.
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
@@ -91,8 +79,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
   * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
   * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
-  * {{{ range([start, ]finish)}}}: Returns a list containing all numbers smaller than the finish value and and larger than or equal to the start value. The start value defaults to 0.
-  * {{{ range([start, ]finish[, step]) }}}: Returns a list containing all numbers smaller than the finish value and and larger than or equal to the start value. The start value defaults to 0.
   * {{{ rect_current(int x, int y, int w, int h, int xvelocity, int yvelocity, int strength) -> current generator object }}}: creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's rect_current to attach it to an object and thus place it in the level.
   * {{{ regex_match(string, re_string) -> string }}}: returns null if not found, else returns the whole string or a list of sub-strings depending on whether blocks were demarcated.
   * {{{ regex_replace(string, string, string) -> string }}}: Unknown.
@@ -100,9 +86,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ remove_object(object) }}}: removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
   * {{{ remove_water(int x1, int y1, int x2, int y2) }}}: removes water that has the given rectangular area.
   * {{{ report() }}}: Write a key and a value into [custom] in the stats.
-  * {{{ reduce() }}}: See {{{fold()}}}.
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles. If called with no arguments other than the object, will try desperately to place the object in the level.
-  * {{{ reverse(list) }}}: reverses the given list
   * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
   * {{{ schedule(int cycles_in_future, list of commands) }}}: schedules the given list of commands to be run on the current object the given number of cycles in the future. Note that the object must be valid (not destroyed) and still present in the level for the commands to be run.
   * {{{ screen_flash(list int[4] color, (optional) list int[4] delta, int duration) }}}: flashes the screen the given color, and keeps the flash going for duration cycles. If delta is given, the color of the flash will be changed every cycle until the duration expires.
@@ -114,19 +98,13 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ set_var(string varname, variant value) }}}: sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
   * {{{ set_widgets((optional) obj, widget, ...) }}}: Adds a group of widgets to the current object, or the specified object
   * {{{ shake_screen(int x_offset, int y_offset, int x_velocity, int y_velocity) }}}: makes the screen camera shake
-  * {{{ short_array(list) -> callable }}}: Converts a list of integer values into an efficiently accessible object.
-  * {{{ shuffle(list) }}} - Returns a shuffled version of the list. Like shuffling cards.
   * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1, (optional) int debug=0) -> boolean }}}: returns true iff the level contains solid space within the given (x,y,w,h) rectangle. If 'debug' is set, then the tested area will be displayed on-screen.
-  * {{{ sort(list, criteria) }}}: Returns a nicely-ordered list. If you give it an optional formula such as {{{a>b}}} as the criteria it will sort it according to that. This example favours larger numbers first instead of the default of smaller numbers first. The criteria should be deterministic, or else the engine may segfault. A function, such as {{{def(a,b) a > b}}} is not deterministic and will not sort anything.
   * {{{ spawn(string type_id, int midpoint_x, int midpoint_y, int facing | {variables:values}, (optional) commands [cmd]) }}}: Will create a new object of type given by type_id with the given midpoint and facing. Immediately after creation the object will have any commands given by cmd executed on it. You can reference the spawned object with {{{child}}} here. The child object will have the spawned event sent to it, and the parent object will have the child_spawned event sent to it. Note: A similar effect may be achieved with {{{add_object(object(…))}}}, which is useful if you want to pull out the reference to the object for something else - or insert the object from a variable.
   * {{{ spawn_player(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) list of commands cmd) }}}: identical to spawn except that the new object is playable.
   * {{{ split(string, deliminator) }}}: Returns a list of strings separated by the deliminator string. eg, {{{split('test.cfg','.')}}} gives {{{['test', 'cfg']}}}
   * {{{ standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains standable space within the given (x,y,w,h) rectangle
-  * {{{ sum(list[, counter]) }}}: Adds all elements of the list together. If counter is supplied, all elements of the list are added to the counter instead of to 0.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ swallow_mouse_event() }}}: when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
-  * {{{ switch(A, B, C[, D, E[, F, G [, ..., ..., [, Z]]]]) }}}: Evaluate A. If B equals A, run C. Otherwise, if D equals A, evaluate E. Repeat for all args. If we have at the end one even-lettered arg without an odd match to run, this becomes the default value of the function which is evaluated if all else fails.
-  * {{{ switch(value, case1, result1, case2, result2 ... casen, resultn, default) -> value }}}: returns resultn where value = casen, or default otherwise.
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
   * {{{ tbs_process(tbs_client) }}}: processes events for the tbs client
   * {{{ tbs_send(tbs_client, msg) }}}: sends a message through the given tbs_client connection
@@ -135,14 +113,9 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ tile_to_pixel_coords(x, y, (opt)string) -> [x,y] }}}: Gets the center pixel co-ordinates of a given tile co-ordinate. String can be effect the co-ordinates returned. "bounding" -> {{{[x,y,w,h]}}} Bounding rect of the tile. "center" -> {{{[x,y]}}} center co-ordinates of the tile(default)"hex" -> {{{[[x0,y0],[x1,y1],[x2,y2],[x3,y3],[x4,y4],[x5,y5]]}}} Co-ordinates of points around outside of the tile.
   * {{{ tiles_at(x, y) }}} -> [tile_object]: Gives a list of the tiles at the given x, y position. A tile_object has id, info, damage, friction, traction.
   * {{{ time() -> timestamp }}}: returns the current real time
-  * {{{ transform(list, ffl) }}}: Deprecated in favour of map().  Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
   * {{{ translate(str) }}}: returns the translated version of the given string
-  * {{{ unique(list) }}}: Returns a (sorted) list without duplicates.
-  * {{{ unzip(list of lists) -> list of lists }}}: Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
-  * {{{ values(map) -> list }}}: gives the values for a map
   * {{{ write_document(string, map) }}}: String is a file name, and map is a standard FFL map of data. Writes the data to a file. The string should not be a path. Can be retrieved with {{{get_document(string)}}}.
   * {{{ weighted_graph(directed_graph, weight_expression) }}} -> a weighted directed graph
-  * {{{ zip(list1, list2, expr) }}} -> list3. Each element in list 3 is the elements from list 1 and list 2 ran through expr(a, b).
 
 Note: A function defined in an object's prototype can be called from the current object by {{{%{prototype_name}_{function_name}()}}}.
 
