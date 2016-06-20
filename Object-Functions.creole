@@ -5,7 +5,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
 
   * {{{ add_level_module(string lvl, int xoffset, int yoffset) }}}: adds the level module with the given level id at the given offset
 
-  * {{{ a_star_search(weighted_directed_graph, src_node, dst_node, heuristic) }}} -> A list of nodes which represents the 'best' path from src_node to dst_node.
   * {{{ achievement(id) }}}: unlocks the achievement with the given id
   * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
@@ -22,12 +21,9 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
   * {{{ compress(string, (optional) compression_level) }}}: Compress the given string object
   * {{{ cosmic_shift(int xoffset, int yoffset) }}}: adjust position of all objects and tiles in the level by the given offset
-  * {{{ cost_search(weighted_directed_graph, src_node, max_cost) }}} -> A list of all possible points reachable from src_node within max_cost.
-  * {{{ create_graph_from_level(level, (optional) tile_size_x, (optional) tile_size_y) -> directed graph  }}}: Creates a directed graph based on the current level.
   * {{{ decompress(expr) }}}: Tries to decompress the given object, returns the data if successful.
   * {{{ delay_until_end_of_loading(string) }}}: delays evaluation of the enclosed until loading is finished
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
-  * {{{ directed_graph(list_of_vertexes, adjacent_expression) }}} -> a directed graph
   * {{{ eval(str) }}}: Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
@@ -51,7 +47,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
   * {{{ pixel_to_tile_coords(args) -> [x,y] }}}: Gets the tile at the pixel position given in the arguments. The positioncan either be a single list of two values suck as [x,y] or two seperate x,y co-ordinates.
-  * {{{ plot_path(level, from_x, from_y, to_x, to_y, heuristic, (optional) weight_expr, (optional) tile_size_x, (optional) tile_size_y) -> list  }}}: Returns a list of points to get from (from_x, from_y) to (to_x, to_y)
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
   * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
   * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
@@ -90,7 +85,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ translate(str) }}}: returns the translated version of the given string
   * {{{ write_document(string, map) }}}: String is a file name, and map is a standard FFL map of data. Writes the data to a file. The string should not be a path. Can be retrieved with {{{get_document(string)}}}.
-  * {{{ weighted_graph(directed_graph, weight_expression) }}} -> a weighted directed graph
 
 Note: A function defined in an object's prototype can be called from the current object by {{{%{prototype_name}_{function_name}()}}}.
 
