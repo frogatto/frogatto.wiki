@@ -10,6 +10,9 @@
 * `can_load_game()` — returns true if there is a saved game available to load
 * `checkpoint_game()` — saves a checkpoint of the game
 * `save_game()` — saves the current game state
+* `set_save_slot((optional) int slot)` — Allows the user to select the save slot, if no slot is specified a dialog is displayed.
+* `get_save_document(int slot)` — gets the FFL document for the save in the given slot
+
 
 ###### Speech
 * `show_modal(dialog)` — Displays a modal dialog on the screen.
@@ -33,4 +36,5 @@
 
 * `end_script()` — ends the most recent script to have begun.
 
+* `dialog(obj, template)` — Creates a dialog given an object to operate on and a template for the dialog.
 
