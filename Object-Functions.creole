@@ -128,7 +128,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ report() }}}: Write a key and a value into [custom] in the stats.
   * {{{ reduce() }}}: See {{{fold()}}}.
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles. If called with no arguments other than the object, will try desperately to place the object in the level.
-  * {{{ resume_level() }}}: Resume the most recently suspended level. See suspend_level(string) for details.
   * {{{ reverse(list) }}}: reverses the given list
   * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
   * {{{ save_game() }}}: saves the current game state
