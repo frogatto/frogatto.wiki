@@ -42,7 +42,8 @@ FFL provides a number of built-in variables and properties you can read and modi
 
 When writing code in FFL, you have access to a wide library of engine-supplied functions.  This lists what's available, and in what contexts:
 * **[Object Functions](Object-Functions)** — The calls available to an object. This is the core of FFL.
-* **[[Object Functions: Sound]]** — all of our function calls related to sound or music.
+* **[[Object Functions: Sound]]** — tools for controlling the playback of sound or music.
+* **[[Object Functions: Cutscenes and Level Loading]]** — tools for dialogue, and loading/saving/pausing levels.
 
 ###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
