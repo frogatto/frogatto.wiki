@@ -12,4 +12,5 @@
   * {{{ pp(_) }}}: **Removed in 1.4 in favour of lib.debug.pp.** Pretty-print. Returns a human-readable string describing the data structure passed in. Despite the name, does not actually *print* the string. Lossy, abbreviates long lists/maps, doesn't expand many objects. Does indentation. Was designed to, where debug() shows you the //data// of a structure, show you the //structure// of the structure.
   * {{{ objects_known_to_gc() -> [objects] }}}: Return a list of all objects. Can be compared to level.chars to detect memory leaks and profile lifetimes.
   * {{{ report() }}}: Write a key and a value into [custom] in the stats.
+  * {{{ instrument(string name, commands ffl) -> int }}}: Has no effect on the ffl passed in, but prints how long it took to run. (Search for "\nInstrument:" to find the output.)
 
