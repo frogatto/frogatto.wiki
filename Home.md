@@ -49,6 +49,7 @@ When writing code in FFL, you have access to a wide library of engine-supplied f
 * **[[Object Functions: List Manipulation and Control Flow]]** — a large collection of tools to edit/combine/alter lists
 * **[[Object Functions: Debugging Tools]]** — tools for introspection on game state
 * **[[Object Functions: Typecasting and Type Introspection]]** — tools for casting between types, and querying what kind of data a property/variable is.
+* **[[Object Functions: A–Star Pathfinding]]** — Tools for finding the shortest path along a tileset
 
 ###### Anura Data Formats
 * **[Creating Tilesets](Creating-Tilesets)** — How to make tiles for use in the level editor.
