@@ -3,10 +3,10 @@ This page contains a semi-ordered list of most defined function calls you can fi
 
 ----
 
+  * {{{ add_level_module(string lvl, int xoffset, int yoffset) }}}: adds the level module with the given level id at the given offset
 
   * {{{ a_star_search(weighted_directed_graph, src_node, dst_node, heuristic) }}} -> A list of nodes which represents the 'best' path from src_node to dst_node.
   * {{{ achievement(id) }}}: unlocks the achievement with the given id
-  * {{{ add_level_module(string lvl, int xoffset, int yoffset) }}}: adds the level module with the given level id at the given offset
   * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
   * {{{ add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50]) }}}: adds water of the given color in the given rectangle.
@@ -78,12 +78,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ keys(map) -> list }}}: gives the keys for a map
   * {{{ map(list A, B, ffl C) }}}: For each element in list A, run C on it with the element available to C as whatever B is. B is evaluated as a string. For example, {{{map(range(10), start_number, start_number*2)}}} would return a list of even numbers from 0 to 18 inclusive.
   * {{{ mapping(x) }}}: Turns the args passed in into a map. The first arg is a key, the second a value, the third a key, the fourth a value and so on and so forth.
-  * {{{ module_client() }}}: creates a module client object. The object will immediately start retrieving basic module info from the server. module_pump() should be called on it every frame. Has the following fields: **is_complete**: true if the current operation is complete and a new operation can be started. When the module_client is first created it automatically starts an operation to get the summary of modules. **downloaded_modules**: a list of downloaded modules that are currently installed. **module_info**: info about the modules available on the server. **error**: contains an error string if the operation resulted in an error, null otherwise. **kbytes_transferred**: number of kbytes transferred in the current operation **kbytes_total**: total number of kbytes to transfer to complete the operation.
-  * {{{ module_install(module_client, string module_id) }}}: begins downloading the given module and installing it. This should only be called when module_client.is_complete = true (i.e. there is no operation currently underway)
-  * {{{ module_launch(string module_id) }}}: launch the game using the given module.
-  * {{{ module_pump(module_client) }}}: pumps module client events. Should be called every cycle.
-  * {{{ module_rate(module_client, string module_id, int num_stars (1-5), (optional) string review) }}}: begins a request to rate the given module with the given number of stars, optionally with a review.
-  * {{{ module_uninstall(string module_id) }}}: uninstalls the given module
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
