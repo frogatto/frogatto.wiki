@@ -104,8 +104,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ module_rate(module_client, string module_id, int num_stars (1-5), (optional) string review) }}}: begins a request to rate the given module with the given number of stars, optionally with a review.
   * {{{ module_uninstall(string module_id) }}}: uninstalls the given module
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
-  * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
-  * {{{ music_onetime(string id) }}}: plays the music file given by 'id' once
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
   * {{{ objects_known_to_gc() -> [objects] }}}: Return a list of all objects. Can be compared to level.chars to detect memory leaks and profile lifetimes.
@@ -116,7 +114,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ plot_x(int x) }}}: plots a vertical debug line at the given position
   * {{{ plot_y(int x) }}}: plots a horizontal debug line at the given position
   * {{{ pp(_) }}}: **Removed in 1.4 in favour of lib.debug.pp.** Pretty-print. Returns a human-readable string describing the data structure passed in. Despite the name, does not actually *print* the string. Lossy, abbreviates long lists/maps, doesn't expand many objects. Does indentation. Was designed to, where debug() shows you the //data// of a structure, show you the //structure// of the structure.
-  * {{{ preload_sound(string id) }}}: preload the given sound so it'll be in the sound effects cache
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
   * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
   * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
@@ -153,15 +150,11 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ sinh(x) }}}: Standard hyperbolic sine function.
   * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1, (optional) int debug=0) -> boolean }}}: returns true iff the level contains solid space within the given (x,y,w,h) rectangle. If 'debug' is set, then the tested area will be displayed on-screen.
   * {{{ sort(list, criteria) }}}: Returns a nicely-ordered list. If you give it an optional formula such as {{{a>b}}} as the criteria it will sort it according to that. This example favours larger numbers first instead of the default of smaller numbers first. The criteria should be deterministic, or else the engine may segfault. A function, such as {{{def(a,b) a > b}}} is not deterministic and will not sort anything.
-  * {{{ sound(string id, decimal volume) }}}: plays the sound file given by 'id'
-  * {{{ sound_loop(string id, decimal volume) }}}: plays the sound file given by 'id' in a loop
-  * {{{ sound_volume(int volume) }}}: sets the volume of sound effects
   * {{{ spawn(string type_id, int midpoint_x, int midpoint_y, int facing | {variables:values}, (optional) commands [cmd]) }}}: Will create a new object of type given by type_id with the given midpoint and facing. Immediately after creation the object will have any commands given by cmd executed on it. You can reference the spawned object with {{{child}}} here. The child object will have the spawned event sent to it, and the parent object will have the child_spawned event sent to it. Note: A similar effect may be achieved with {{{add_object(object(…))}}}, which is useful if you want to pull out the reference to the object for something else - or insert the object from a variable.
   * {{{ spawn_player(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) list of commands cmd) }}}: identical to spawn except that the new object is playable.
   * {{{ split(string, deliminator) }}}: Returns a list of strings separated by the deliminator string. eg, {{{split('test.cfg','.')}}} gives {{{['test', 'cfg']}}}
   * {{{ sqrt(x) }}}: Returns the square root of x.
   * {{{ standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains standable space within the given (x,y,w,h) rectangle
-  * {{{ stop_sound(string id) }}}: stops the sound that the current object is playing with the given id
   * {{{ sum(list[, counter]) }}}: Adds all elements of the list together. If counter is supplied, all elements of the list are added to the counter instead of to 0.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ swallow_mouse_event() }}}: when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
