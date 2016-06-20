@@ -30,7 +30,7 @@ If you're doing something *really* sophisticated with this, you might still be a
 
 * `sound_pan(string sound_file_name, [decimal,decimal] stereo)` — using similar 'ownership' ideas as `stop_sound` does, this grabs the sound corresponding to the given name, and adjusts its current panning setting.
 
-* `sound_volume(int volume)` — for this individual object, sets the 'master' volume for all sound effects (this applies only to sound effects that are "owned" by this individual object).  Note that music is exempt from this.
+* `sound_volume(int volume)` — for this individual object, sets the 'master' volume for all sound effects (this applies only to sound effects that are "owned" by this individual object).  `volume` is an integer ranging from 0 to 127.  Note that music is exempt from this.
 
 * `preload_sound(string id)` — when sounds in Anura are played, they're typically loaded on-demand, and then cached in memory - the danger here is that if the sound file in question is huge, this could induce a stutter/delay when it first loads in - this could be much less harmful if it was forced to happen at the start of loading the level (such as by us manually using this function in on_start_level or something), rather than happening in the middle of ongoing gameplay.  This function allows us to fetch them ahead of time, so that there's not a delay when they're actually loaded in.
 
