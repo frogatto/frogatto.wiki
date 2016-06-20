@@ -3,13 +3,8 @@ This page contains a semi-ordered list of most defined function calls you can fi
 
 ----
 
-  * {{{ add_level_module(string lvl, int xoffset, int yoffset) }}}: adds the level module with the given level id at the given offset
 
-  * {{{ achievement(id) }}}: unlocks the achievement with the given id
-  * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
-  * {{{ add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50]) }}}: adds water of the given color in the given rectangle.
-  * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
   * {{{ animate(custom_obj obj, map attr, map options) }}}: Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as {{{ {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null} }}}. Additional easings (as visualised on [[easings.net|http://easings.net]]) can be found in lib.math. replace_existing works on animations with the same name; so if you have `foo` and `bar` both running and queue up another animation named `bar` with `replace_existing: false`, the newly-queued animation will run after bar has completed. Example: {{{animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })}}}
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
   * {{{ bind_closure(fn, obj) }}}: binds the given lambda fn to the given object closure
@@ -17,10 +12,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ circle_light(object, radius) }}}: creates a circle of light with the given radius
   * {{{ clear_textv(object) }}}: Clears all the custom text from the object
   * {{{ clear_widgets(obj) }}}: Clears all widgets from the object.
-  * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
-  * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
   * {{{ compress(string, (optional) compression_level) }}}: Compress the given string object
-  * {{{ cosmic_shift(int xoffset, int yoffset) }}}: adjust position of all objects and tiles in the level by the given offset
   * {{{ decompress(expr) }}}: Tries to decompress the given object, returns the data if successful.
   * {{{ delay_until_end_of_loading(string) }}}: delays evaluation of the enclosed until loading is finished
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
@@ -34,45 +26,28 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ get_document(string filename) }}}: Return a reference to the given JSON document. Compliments {{{set_document(string, data)}}}.
   * {{{ get_files_in_dir(path) }}}: Returns a list of the files in the given directory
   * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
-  * {{{ get_object(level, string label) -> object|null }}}: Returns the object that is present in the given level that has the given label, or null if it could not be found.
-  * {{{ get_object_or_die(level, string label) -> object }}}: Returns the object that is present in the given level that has the given label. The engine will throw an error and halt if the object can't be found.
+has the given label. The engine will throw an error and halt if the object can't be found.
   * {{{ get_widget(object obj, string id) }}}: returns the widget with the matching id for given object
-  * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
   * {{{ hex_get_random_tile(regex, (opt)count) -> hex_tile object(s) }}}: Generates either a single random tile or an array of count random tiles, picked from the given regular expression
   * {{{ hex_get_tile(string) -> hex_tile object }}}: Returns a hex tile object with the given name.
   * {{{ hex_get_tile_at(hexmap, x, y) -> hex_tile object }}}: Finds the hex tile at the given level co-ordinates
   * {{{ hex_location(x,y,string dir) -> [x,y] }}}: calculates the co-ordinates of the tile in the given direction.
   * {{{ hex_pixel_coords(x,y) -> [x,y] }}}: Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
-  * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
-  * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
-  * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
-  * {{{ pixel_to_tile_coords(args) -> [x,y] }}}: Gets the tile at the pixel position given in the arguments. The positioncan either be a single list of two values suck as [x,y] or two seperate x,y co-ordinates.
+
+
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
   * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
-  * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
-  * {{{ rect_current(int x, int y, int w, int h, int xvelocity, int yvelocity, int strength) -> current generator object }}}: creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's rect_current to attach it to an object and thus place it in the level.
   * {{{ regex_match(string, re_string) -> string }}}: returns null if not found, else returns the whole string or a list of sub-strings depending on whether blocks were demarcated.
   * {{{ regex_replace(string, string, string) -> string }}}: Unknown.
-  * {{{ remove_level_module(string lvl) }}}: removes the given level module
-  * {{{ remove_object(object) }}}: removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
-  * {{{ remove_water(int x1, int y1, int x2, int y2) }}}: removes water that has the given rectangular area.
-  * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles. If called with no arguments other than the object, will try desperately to place the object in the level.
   * {{{ rotate_rect(int center_x, int center_y, int rotation, int[8] rect) -> int[8] }}}: rotates rect and returns the result
   * {{{ schedule(int cycles_in_future, list of commands) }}}: schedules the given list of commands to be run on the current object the given number of cycles in the future. Note that the object must be valid (not destroyed) and still present in the level for the commands to be run.
-  * {{{ screen_flash(list int[4] color, (optional) list int[4] delta, int duration) }}}: flashes the screen the given color, and keeps the flash going for duration cycles. If delta is given, the color of the flash will be changed every cycle until the duration expires.
-  * {{{ scroll_to(object target) }}}: scrolls the screen to the target object
   * {{{ set_clipboard_text(str x) }}}: Equivalent of copying some text to the clipboard. Ctrl-c for FFL. See also get_clipboard_text().
-  * {{{ set_group((optional)int group_id) }}}: sets the current object to have the given group id, or to be in no group if group_id is not given
+
   * {{{ set_mid(object, target) }}}: Sets the {{{object}}}'s midpoint to that of target. Target may be a list or another object. Set(mid_xy, obj.mid_xy) does the same thing, though, so this can be considered deprecated.
-  * {{{ set_solid(x1, y1, x2, y2, boolean is_solid=false) }}}: modifies the solidity of the level such that the rectangle given by (x1, y1, x2, y2) will have its solidity set to the value of is_solid
   * {{{ set_var(string varname, variant value) }}}: sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
   * {{{ set_widgets((optional) obj, widget, ...) }}}: Adds a group of widgets to the current object, or the specified object
-  * {{{ shake_screen(int x_offset, int y_offset, int x_velocity, int y_velocity) }}}: makes the screen camera shake
-  * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1, (optional) int debug=0) -> boolean }}}: returns true iff the level contains solid space within the given (x,y,w,h) rectangle. If 'debug' is set, then the tested area will be displayed on-screen.
-  * {{{ spawn(string type_id, int midpoint_x, int midpoint_y, int facing | {variables:values}, (optional) commands [cmd]) }}}: Will create a new object of type given by type_id with the given midpoint and facing. Immediately after creation the object will have any commands given by cmd executed on it. You can reference the spawned object with {{{child}}} here. The child object will have the spawned event sent to it, and the parent object will have the child_spawned event sent to it. Note: A similar effect may be achieved with {{{add_object(object(…))}}}, which is useful if you want to pull out the reference to the object for something else - or insert the object from a variable.
-  * {{{ spawn_player(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) list of commands cmd) }}}: identical to spawn except that the new object is playable.
+
   * {{{ split(string, deliminator) }}}: Returns a list of strings separated by the deliminator string. eg, {{{split('test.cfg','.')}}} gives {{{['test', 'cfg']}}}
-  * {{{ standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains standable space within the given (x,y,w,h) rectangle
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ swallow_mouse_event() }}}: when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
@@ -80,14 +55,9 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ tbs_send(tbs_client, msg) }}}: sends a message through the given tbs_client connection
   * {{{ text(string text, (optional)string font='default', (optional)int size=2, (optional)bool centered=false) }}}: adds text for the current object. Frogatto proxies this through the text_controller for more control. Uses a bitmap font, if you want a vector-based font use {{{textv()}}}.
   * {{{ textv(object, text_map, ...) }}}: Adds text objects to the object. {{{object}}} format: {{{ {text:<string>, align: "left|right|center", size:<n>, rect:[x,y,w,h]} }}}. Uses a vector font instead of a bitmap font like {{{text()}}} does.
-  * {{{ tile_to_pixel_coords(x, y, (opt)string) -> [x,y] }}}: Gets the center pixel co-ordinates of a given tile co-ordinate. String can be effect the co-ordinates returned. "bounding" -> {{{[x,y,w,h]}}} Bounding rect of the tile. "center" -> {{{[x,y]}}} center co-ordinates of the tile(default)"hex" -> {{{[[x0,y0],[x1,y1],[x2,y2],[x3,y3],[x4,y4],[x5,y5]]}}} Co-ordinates of points around outside of the tile.
-  * {{{ tiles_at(x, y) }}} -> [tile_object]: Gives a list of the tiles at the given x, y position. A tile_object has id, info, damage, friction, traction.
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ translate(str) }}}: returns the translated version of the given string
   * {{{ write_document(string, map) }}}: String is a file name, and map is a standard FFL map of data. Writes the data to a file. The string should not be a path. Can be retrieved with {{{get_document(string)}}}.
-
-Note: A function defined in an object's prototype can be called from the current object by {{{%{prototype_name}_{function_name}()}}}.
-
 
 ----
 
