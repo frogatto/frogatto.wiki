@@ -51,10 +51,3 @@
 ###### Global Player-Tracking
 * `achievement(id)` — unlocks the achievement with the given id
 
-###### Hex Tile Management
-* `hex_get_random_tile(regex, (opt)count) -> hex_tile object(s)` — Generates either a single random tile or an array of count random tiles, picked from the given regular expression
-* `hex_get_tile(string) -> hex_tile object` — Returns a hex tile object with the given name.
-* `hex_get_tile_at(hexmap, x, y) -> hex_tile object` — Finds the hex tile at the given level co-ordinates
-* `hex_location(x,y,string dir) -> [x,y]` — calculates the co-ordinates of the tile in the given direction.
-* `hex_pixel_coords(x,y) -> [x,y]` — Converts a pair of pixel co-ordinates to the corresponding tile co-ordinate.
-
