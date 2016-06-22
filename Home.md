@@ -70,6 +70,7 @@ When writing code in FFL, you have access to a wide library of engine-supplied f
 ###### Miscellaneous Engine Reference
 A collection of various documents describing data formats and so on for different parts of the engine. 
 * **[Audio and Image File Formats](Audio-and-Image-File-Formats)** — What formats (and special rules) our Image and Audio files must conform to.
+* **[[Hex Tile Support]]** — support for [Battle for Wesnoth](http://www.wesnoth.org)-style hex tiles.
 * **[Command Line Options](Command-Line-Options)** — a list of what Anura responds to
 * **[Repeating Segmented Levels](Creating-Repeating-Arcade-Levels)** — as seen in the 'arcade' segment of Frogatto.
 * **[[Custom-drawing-with-uv-mapping]]** — How to deform sprites from their normal, rectangular shape
