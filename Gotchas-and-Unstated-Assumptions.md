@@ -36,3 +36,18 @@ Every engine has warts, we're no exception.  Some of these are bad things we've 
     find_surface: "def(u,v) _find_ceiling_open(u,v,0)",
     _find_ceiling_open: "def(u,v,counter) if(solid(level,u-1,v,2,2,'debug'), if(counter<max_recursion_depth, _find_ceiling_open(u,v+2,counter+1), [u,v]), [u,v])",
 ```
+
+**The better way to do safe recursion is to use a built-in engine-level feature that enables [tail-call optimization](https://en.wikipedia.org/wiki/Tail_call).**  There are a number of engine-level tricks that programming languages can do which can allow it to not have to allocate more memory to repeatedly call the same function, if it's sure it's *the exact same function*.  If you supply a function in the following form, it'll allow it to use this optimization:
+
+> This particular example is an implementation of the 'factorial' function from math; i.e. the function where `factorial(2) = 3 * 2 * 1`, or `factorial(5) = 5 * 4 * 3 * 2 * 1`.
+
+```
+factorial: "def(int n) ->int
+base n <= 1: 1
+recursive: n*factorial(n-1)"
+```
+
+There are a few special restrictions here;  you can only have one recursive call in the `recursive` segment.  The `base` segment may not have any recursive calls in it.  The `base` segment exists because many formulas like this are equal to a simpler (or strange) value when `n` is equal to `0` or `1`; it's possible to have more than one `base` segment, since some common formulas like the 'fibonacci' sequence (1 1 2 3 5, etc) have special rules for both the first and second position.
+
+This sort of style of breaking a function into what are *basically* if/else clauses for various sets of values are what some other languages call 'guards', or 'pattern matching'.  We don't use this syntax anywhere else in Anura, but it's a name worth knowing, since some other programming languages use it extensively (like Haskell, or Elm).
+
