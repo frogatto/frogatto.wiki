@@ -17,7 +17,7 @@
 
 ###### Object Manipulation
 * `get_object(level, string label) -> object|null` — Returns the object that is present in the given level that has the given label, or null if it could not be found.
-* `get_object_or_die(level, string label) -> object` — Returns the object that is present in the given level that 
+* `get_object_or_die(level, string label) -> object` — Returns the object that is present in the given level that has the given label.  If it cannot find any such object, it will immediately assert the game.
 * `add_object(object)` — inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
 * `remove_object(object)` — removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
 
