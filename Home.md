@@ -97,6 +97,11 @@ A bunch of random articles about various various engine features or whatnot that
 * [[Strict-Mode]]
 * [[Style-Guide-for-2014]]
 * [[The-Animate-Function]]
+* https://frogatto.com/2012/04/24/developing-games-using-the-frogatto-engine-part-1/
+* https://frogatto.com/2012/04/28/developing-games-using-the-frogatto-engine-part-2/
+* https://frogatto.com/2012/05/15/developing-games-using-the-frogatto-engine-part-3/
+* https://frogatto.com/2012/05/05/how-event-handling-in-frogatto-works/
+* https://frogatto.com/2012/05/25/a-gentle-introduction-to-frogatto-formula-language/
 
 #### Legacy
 Stuff we should probably remove - I'm collecting it here to have a once-over before we delete the pages in question.  These refer to engine features which have been either heavily deprecated, or completely removed, in the latest version of Anura.  Don't use any of the features referenced here, for obvious reasons.
