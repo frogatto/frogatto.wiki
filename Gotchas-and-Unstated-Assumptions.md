@@ -29,25 +29,27 @@ Every engine has warts, we're no exception.  Some of these are bad things we've 
   **We have implemented a new garbage-collection system which is meant to ameliorate some of this** - when a level ends, we'll do a garbage-collection pass to get rid of circular references.  The above suggestions, however, are still very much worth following, unless you have a strong reason to have a circular reference, try to avoid having one.  (I.e. such a situation would be one where it's just the most natural thing to have a child that does stuff to its parent, and a parent that does stuff to its child - and trying to work out some alternate way of sending the signals would be very convoluted.)  Our garbage collection system seems to work reasonably well, but the sample size of games-made-in-our-engine that have been tested against it is quite small, and it also only runs at the end of a level.  If you have a game with any levels that can run for indeterminate lengths of time (say, a civ-style game where someone effectively runs in the same gameplay context for hours), the garbage-collector will never get fired.
 
 ###### General Programming
- * Excessive recursion can cause a 'stack overflow'; a situation where the chunk of memory designed to hold the list of functions that we're currently running runs out of room to store new ones.  There are two ways to avoid this; one is to wrap whatever recursive function you're calling with a simple counter to prevent it from running too many times. Frogatto's used this a few times; it's got a global variable called `max_recursion_depth` which gets used by various functions to prevent recursing too deeply.
+ * Excessive recursion can cause a 'stack overflow'; a situation where the chunk of memory designed to hold the list of functions that we're currently running runs out of room to store new ones.  **In general, you should be concerned if you're writing anything that triggers this - even if it's possible to fix it so it doesn't "blow the stack", what you're doing may cause some performance problems.**  Since you're looping over a function indefinitely, you might stall the current frame of the game until you finish calculating whatever it is you're doing, which will make the game stutter right when that happens.  Anura has no way to "set aside" long-and-complex calculations to happen over multiple frames (a programming concept known as 'threading'); everything you run needs to finish up within the 20ms of time between each graphical frame where the screen gets redrawn.
+
+   There are two ways to avoid this; one is to wrap whatever recursive function you're calling with a simple counter to prevent it from running too many times. Frogatto's used this a few times; it's got a global variable called `max_recursion_depth` which gets used by various functions to prevent recursing too deeply.
 
    Here's an example of some code that used this.  This code was meant to take an object positioned inside some solid rectangle, and to test the solidity of individual 2-pixel-wide rectangles, going down, until it finds the first open one (i.e. discovers the 'bottom' of the solid area).
-```
+   ```
     find_surface: "def(u,v) _find_ceiling_open(u,v,0)",
     _find_ceiling_open: "def(u,v,counter) if(solid(level,u-1,v,2,2,'debug'), if(counter<max_recursion_depth, _find_ceiling_open(u,v+2,counter+1), [u,v]), [u,v])",
-```
+   ```
 
-**The better way to do safe recursion is to use a built-in engine-level feature that enables [tail-call optimization](https://en.wikipedia.org/wiki/Tail_call).**  There are a number of engine-level tricks that programming languages can do which can allow it to not have to allocate more memory to repeatedly call the same function, if it's sure it's *the exact same function*.  If you supply a function in the following form, it'll allow it to use this optimization:
+   **The better way to do safe recursion is to use a built-in engine-level feature that enables [tail-call optimization](https://en.wikipedia.org/wiki/Tail_call).**  There are a number of engine-level tricks that programming languages can do which can allow it to not have to allocate more memory to repeatedly call the same function, if it's sure it's *the exact same function*.  If you supply a function in the following form, it'll allow it to use this optimization:
 
-> This particular example is an implementation of the 'factorial' function from math; i.e. the function where `factorial(2) = 3 * 2 * 1`, or `factorial(5) = 5 * 4 * 3 * 2 * 1`.
+   > This particular example is an implementation of the 'factorial' function from math; i.e. the function where `factorial(2) = 3 * 2 * 1`, or `factorial(5) = 5 * 4 * 3 * 2 * 1`.
 
-```
+   ```
 factorial: "def(int n) ->int
 base n <= 1: 1
 recursive: n*factorial(n-1)"
-```
+   ```
 
-There are a few special restrictions here;  you can only have one recursive call in the `recursive` segment.  The `base` segment may not have any recursive calls in it.  The `base` segment exists because many formulas like this are equal to a simpler (or strange) value when `n` is equal to `0` or `1`; it's possible to have more than one `base` segment, since some common formulas like the 'fibonacci' sequence (1 1 2 3 5, etc) have special rules for both the first and second position.
+   There are a few special restrictions here;  you can only have one recursive call in the `recursive` segment.  The `base` segment may not have any recursive calls in it.  The `base` segment exists because many formulas like this are equal to a simpler (or strange) value when `n` is equal to `0` or `1`; it's possible to have more than one `base` segment, since some common formulas like the 'fibonacci' sequence (1 1 2 3 5, etc) have special rules for both the first and second position.
 
-This sort of style of breaking a function into what are *basically* if/else clauses for various sets of values are what some other languages call 'guards', or 'pattern matching'.  We don't use this syntax anywhere else in Anura, but it's a name worth knowing, since some other programming languages use it extensively (like Haskell, or Elm).
+   This sort of style of breaking a function into what are *basically* if/else clauses for various sets of values are what some other languages call 'guards', or 'pattern matching'.  We don't use this syntax anywhere else in Anura, but it's a name worth knowing, since some other programming languages use it extensively (like Haskell, or Elm).
 
