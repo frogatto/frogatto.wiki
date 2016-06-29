@@ -31,7 +31,7 @@ Every engine has warts, we're no exception.  Some of these are bad things we've 
 ###### General Programming
  * Excessive recursion can cause a 'stack overflow'; a situation where the chunk of memory designed to hold the list of functions that we're currently running runs out of room to store new ones.  There are two ways to avoid this; one is to wrap whatever recursive function you're calling with a simple counter to prevent it from running too many times. Frogatto's used this a few times; it's got a global variable called `max_recursion_depth` which gets used by various functions to prevent recursing too deeply.
 
-Here's an example of some code that used this.  This code was meant to take an object positioned inside some solid rectangle, and to test the solidity of individual 2-pixel-wide rectangles, going down, until it finds the first open one (i.e. discovers the 'bottom' of the solid area).
+   Here's an example of some code that used this.  This code was meant to take an object positioned inside some solid rectangle, and to test the solidity of individual 2-pixel-wide rectangles, going down, until it finds the first open one (i.e. discovers the 'bottom' of the solid area).
 ```
     find_surface: "def(u,v) _find_ceiling_open(u,v,0)",
     _find_ceiling_open: "def(u,v,counter) if(solid(level,u-1,v,2,2,'debug'), if(counter<max_recursion_depth, _find_ceiling_open(u,v+2,counter+1), [u,v]), [u,v])",
