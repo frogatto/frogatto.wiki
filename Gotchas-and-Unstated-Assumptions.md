@@ -12,9 +12,12 @@ Every engine has warts, we're no exception.  Some of these are bad things we've 
  * Dynamic removal or addition of feet can sometimes cause an object to erroneously think it has illegally overlapped the ground it's standing on.  I suspect that due to the shape of the underlying solidity box (an inverted "house" silhouette, done to allowing walking up slopes), that 1 pixel's worth of height might be getting rounded off by the algorithm to determine the diagonals, making the object a pixel taller or shorter in one state.
 
 
-###### Collisions:
- * Objects can't move in the X direction, via acceleration, unless they have traction.  This does not apply to Y.  There is also `traction_in_air` and `traction_in_water`. These are normalized to a scale of 0-1000.
+###### Physics:
+ * Objects can't move in the X direction, via acceleration, unless they have `traction`.  Traction is normalized to a scale of `0`-`1000`, where `1000` represents 100%; what this percentage measures is how much of your acceleration will actually get applied - if your traction is only 500, your acceleration will effectively get halved.  This mechanism does not apply to acceleration on the Y-axis.
 
+  There are also two other settings: `traction_in_air` and `traction_in_water`.  These exist to make it so that landborne (walking, ambulatory) creatures that aren't supposed to have any ability to fly, _don't_.  By having `traction_in_air` set to zero, the moment their feet leave the ground, they lose all X-axis acceleration.  This allows us to have nice physical behavior where they'll briefly become airborne by jumping off small ledges and such, and not rocket forward.  Without this, they'd be in a new condition where their normal forward acceleration of walking was still being added to their velocity, but suddenly, by being airborne, they'd no longer be affected by the built-in `friction` behavior, the lack of which in practice tends to multiply their speed by a factor of 5-10x.
+
+   The reason we don't apply this to the Y-axis is that most such landborne creatures will always have the standard downward y-acceleration of gravity, regardless of whether their feet are on the ground or not.
 
 ###### Performance:
  * An object will become inactive when it is half a screen width off the screen.  What this means is that the object is essentially 'paused';  it will not change its position, and will not process any formulas in its events.  This is done for speed reasons.  If you absolutely need an object to never do this, you can set "always_active".   Another very useful setting is dies_on_inactive, which will delete an object instead of pausing it.  This is very useful for shots passing offscreen, or for effect particles.
