@@ -1,7 +1,7 @@
 # FFL FAQ
 
 Q: I'm writing some expressions in FFL, I keep quitting the game and reloading after updating the file, this is a pain as it often crashes with an assertion error if I get something slightly wrong.   
-A: Don't do it that way, Press ctrl+d in game to bring up the debug console, you can paste (ctrl+v) and copy (ctrl+c) expressions to and from there and best of all the assertions don't cause the game to crash, so that you can test till your happy the code works the way you intend.  Also you know the game has a full built-in text editor which updates the behaviour in real time.  Press ctrl+e for the in-game editor then the code button at the top brings up the code for the currently selected object.   
+A: Don't do it that way, Press ctrl+d in game to bring up the debug console, you can paste (ctrl+v) and copy (ctrl+c) expressions to and from there and best of all the assertions don't cause the game to crash, so that you can test till you're happy the code works the way you intend.  Also you know the game has a full built-in text editor which updates the behaviour in real time.  Press ctrl+e for the in-game editor then the code button at the top brings up the code for the currently selected object.   
   
 Q: When I try to set the value in an array it doesn't work. e.g set(some_list[1], 5)  
 A: Lists items are immutable, you need to set the whole list, set(some_list, some_list[0] + [5] +some_list[2:]), there is a convenience function in data/functions.cfg called list_replace_elements().  
@@ -11,7 +11,7 @@ A: Did you ensure that you used set(...) to actual put the return value somewher
   
 Q: I wanted to write multiple sequential FFL statements, but it complained of errors.   
 A1: FFL statements need to be enclosed in square brackets, thus making them a list.  Then each statement will be executed.  
-A2: There is no gaurantee that ffl statements are going to be sequentially evaluated. This means that [set(xx,5), debug(xx)] will display false(null) the default value for an uninitialized variable.  
+A2: There is no guarantee that FFL statements are going to be sequentially evaluated. This means that [set(xx,5), debug(xx)] will display false(null) the default value for an uninitialized variable.  
   
 Q: What are all these on_xxxx things?   
 A: Those are event handlers called in response to the given event. The value of them is the FFL to be executed in response.  e.g on_process:"debug('A statement')".  on_process is called at the tick frequency that the game runs (which practically means it's called 50 times a second). There are lots of different handlers see here([Object Events](https://github.com/frogatto/frogatto/wiki/ObjectEvents)) for a list.  
@@ -25,10 +25,10 @@ A: One might try doing it this way.
 > [set(xx, v), debug(v)] where v = 5  
   
 Q: I see the word context used as a variable in some files, what's this for?   
-A: It is a remnant from the way map/etc used to work and is no longer nescessary. The scope of execution inside these functions, limits the namespace making context unnecessary.  
+A: It is a remnant from the way map/etc used to work and is no longer necessary. The scope of execution inside these functions, limits the namespace making context unnecessary.  
   
 Q: I want to store information somewhere between calls to the FFL, how?   
-A: Firstly is the information temporary or does it require more permanance (i.e serialized and written out when the object is saved). If the information is temporary use self.tmp.xxx where xxx is the new variable name or just tmp.xxx. If your new variable should be saved use self.vars.xxx, or vars.xxx, where xxx is the new variable name.  
+A: Firstly is the information temporary or does it require more permanence (i.e serialized and written out when the object is saved). If the information is temporary use self.tmp.xxx where xxx is the new variable name or just tmp.xxx. If your new variable should be saved use self.vars.xxx, or vars.xxx, where xxx is the new variable name.  
   
 Q: How do I define my own functions?   
 A: functions: "def f1(x,y) ...; def f2(x,y) ...; 1"   
@@ -82,7 +82,7 @@ A: In order to make them easy to use, the symbol value is supplied which represe
 Q: Wait! The above example looks fishy, why is there a pair of parenthesis around the key symbol?  
 A: Next question! Nothing to see here, just move along.  Just kidding.  Because of how maps are constructed, i.e. key values can be specified as strings when constructing a map with or without quotation marks. so that 'id' is equivalent to id.  The downside of this is that when using a key in this way inside a map statement the key symbol is treated as a string literal.  Thus to protect it we need to enclose it in parenthesis to indicate that we want the symbol value.   
   
-Q: Wait! You didn't mention zipWith earlier   
+Q: Wait! You didn't mention zipWith earlier!  
 A: Well I decided it really should be added as a primitive function and only just added it. There is the FFL function _zip_with that has been defined in data/functions.cfg, it's use is the same, but it will run slower and it requires an anonymous function to work. _zip_with([1,2,3],[4,5,6],def(a,b)a+b)   
   
 Q: I want a complex example of some FFL to work through, just not too complex.   
@@ -114,7 +114,7 @@ A: if(truth_condition, statement_if_true, statement_if_false)
 So by nesting the basic if() statement we can chain together if/else logic.  
 
 Q: What is where for?   
-A: It's used simplify statements that might be used in multiple places in an expression, or just to keep the logic clear. It can be thought of as macro expansion, in simple terms, but tt's more expressive than a straight macro expansion, in that where gets evaluated before being substituted into the expression.   
+A: It's used simplify statements that might be used in multiple places in an expression, or just to keep the logic clear. It can be thought of as macro expansion, in simple terms, but it's more expressive than a straight macro expansion, in that where gets evaluated before being substituted into the expression.   
 > e.g. [set(vars.button_left,b),debug('Left button assigned to ', b),set(vars.buttons,vars.buttons+b)]  
 >        where b = find(button_list, value.id = 'left')  
 
