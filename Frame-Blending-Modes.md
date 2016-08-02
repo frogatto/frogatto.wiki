@@ -31,11 +31,38 @@ blend: "alpha_blend",
 blend:["src_alpha","one_minus_src_alpha"],
 `
 
+The set of acceptable values for blend is:
+```
+ZERO,
+ONE,
+SRC_COLOR,
+ONE_MINUS_SRC_COLOR,
+DST_COLOR,
+ONE_MINUS_DST_COLOR,
+SRC_ALPHA,
+ONE_MINUS_SRC_ALPHA,
+DST_ALPHA,
+ONE_MINUS_DST_ALPHA,
+CONSTANT_COLOR,
+ONE_MINUS_CONSTANT_COLOR,
+CONSTANT_ALPHA,
+ONE_MINUS_CONSTANT_ALPHA,
+```
+
 Or you can change the blend equation:
 
 `
 blend_equation: "add", or blend_equation: "subtract", or if you want different rgb and alpha equations do blend_equation:["add","subtract"]
 `
+The set of valid blend equations is:
+```
+ADD,
+SUBTRACT,
+REVERSE_SUBTRACT,
+MIN,
+MAX,
+```
+
 
 ### Address Modes:
 You can also choose the rules for texture address modes.  A texture address mode specifies what to do when you access the texture outside the co-ordinate range of the texture. So the options are `clamp` - use the value at the edge of the texture. `wrap` - use the value modulo the texture size, `border` - use the given border_color (defaults to white) and `mirror` - reflect the co-ordinate back across the appropriate axis.  In place of simply `image: "some_file.png",` you can have:
