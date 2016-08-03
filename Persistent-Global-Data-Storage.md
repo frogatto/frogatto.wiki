@@ -1,4 +1,4 @@
-##### Background/Rationale
+#### Background/Rationale
 As you know from reading the rest of this wiki, all objects in Anura can store their own local variables;  however, these variables will be cleared on numerous occasions.  This leads to a serious question:  **How do I store permanent variables?**
 
 The two major causes for variable deletion are:
@@ -7,8 +7,8 @@ The two major causes for variable deletion are:
 
 We have built-in behavior for the player object, which is otherwise very helpful for building many game types, which causes this - when the player object 'dies' (whether by a deliberate trigger, or by its hitpoints depleting to zero), "the level and player object" will either be completely reset to their default state, or if a save-point is present, the state of "the level and player object" at the time the player saved, will be loaded.  This is a huge convenience for someone modding the engine, because it means you generally don't have to worry about tracking and managing data at all to have working save/load functionality - it's a default choice that's right for the vast number of things a modder will want to do.
 
-###Tools:
-##### The Player Object
+##Tools:
+#### The Player Object
 The player object itself progresses between levels, and carries its own state between them - i.e. if you finish a hypothetical "Level #1" with 2/3 of your hitpoints, and start on "Level #2", you'll still have 2/3 of your hitpoints.  This extends to **all** state stored in the player object, not just built-in values like hitpoints, which means that you can store any arbitrary data in the player.  You can store records of quests and stuff the player has done, but a more important nuance is **you can store data about other objects**.
 
 You can store anything you want to in the player - this means that complex records can be stored describing what conversations the player has had with other NPCs.  In Frogatto, we've used this to write our own set of custom library functions in the `player_controlled` prototype, such as `store_event()` and `get_stored_event()` - these are totally modder-provided, rather than being part of the engine.
@@ -26,13 +26,52 @@ on_ready_to_start_game: "[add_object(stored_player), teleport('the-name-of-my-fi
 (Note that either `add_object` or `spawn_player` are valid choices in either of these cases)
 
 
-##### Respawns Flag
+#### Respawns Flag
 There is a simple, built-in boolean variable available as a top-level property in custom objects, called  `respawns`.  As the player progresses through the game, any objects which have this set to true will record a piece of data.  Rather than storing this in some proprietary, engine-internal bit of storage, this actually just gets stored in the player object, in a field called `objects_destroyed`, which has records for each level.  If any object finds itself listed in that data structure, it'll abstain from spawning when the player returns to a level; this in effect makes it like the object was permanently acquired, and can't be picked up again (or permanently killed, and can't be fought again).
 
-We use this for coins and other such acquirable objects in frogatto.
+We use this for coins and other such acquirable objects in Frogatto - it's currently used in our `item_acquirable.cfg` prototype.
 
 
-##### Save Games
+#### Save Games
 It's been mentioned above, but for completeness' sake, it's worth covering this in detail:  By calling the `save_game()` function inside an anura object, the current state of the player and the current level will be written into a save file.
 
 `checkpoint_game()`  does ???
+
+
+#### Globals
+There is a global data structure, which can store any child elements in it (just a key->value store).  This will store objects across player deaths, but **not** across sessions; if you reboot Frogatto, this data value will have been deleted.
+
+Writing to this is as simple as:
+```
+set(globals.temporary_message, 'you started playing on ${get_system_time()}')  
+```
+Reading is even simpler:
+```
+globals.temporary_message
+```
+
+#### Registry
+The registry structure works a lot like the globals structure, but is permanent across launches.  It's useful for permanently storing something like the high score a player has earned, if you're doing a simple arcade game.
+
+Usage for writing is in the form:
+```
+set(registry.level_one_high_score, level.player.score),
+```
+Usage for reading is in the form:
+```
+registry.level_one_high_score
+```
+
+
+###### Example Usage
+We combined both the global storage, and the registry, to write messages to the screen in Frogatto's old Arcade mode.  We wrote to it with this (note that 'Wild New Wonder' was the name of the level - each separate arcade level had their own copy of this code):
+```
+set(globals.arcade_msg, [~You got ${level.player.score} points in the Wild New Wonder!~,
+				~The high score is ${registry.arcade_wild_new_wonder_high_score} points.~])
+```
+We then had one of Frogatto's `text_controller` objects (an object which draws text on the screen) read this value and print it to the screen.  This object would be present on the 'hub' level for the arcade challenges, so it'd fire this code every time the player finished playing an arcade level (since it would return them immediately to the arcade hub).
+```
+			"on_start_level": "if(globals.arcade_msg and globals.arcade_msg[0],
+	                   [set(txt, (string <- globals.arcade_msg[0])),
+					    set(globals.arcade_msg, [null, globals.arcade_msg[1]])])",
+```
