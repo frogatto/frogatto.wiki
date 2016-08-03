@@ -35,7 +35,7 @@ We use this for coins and other such acquirable objects in Frogatto - it's curre
 #### Save Games
 It's been mentioned above, but for completeness' sake, it's worth covering this in detail:  By calling the `save_game()` function inside an anura object, the current state of the player and the current level will be written into a save file.
 
-`checkpoint_game()`  does ???
+`checkpoint_game()` does something quite similar, but with one key difference:  it does not write the saved game to disk.
 
 
 #### Globals
@@ -69,7 +69,7 @@ We combined both the global storage, and the registry, to write messages to the 
 set(globals.arcade_msg, [~You got ${level.player.score} points in the Wild New Wonder!~,
 				~The high score is ${registry.arcade_wild_new_wonder_high_score} points.~])
 ```
-We then had one of Frogatto's `text_controller` objects (an object which draws text on the screen) read this value and print it to the screen.  This object would be present on the 'hub' level for the arcade challenges, so it'd fire this code every time the player finished playing an arcade level (since it would return them immediately to the arcade hub).
+We then had one of Frogatto's `text_controller` objects (an object which draws text on the screen) read this value and print it to the screen.  This object would be present on the 'hub' level for the arcade challenges, so it'd fire this code every time the player finished playing an arcade level (since it would return them immediately to the arcade hub).  It's worth pointing out that we'd return the player to said arcade hub by running `checkpoint_game()` in a timer on that level, and then making sure to never save or checkpoint the game during the arcade levels.
 ```
 			"on_start_level": "if(globals.arcade_msg and globals.arcade_msg[0],
 	                   [set(txt, (string <- globals.arcade_msg[0])),
