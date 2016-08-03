@@ -33,9 +33,17 @@ We use this for coins and other such acquirable objects in Frogatto - it's curre
 
 
 #### Save Games
-It's been mentioned above, but for completeness' sake, it's worth covering this in detail:  By calling the `save_game()` function inside an anura object, the current state of the player and the current level will be written into a save file.
+It's been mentioned above, but for completeness' sake, it's worth covering this in detail:
 
-`checkpoint_game()` does something quite similar, but with one key difference:  it does not write the saved game to disk.
+ * `save_game()` will write the current state of the player and the current level into a save file.  Saved games are assumed to go into a specific slot; by setting `set_save_slot(int slot_number)`, you can control which slots the save data will be written into.  **Note that `save_game()` has no parameters - you can *only* control which save slot you're using by explicitly calling the function to set the save slot.**
+
+   Note also that if you're doing things a bit differently than Frogatto does (in Frogatto, we set the save slot right when you first start a playthrough, and never ask you about it again), and are instead prompting the user every time they want to save, with a menu where you select from a list of slots to save to, you may need to do something special.  You might need to separate the command `set_save_slot(1)` and `save_game()` with a semicolon.  The semicolon will allow the results of `set_save_slot(1)` to take effect before `save_game()` is run, allowing it to actually write to the slot you intend it to.
+
+ * `checkpoint_game()` does something quite similar, but with one key difference:  it does not write the saved game to disk.  Any other functional differences that come out of checkpoints-versus-saved-to-disk games are a matter of your code, inside the `on_load` and `on_load_checkpoint` events - nothing else should influence this.
+
+ * `get_save_document()` will give you access to the FFL data for a saved game.  This is for getting metadata, **not** for loading the game and starting it up.  This is what you'd use on a screen that lists which saved games are present.
+
+ * `load_game(string transition, int slot_number)` will load the game from a particular slot.
 
 
 #### Globals
