@@ -83,3 +83,28 @@ We then had one of Frogatto's `text_controller` objects (an object which draws t
 	                   [set(txt, (string <- globals.arcade_msg[0])),
 					    set(globals.arcade_msg, [null, globals.arcade_msg[1]])])",
 ```
+
+
+#### JSON Document-Writing API
+We also have a rudimentary ability to write out data as arbitrary JSON files - this is somewhat limited; the data must point to serializable data and custom objects **cannot** be serialized to JSON files like this.  But if you're storing data structures that are made up of FFL primitives, without any references to custom_objects inside them, this could be the perfect solution for your needs (and this could amount to quite potent/meaningful stuff, such as the full move-history for a TBS strategy game playthrough).
+
+There are two accessor functions here:
+```
+get_document(string filename, [string] flags)
+write_document(string filename, object data_to_be_written, [string] flags)
+```
+
+For example usage:
+```
+get_document('filename.cfg', ['null_on_failure', 'user_preferences_dir', 'uncached'])
+write_document('filename.cfg', data, ['game_dir'])
+```
+
+The flags argument for get_document is any combination of:
+ * `null_on_failure` makes the command return null if it fails to read a file (perhaps due to the file not existing), instead of making the game assert (which will of course immediately force the program to seemingly crash).  You only want to use this on files you may-or-may-not-have created, with accompanying logic expecting that - if you're trying to use this to read game-data files that are part of the standard distribution, an assert probably makes more sense.
+ * `uncached` ***???TODO???**
+ * `user_preferences_dir` selects the folder you're going to read/write from; it chooses the folder that all of the user's saved games and preferences files normally get written to (along with any downloaded module files).  **By default, this function will instead read from the core `game_dir` folders that make up the data for your module** - the standard distribution of your game (i.e. the one `images/` `data/` `sounds/` and all that go in).  We first created this function to read from there, and later found that it would be useful to read from the prefs directory as well.
+
+
+The flags argument for write_document has only one possible value:
+ * `game_dir` selects the folder you're going to read/write from; it changes it to allow you to overwrite the core game-data files for your module using this command.  By default, this command would only write to the `user_preferences_dir`, as described in the `get_document()` flags up above.  Yeah - the default values for both of these functions are flipped, which is a bit of a wart in our API, but it's fairly harmless as far as such things go, as long as you're aware of it.
