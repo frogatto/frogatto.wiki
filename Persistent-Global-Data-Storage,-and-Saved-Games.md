@@ -43,7 +43,7 @@ It's been mentioned above, but for completeness' sake, it's worth covering this 
 
  * `get_save_document()` will give you access to the FFL data for a saved game.  This is for getting metadata, **not** for loading the game and starting it up.  This is what you'd use on a screen that lists which saved games are present.
 
- * `load_game(string transition, int slot_number)` will load the game from a particular slot.
+ * `load_game(string transition, int slot_number)` will load the game from a particular slot.  Note that both arguments to this function are optional; if no transition is provided, it will default to the circular 'iris' transition, and if no slot number is provided, it will use the current slot (which defaults to 1).
 
 
 #### Globals
