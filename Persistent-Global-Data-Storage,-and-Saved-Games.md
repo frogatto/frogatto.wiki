@@ -80,7 +80,7 @@ globals.temporary_message
 ```
 
 ## Registry
-The registry structure works a lot like the globals structure, but is permanent across launches.  It's useful for permanently storing something like the high score a player has earned, if you're doing a simple arcade game.
+The registry structure works a lot like the globals structure, but is permanent across launches.  It's useful for permanently storing something like the high score a player has earned, if you're doing a simple arcade game.  This will actually get written to the user's preferences.cfg file.
 
 Usage for writing is in the form:
 ```
