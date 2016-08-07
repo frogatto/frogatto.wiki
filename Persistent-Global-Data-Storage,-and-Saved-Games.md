@@ -40,6 +40,7 @@ We use this for coins and other such acquirable objects in Frogatto - it's curre
 ## Save Games
 It's been mentioned above, but for completeness' sake, it's worth covering this in detail:
 
+##### Save/Load Functions
  * `save_game()` will write the current state of the player and the current level into a save file.  Saved games are assumed to go into a specific slot; by setting `set_save_slot(int slot_number)`, you can control which slots the save data will be written into.  **Note that `save_game()` has no parameters - you can *only* control which save slot you're using by explicitly calling the function to set the save slot.**
 
    Note also that if you're doing things a bit differently than Frogatto does (in Frogatto, we set the save slot right when you first start a playthrough, and never ask you about it again), and are instead prompting the user every time they want to save, with a menu where you select from a list of slots to save to, you may need to do something special.  You might need to separate the command `set_save_slot(1)` and `save_game()` with a semicolon.  The semicolon will allow the results of `set_save_slot(1)` to take effect before `save_game()` is run, allowing it to actually write to the slot you intend it to.
@@ -49,6 +50,14 @@ It's been mentioned above, but for completeness' sake, it's worth covering this 
  * `get_save_document()` will give you access to the FFL data for a saved game.  This is for getting metadata, **not** for loading the game and starting it up.  This is what you'd use on a screen that lists which saved games are present.
 
  * `load_game(string transition, int slot_number)` will load the game from a particular slot.  Note that both arguments to this function are optional; if no transition is provided, it will default to the circular 'iris' transition, and if no slot number is provided, it will use the current slot (which defaults to 1).
+
+##### Save/Load Events
+We have a series of events that fire when the game "starts" - we've got several, and they're set up to cover all the different situations of loading.  There are three primary "conditions" the player can be in; they can begin a level by starting the game on the level or walking/teleporting into it (without loading from either a save or checkpoint).  They can start a level by loading the level from a saved game.  Finally, they can start a level by respawning from a checkpoint.
+
+* `on_load` Triggers for loading from saves, and starting a level.  Does not trigger for checkpoints.
+* `on_load_checkpoint` Triggers only from loading a checkpoint.
+* `on_create` Triggers from all three.
+* `on_start_level` Triggers from checkpoints, and starting a level, but not from saves.
 
 
 ## Globals
