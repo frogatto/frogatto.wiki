@@ -1,14 +1,19 @@
-#### Background/Rationale
+## Background/Rationale
 As you know from reading the rest of this wiki, all objects in Anura can store their own local variables;  however, these variables will be cleared on numerous occasions.  This leads to a serious question:  **How do I store permanent variables?**
 
 The two major causes for variable deletion are:
  * When the player object dies and respawns, the entire level gets reset, which means all objects on it are reset either to their default, or their state when the player last saved (including the player itself).
  * When the level changes, the only thing that persists is the player object itself - everything on that prior level is reset to the default.  The only way to avoid this is for an object to manually write to some sort of permanent storage and record info about what changed about it (including, for example, whether it's permanently been removed from the level). 
 
-We have built-in behavior for the player object, which is otherwise very helpful for building many game types, which causes this - when the player object 'dies' (whether by a deliberate trigger, or by its hitpoints depleting to zero), "the level and player object" will either be completely reset to their default state, or if a save-point is present, the state of "the level and player object" at the time the player saved, will be loaded.  This is a huge convenience for someone modding the engine, because it means you generally don't have to worry about tracking and managing data at all to have working save/load functionality - it's a default choice that's right for the vast number of things a modder will want to do.
+This is the one downside of what's otherwise a major convenience we offer to modders.  **We have built-in behavior for the player object, so that when it 'dies', the level you're on gets completely reset.**  (This is intelligently set up to either mean "going back to how it was at the most recent save" or if there wasn't a save, going all the way back to vanilla/default version of the level, as you designed it in the editor, with all the monsters in their original positions, etc.)  Since we're also designed so that all levels are completely reloaded from their default state every time you leave them and come back, this means that when you go back to a save (whether it's on the current level, or some earlier level), the whole universe of the game is reset to how it was when you made that save.
 
-##Tools:
-#### The Player Object
+The upside of this is huge - as long as you're okay with that being how progress gets tracked, you get it - and complete save/load functionality, **for free**.  This is how many, many games work, and you can get this without any special effort on your part.
+
+The one downside is if you want to deviate from that, you'll need to read this document and understand how it works, and how to work around it.
+
+
+----------------
+## The Player Object
 The player object itself progresses between levels, and carries its own state between them - i.e. if you finish a hypothetical "Level #1" with 2/3 of your hitpoints, and start on "Level #2", you'll still have 2/3 of your hitpoints.  This extends to **all** state stored in the player object, not just built-in values like hitpoints, which means that you can store any arbitrary data in the player.  You can store records of quests and stuff the player has done, but a more important nuance is **you can store data about other objects**.
 
 You can store anything you want to in the player - this means that complex records can be stored describing what conversations the player has had with other NPCs.  In Frogatto, we've used this to write our own set of custom library functions in the `player_controlled` prototype, such as `store_event()` and `get_stored_event()` - these are totally modder-provided, rather than being part of the engine.
@@ -26,13 +31,13 @@ on_ready_to_start_game: "[add_object(stored_player), teleport('the-name-of-my-fi
 (Note that either `add_object` or `spawn_player` are valid choices in either of these cases)
 
 
-#### Respawns Flag
+## Respawns Flag
 There is a simple, built-in boolean variable available as a top-level property in custom objects, called  `respawns`.  As the player progresses through the game, any objects which have this set to true will record a piece of data.  Rather than storing this in some proprietary, engine-internal bit of storage, this actually just gets stored in the player object, in a field called `objects_destroyed`, which has records for each level.  If any object finds itself listed in that data structure, it'll abstain from spawning when the player returns to a level; this in effect makes it like the object was permanently acquired, and can't be picked up again (or permanently killed, and can't be fought again).
 
 We use this for coins and other such acquirable objects in Frogatto - it's currently used in our `item_acquirable.cfg` prototype.
 
 
-#### Save Games
+## Save Games
 It's been mentioned above, but for completeness' sake, it's worth covering this in detail:
 
  * `save_game()` will write the current state of the player and the current level into a save file.  Saved games are assumed to go into a specific slot; by setting `set_save_slot(int slot_number)`, you can control which slots the save data will be written into.  **Note that `save_game()` has no parameters - you can *only* control which save slot you're using by explicitly calling the function to set the save slot.**
@@ -46,7 +51,7 @@ It's been mentioned above, but for completeness' sake, it's worth covering this 
  * `load_game(string transition, int slot_number)` will load the game from a particular slot.  Note that both arguments to this function are optional; if no transition is provided, it will default to the circular 'iris' transition, and if no slot number is provided, it will use the current slot (which defaults to 1).
 
 
-#### Globals
+## Globals
 There is a global data structure, which can store any child elements in it (just a key->value store).  This will store objects across player deaths, but **not** across sessions; if you reboot Frogatto, this data value will have been deleted.
 
 Writing to this is as simple as:
@@ -58,7 +63,7 @@ Reading is even simpler:
 globals.temporary_message
 ```
 
-#### Registry
+## Registry
 The registry structure works a lot like the globals structure, but is permanent across launches.  It's useful for permanently storing something like the high score a player has earned, if you're doing a simple arcade game.
 
 Usage for writing is in the form:
@@ -85,7 +90,7 @@ We then had one of Frogatto's `text_controller` objects (an object which draws t
 ```
 
 
-#### JSON Document-Writing API
+## JSON Document-Writing API
 We also have a rudimentary ability to write out data as arbitrary JSON files - this is somewhat limited; the data must point to serializable data and custom objects **cannot** be serialized to JSON files like this.  But if you're storing data structures that are made up of FFL primitives, without any references to custom_objects inside them, this could be the perfect solution for your needs (and this could amount to quite potent/meaningful stuff, such as the full move-history for a TBS strategy game playthrough).
 
 There are two accessor functions here:
