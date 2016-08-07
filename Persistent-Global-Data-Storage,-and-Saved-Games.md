@@ -9,7 +9,7 @@ This is the one downside of what's otherwise a major convenience we offer to mod
 
 The upside of this is huge - as long as you're okay with that being how progress gets tracked, you get it - and complete save/load functionality, **for free**.  This is how many, many games work, and you can get this without any special effort on your part.
 
-The one downside is if you want to deviate from that, you'll need to read this document and understand how it works, and how to work around it.
+The one downside is if you want to deviate from that (if you want to have some facts/progress get recorded even when the player dies), you'll need to read this document and understand how it works, and how to work around it.
 
 
 ----------------
