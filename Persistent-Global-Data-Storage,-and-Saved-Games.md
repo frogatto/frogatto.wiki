@@ -61,9 +61,10 @@ We have a series of events that fire when the game "starts" - we've got several,
 | Event Name               |  Entering Level           | Launching Game on Level   |  Loading from Checkpoint    | Loading from Save       |
 |--------------------------|---------------------------|---------------------------|-----------------------------|-------------------------|
 | `on_load`                |                           |  :ballot_box_with_check:  |                             | :ballot_box_with_check: |
-| `on_load_checkpoint`     |                           |                           | :ballot_box_with_check:     | :ballot_box_with_check: |
+| `on_load_checkpoint`     |                           |                           | :ballot_box_with_check:     |                         |
 | `on_start_level`         |  :ballot_box_with_check:  |  :ballot_box_with_check:  | :ballot_box_with_check:     |                         |
-| `on_create`              |  :ballot_box_with_check:  |  :ballot_box_with_check:  | :ballot_box_with_check:     | :ballot_box_with_check: |
+| `on_enter_level`         |  :ballot_box_with_check:  |                           | :ballot_box_with_check:     | :ballot_box_with_check: |
+| `on_create`              |                           |  :ballot_box_with_check:  | :ballot_box_with_check:     | :ballot_box_with_check: |
 
 
 ## Globals
