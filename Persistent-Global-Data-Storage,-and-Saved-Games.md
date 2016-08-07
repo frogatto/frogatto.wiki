@@ -52,12 +52,17 @@ It's been mentioned above, but for completeness' sake, it's worth covering this 
  * `load_game(string transition, int slot_number)` will load the game from a particular slot.  Note that both arguments to this function are optional; if no transition is provided, it will default to the circular 'iris' transition, and if no slot number is provided, it will use the current slot (which defaults to 1).
 
 ##### Save/Load Events
-We have a series of events that fire when the game "starts" - we've got several, and they're set up to cover all the different situations of loading.  There are three primary "conditions" the player can be in; they can begin a level by starting the game on the level or walking/teleporting into it (without loading from either a save or checkpoint).  They can start a level by loading the level from a saved game.  Finally, they can start a level by respawning from a checkpoint.
+We have a series of events that fire when the game "starts" - we've got several, and they're set up to cover all the different situations of loading, so that you can have behavior that fires on all possible start conditions (via on_create), or behavior that only fires on certain types of start.  There are three primary "start conditions" the player can be in:
+ * They can begin a level by starting the game on the level or walking/teleporting into it (without loading from either a save or checkpoint)
+ * They can start a level by loading the level from a saved game.
+ * They can start a level by respawning from a checkpoint.
 
-* `on_load` Triggers for loading from saves, and starting a level.  Does not trigger for checkpoints.
-* `on_load_checkpoint` Triggers only from loading a checkpoint.
-* `on_create` Triggers from all three.
-* `on_start_level` Triggers from checkpoints, and starting a level, but not from saves.
+| Event Name               |  Starting Level           |  Loading from Checkpoint    | Loading from Save       |
+|--------------------------|---------------------------|-----------------------------|-------------------------|
+| `on_load`                |  :ballot_box_with_check:  |                             | :ballot_box_with_check: |
+| `on_load_checkpoint`     |                           | :ballot_box_with_check:     | :ballot_box_with_check: |
+| `on_start_level`         |  :ballot_box_with_check:  | :ballot_box_with_check:     |                         |
+| `on_create`              |  :ballot_box_with_check:  | :ballot_box_with_check:     | :ballot_box_with_check: |
 
 
 ## Globals
