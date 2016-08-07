@@ -53,16 +53,17 @@ It's been mentioned above, but for completeness' sake, it's worth covering this 
 
 ##### Save/Load Events
 We have a series of events that fire when the game "starts" - we've got several, and they're set up to cover all the different situations of loading, so that you can have behavior that fires on all possible start conditions (via on_create), or behavior that only fires on certain types of start.  There are three primary "start conditions" the player can be in:
- * They can begin a level by starting the game on the level or walking/teleporting into it (without loading from either a save or checkpoint)
+ * They can enter a level by walking/teleporting into it (without loading from either a save or checkpoint)
+ * They can launch a level by launching the game from the desktop - such as going to the titlescreen.
  * They can start a level by loading the level from a saved game.
  * They can start a level by respawning from a checkpoint.
 
-| Event Name               |  Starting Level           |  Loading from Checkpoint    | Loading from Save       |
-|--------------------------|---------------------------|-----------------------------|-------------------------|
-| `on_load`                |  :ballot_box_with_check:  |                             | :ballot_box_with_check: |
-| `on_load_checkpoint`     |                           | :ballot_box_with_check:     | :ballot_box_with_check: |
-| `on_start_level`         |  :ballot_box_with_check:  | :ballot_box_with_check:     |                         |
-| `on_create`              |  :ballot_box_with_check:  | :ballot_box_with_check:     | :ballot_box_with_check: |
+| Event Name               |  Entering Level           | Launching Game on Level   |  Loading from Checkpoint    | Loading from Save       |
+|--------------------------|---------------------------|---------------------------|-----------------------------|-------------------------|
+| `on_load`                |                           |  :ballot_box_with_check:  |                             | :ballot_box_with_check: |
+| `on_load_checkpoint`     |                           |                           | :ballot_box_with_check:     | :ballot_box_with_check: |
+| `on_start_level`         |  :ballot_box_with_check:  |  :ballot_box_with_check:  | :ballot_box_with_check:     |                         |
+| `on_create`              |  :ballot_box_with_check:  |  :ballot_box_with_check:  | :ballot_box_with_check:     | :ballot_box_with_check: |
 
 
 ## Globals
