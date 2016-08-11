@@ -57,6 +57,9 @@
   * **--benchmarks=name** - runs just the named benchmark, rather than all of them.
 
   * **--compiled** - Uses precalculated tile patterns and object data, rather than calculating which individual graphics should be used for each tile on startup.  This is used for performance and memory optimization.  Requires that you have an up-to-date set of compiled tile data, which is created by running the game with **--utilities=compile_levels**.
+
+  * **--error-message-box=true** - Can be set to false to disable the pop-up box showing the crash error. Defaults to true because, if the modder didn't run Frogatto from the console, then they would never see the message when the game crashed.
+
   * **--max_ffl_recursion=10** - Get a shorter stack trace when recursing to death.
 
   * **--no-compiled** - Disables **--compiled** if the setting defaults to true on a given platform (currently true only on mobile devices), which causes the game to load the regular game data and images instead.
