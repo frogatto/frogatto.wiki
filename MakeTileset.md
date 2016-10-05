@@ -34,6 +34,6 @@ Optionally you can also append:  `--friend <tilename>  --grass <tilename>  --sol
 
 `--grass` says that this is a type of ground that can optionally have grass on top, and automatically lays out additional definitions for a bunch of grass tiles which are placed directly to the right of them in the tileset image (according to our convention).  You specify the name of the mnemonic representing the grass (for example, "prg") as the command option.  Note that if you are going to have grass, you also need to 'friend' the grass and regular tile mnemonics, as above.
 
-`--solid (yes/no)` says that this is a type of ground that is impassible.  The default is no (non-solid, passable tiles).
+`--solid` says that this is a type of ground that is impassible.  The default is --no-solid (non-solid, passable tiles).
 
 `--noslopes` indicates that this tileset does not have sloping tiles drawn, and should terrace instead.
