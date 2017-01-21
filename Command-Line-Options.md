@@ -41,6 +41,14 @@
 
   * **--debug, --no-debug** - Enables/disables the onscreen display of "debug" output.  We have an onscreen console which can be triggered by `debug()` commands in FFL (our in-game scripting language), and which can be invoked to type in expressions with control-d.  This option silences the display of this text, or if the display has been disabled by default (as it is on mobile devices), this can turn it back on.
 
+  * **--debug-visualize-audio** - Turns on the debug visualization of the audio output. For example, this is useful to see if you're clipping the extremes of the sound wave when you play loud sounds.
+
+      <img src=https://frogatto.com/wp-content/uploads/2017/01/anura-debug-visualize-audio.png width=200 height=150>
+
+  * **----debug-visualize-audio-samples-per-pixel=128** - Sets the horizontal audio scale of --debug-visualize-audio.
+
+  * **--debug-visualize-audio-scale=5.0** - Sets the vertical audio scale of --debug-visualize-audio. Larger values mean you can see quieter sounds.
+
   * **--fps, --no-fps** - Enables/disables framerate display; displaying framerate by default was something we used to do, but the current default is not to display the FPS indicator, so the latter option is useless at the moment.
 
   * **--potonly** - Use power of two-sized textures only.  **TODO:** determine whether this asserts, or pads textures to meet the requirement.
