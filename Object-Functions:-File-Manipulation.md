@@ -13,7 +13,7 @@ All that this particular data object is, is a list of key-value `{string->int}` 
 
 ```
     campaign_quest_progress: {
-        init: "{string->int}<- get_document('campaign-quest-progress.cfg', ['null_on_failure', 'user_preferences_dir']) or {}",
+        init: "{string->int}<- get_document('campaign-quest-progress.cfg', [enum null_on_failure, enum user_preferences_dir]) or {}",
         set: "[set(_data, value), write_document('campaign-quest-progress.cfg', value)]",
         type: "{string->int}",
     },
