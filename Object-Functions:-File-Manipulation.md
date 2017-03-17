@@ -34,6 +34,8 @@ Note that if you want to **create** a directory, simply attempting to write a fi
    * `settings` is a list of enums; we only support a couple of very specific options.  These include:
      * `enum user_preferences_dir` — this points you at that 'user preferences' directory I mentioned earlier, rather than the folder the `.exe` is in.
      * `enum null_on_failure` — Rather than throwing an assert if the file is not present, this makes the game provide `null`.  This probably is something you want to only use for optional files, or user-created data.
+     * `enum uncached` -- Will do a full read of the file every time it is called without any caching. This should only be used if you think file changes are unlikely and will be much less efficient.
+     * `enum json` -- Assumes the file is a strict JSON file. Will not do any pre-processing on it. Is slightly more efficient.
    
      **Historical Note:** you may find some older code where `settings` was provided as a list of similarly-named strings, rather than enums.  This is deprecated, please don't use it.
 
