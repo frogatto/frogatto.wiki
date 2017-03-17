@@ -9,19 +9,18 @@ Note that if you want to **create** a directory, simply attempting to write a fi
 * `get_files_in_dir(path)` — Returns a list of the files in the given directory
 
 ### File Manipulation
-####Reading a file
+#### Reading a file
 * `get_document(string path, [enum] settings )` — This will load a file, and return a reference to the JSON document represented by that file.  What this means is that you as a modder will receive a simple data structure that's just what's inside the file - however, behind the scenes, the engine maintains a bit of magic about the actual on-disk file.
 
   It will cache any future accesses to the file at that path, so that if multiple objects are accessing the same file, it will only hit the disk once.  Furthermore, if there are changes to this file which the engine is aware of, this object will immediately update **without any intervention on your part** (currently this only includes someone using `write_document()` to edit the file, but it's conceivable in the future that someone could add support for hooking up to OS-level file-watching APIs).
 
 
-  > **In other words:**
-   
+  > ##### In other words:
   > This means that if you've got some settings file you're writing to - let's say you're writing an RPG, and using a data file to track the character info (such as the character's name and such), and the player decides to rename their character, you don't have to broadcast some command to the whole game to update every place that uses the player's name.
-  
+
   > Instead, you just `get_document(whatever).player_name` wherever you want to use the name, and every single one of those will change in memory when your player changes the name (which you would do with `write_document()` - there's a decent example of that later in this document).
 
-  ######Parameters:
+  ###### Parameters:
   * `path` is a string.  It's just a standard file path; the main thing to note being that it's relative to the game data directory (i.e. the one the `.exe` is in, and/or the one the resources folder inside the `.app` file).  You can't use `../` or other commands to read outside of it.
       
       The purpose of this is to keep the game pretty tightly sandboxed for the usual safety reasons.  That said — there's a pretty strong rationale to want one separate folder for player-created data; since you'll usually want to treat the "shipped-with-the-game" data as a write-only "mint-edition" copy, you probably want to segregate anything save-games or preferences the player wants to write into its own directory *somewhere else*, so that you've got a lot of extra safety about accidentally overwriting anything from the real game.
