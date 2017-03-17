@@ -23,7 +23,7 @@ Note that if you want to **create** a directory, simply attempting to write a fi
   ###### Parameters:
   * `path` is a string.  It's just a standard file path; the main thing to note being that it's relative to the game data directory (i.e. the one the `.exe` is in, and/or the one the resources folder inside the `.app` file).  You can't use `../` or other commands to read outside of it.
       
-      The purpose of this is to keep the game pretty tightly sandboxed for the usual safety reasons.  That said — there's a pretty strong rationale to want one separate folder for player-created data; since you'll usually want to treat the "shipped-with-the-game" data as a write-only "mint-edition" copy, you probably want to segregate anything save-games or preferences the player wants to write into its own directory *somewhere else*, so that you've got a lot of extra safety about accidentally overwriting anything from the real game.
+      The purpose of this is to keep the game pretty tightly sandboxed for the usual safety reasons.  That said — there's a pretty strong rationale to want one separate folder for player-created data; since you'll usually want to treat the "shipped-with-the-game" data as a write-only "mint-edition" copy, you probably want to segregate any save-games or preferences the player wants to write into their own directory *somewhere else*, so that you've got a lot of extra safety about accidentally overwriting anything from the real game.
       
       We provide access to one special "user preferences" directory to do this - this is plopped in whatever the OS-appropriate directory is (for example on macs, this will go in a folder named after your module, inside `~/Library/Application Support`).
 
