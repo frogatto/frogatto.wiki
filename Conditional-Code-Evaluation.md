@@ -6,7 +6,7 @@ We have at least two of the familiar control-flow statements, but because we're 
 > Our strict typing system does a lot of its type-checking and type-inference when handling these control-flow statements - they look at the expressions in the various clauses, and understand that the final type output by a control-flow statement has to be the same type.  They also recognize when a boolean expression in the test clause of a statement "rules out" a certain type (i.e. `if(my_var is not null, ...`), which allows the language to be aware that in our example there, the "do this if it was true" clause for the `if` statement can't ever have a `my_var` in it that's `null`, which means that from then on out, any code inside there never needs to do a safety check to see if it's `null`.
 
 
-##if
+## if
 The `if` statement is perhaps the most common control flow statement across most programming languages, and our `if` statement in Anura works about the way you'd expect - it tests a single boolean expression, and then runs one of two branches of code depending on whether that boolean was true, or false.  Unlike a number of C-style languages, we do **not** have any sort of `else if` clause.  If you find yourself needing such a thing, our `switch` statement is probably a better fit for your needs.  Because our `if` statements are just functions like everything else, you can freely nest them _ad nauseum_.
 
 There are two forms of this; the second form is shorthand for those situations where there's only "something to actually do" if the condition is true.
@@ -85,7 +85,7 @@ This just compares `true` to a series of boolean expressions; thus simply grabbi
 
 # Loops
 So I mentioned above, that we don't have loops - we don't have `for(i=0;i<10;++i){}` or `while(i<10){}` or similar sorts of things that you might expect to find in javascript/C/etc.  Here's what we've got to fill some common needs:
-##map (looping over all elements of a list)
+## map (looping over all elements of a list)
 The map operation takes a list of objects and evaluates a corresponding expression for each member.
 
 There are two forms of our map function; in the first one, you provide the list and an expression, and within that expression, it's implied that the individual element being operated on (the iteratee) is called `value`.  This has a little problem, which is that if you've got more than one map operation nested inside itself, since they all call the iteratee by the same name, you can no longer refer to an iteratee of a parent because they all have the same name.  To get around this, we made a second form of our map function that has 3 arguments - the second argument is a string that will become the name of the value being operated on.
@@ -123,7 +123,7 @@ This might result in something like the following, if we had 4 objects on the le
 What we do with that list later is up for grabs - we could sort it, and maybe use the highest one to calculate our bonus; we could average them out - it doesn't matter.  The important thing is just knowing how to get the list in the first place.  It's an ingredient in later calculations.
 
 
-##range (get a list of integers)
+## range (get a list of integers)
 `range` isn't super useful on its own (though it definitely _has_ uses); it really shines when combined with `map`.  `range` is a very simple function that allows you to get a list of integers.  It's got two forms; the first form gives you a list of integers from 0, that's a certain length long.  The second form lets you specify where this list starts, rather than starting it at zero.
 
 ##### Syntax:
@@ -137,7 +137,7 @@ range(int start, int length)
 
 `range(2,4)` gives you: `[2,3]`
 
-##map & range (doing something a certain number of times)
+## map & range (doing something a certain number of times)
 A really common use of loops is doing something a fixed number of times - for example, if you were making a 'shotgun' attack for a simple shooting game, you might want to spawn five 'bullet' objects.  In quite a few programming languages, you would use a loop to do this - you'd loop five times, and run a spawn command each time.
 
 In Anura, you can accomplish the same thing by mapping over a range.  Map will do something once for each member of a list, and range gives you a dead-simple way to make a list that's a certain length.  If you put them together, you've got a way to do something 'a certain number of times'.  So for example, to spawn our five bullets:
@@ -161,7 +161,7 @@ map(range(5), spawn('my_bullet', x, y, {facing: facing, velocity_x: 300, velocit
 ```
 
 
-##filter (winnowing a list down to very specific things)
+## filter (winnowing a list down to very specific things)
 A very common use of loops in most programming languages, is to take a list of objects, and build a second list that gets rid of all but certain special kinds of objects - usually so you can issue a command only at certain things.  For example, it's very common in games to have some objects that are inert scenery, and other objects that are interactive enemies.  You might wish to issue commands to "everything on the level" ... except to only do so "if it happens to be an enemy".
 
 Our filter command takes a list, and a criterion; it returns a smaller list with only the parts that are true for that criterion.
