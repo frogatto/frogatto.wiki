@@ -34,16 +34,28 @@ Note that if you want to **create** a directory, simply attempting to write a fi
    * `settings` is a list of enums; we only support a couple of very specific options.  These include:
      * `enum user_preferences_dir` — this points you at that 'user preferences' directory I mentioned earlier, rather than the folder the `.exe` is in.
      * `enum null_on_failure` — Rather than throwing an assert if the file is not present, this makes the game provide `null`.  This probably is something you want to only use for optional files, or user-created data.
-     * `enum uncached` -- Will do a full read of the file every time it is called without any caching. This should only be used if you think file changes are unlikely and will be much less efficient.
-     * `enum json` -- Assumes the file is a strict JSON file. Will not do any pre-processing on it. Is slightly more efficient.
+     * `enum uncached` — This will do a full read of the file every time it is called without any caching.  The will be **much** less efficient than caching, and really the one and only reason you should use this is if you actually expect the file to change on-disk, and you want to be able to see the changes without relaunching Anura entirely.
+     
+         The perfect example for this would be if you're writing a little editor tool, but you expect that whatever it is you're editing is often going to be opened by a totally different program (some special editor that's not part of Anura), and then saved.
+     * `enum json` — This assumes the file is a strict JSON file, which means we won't do any of FFL's pre-processing on it.  This is slightly more efficient, but in general this is probably a very esoteric option you don't want to worry about.
    
      **Historical Note:** you may find some older code where `settings` was provided as a list of similarly-named strings, rather than enums.  This is deprecated, please don't use it.
 
 #### Writing a file
-* `write_document(string path, map data)` — This is the complement to `get_document` — it has the same parameters, and the same rules (so we'll skip repeating them), the main exception being that `data` obviously has to be a new parameter if we're going to have any payload to write.
+* `write_document(string path, map data)` — This is the complement to `get_document` — it's very similar to it, so we'll cover just the differences.  The main exception being that `data` obviously has to be a new parameter if we're going to have any payload to write.
 
-    `data` is a standard FFL map of data. This means it's something like `{ hitpoints: 20 }` — if you provided that, you'd get a file with that written inside it.
-
+	* `path` — is basically identical to the usage on `get_document()`.
+	* `data` — is what you want written to disk.  For example, you could do something like `{ hitpoints: 20 }` — if you provided that, you'd get a file with that written inside it.
+	  
+	   This can be in several different formats, and most importantly, this is **not** just a JSON tree; you can provide strings, lists, null, and even an FFL Class (complete with circular-references; they will be serialized).
+	   
+	   You cannot serialize full-on FFL objects, you also cannot serialize built-in types.
+	   
+   * `settings` — is, again, a list of enums, but the options are different than for `get_document()`.  These include:
+     * `enum game_dir ` — **We use a different default file path for `write_document()` than we do for `get_document()`.**  Because the `write_document()` is almost always going to be used for save-games and preferences, and rarely for editor tools (because custom editor tools will be so much more difficult), we've decided that it's a much more reasonable default to use the `user_preferences_dir` as the "regular" place things get written to.
+      
+         If you actually want to edit the game files directly, you need to use this option to explicitly say so.
+      
 ## Examples
 Here's an example (loosely based on the Anura game, Argentum Age) of a really nice trick you can use for common needs.  Most often when you're working on a game and you need to save things, you have to break apart the acts of saving and loading into big, explicit steps you go through; big chunks of boilerplated procedural code you have to step through every time you want to load something.  However - thanks to a number of the nice facilities FFL and Anura have, you can actually put the commands to load/save data right in the same place you declare your local properties.  **For all intents and purposes, it's almost as easy as setting a flag** (albeit better, because you've got full control over how the data gets loaded).
 
