@@ -12,13 +12,34 @@ One subtle and important point that confused me (your humble writer here) is tha
  Instead, we've actually got a fairly slick "lazy loading" system that fills the cache on demand - there's no initialization.  It only fills each of the 360 values one at a time, only when it finally comes time that each individual value is actually *needed*.  This prevents a 'stutter' when a new type of object becomes live in the game (since calculating a few thousand cached calculations could actually be rather slow), and also prevents you from precalculating anything you don't actually need.
 
 ### Syntax
+In order to use a cache, you first need to declare a storage object (which will be declared as just a completely generic `object` type, and tell the engine it's going to be used, specifically, as an FFL cache.
+
+This is how you would declare the storage:
+
+```
+	cache: { type: "object|null", default: null, persistent: false },
+```
+
+This is how you would initialize the storage:
+
+```
+on_load: "set(cache, create_cache())",
+```
+
+And then, to actually **use** the cache, you'd surround the expression you want to speed up, with the following (where C is the expression you want to speed up).
+
 ```
 query_cache(A,B,C)
+```
+
+or
+
+```
 query_cache(cache_storage, cache_index, expression_to_evaluate)
 ```
 The arguments are:
 
-*  **A** — the cache object (representing where all the saved calculations are stored)
+*  **A** — the cache storage object (representing where all the saved calculations are stored)
 *  **B** — a cache-key/slot indicating where in the cache where we're going to store the results of argument C, and
 *  **C** — an expression whose value we want, and which we'll get by either calculating it from scratch, or pulling it from the cache if it's something which we've already calculated.  The counterintuitive bit is the engine-level side-effect - if it hasn't calculated a value before, it'll give you the value, AND store it in the cache.
  
@@ -28,10 +49,26 @@ In a simpler (and less optimized) world, there would be no "B" parameter;  you'd
 
 One of the canonical examples where we used to use this was in the hanging-platform code in Frogatto — we had some platforms the player could stand on which cyclically moved back and forth.  These had some additional aesthetic objects (ropes and pulleys appearing to hold them up) which also moved with them, which meant that the calculations to do this were rather complex.
 
-We have since removed this specific usage, since in much later testing (after lots of engine optimizations) it ended up no longer being faster than just evaluating the expressions directly.  However, you can view the version of the code which used this here:
-[ https://github.com/frogatto/frogatto/commit/1610bc412ed0e2e5154c15d50e425c1b4f575239]
- 
-For an example of the kind of optimization I'm talking about:   In earlier versions of this particular usage, we had "mod(progress/360)" as B - but in C, we only had "progress".  We also have a few other "parameters" in C:  point1, point2.  How can we get away with not using the same thing in both?  The trick is that "point1" and "point2" are known to be constant values, so they don't contribute uniqueness to the calculation, and "progress" is known to be a parameter being passed into a sin() function, so only values between 0 and 360 will ever yield unique results.
+We have since removed this specific usage, since in much later testing (after lots of engine optimizations) it ended up no longer being faster than just evaluating the expressions directly.  However, you can view the version of the code which used this [in this specific commit in our github repo](https://github.com/frogatto/frogatto/commit/1610bc412ed0e2e5154c15d50e425c1b4f575239).
+
+Here's the process event from that platform object:
+
+```
+ on_process: "[
+  	add(progress, actual_speed*(1-(stopped))),
+  	if(_last_progress = null or progress != _last_progress or cycle = 1,
+ 	if(cache != null, query_cache(
+ 		cache, 
+ 		new_offset, 
+ 		setPos(newPos) where newPos = zip(list_tween(point1, point2, (sin(progress)+1)/2), [0, 0], a+b))))
+  	] 
+  	where new_offset = lib.math.round_to_decimal_precision( lib.math.decimal_mod(progress,360), 10.0 )
+  	where magnitude_buffer = decimal(path_length/10)",
+```
+
+With regards to which parameters need to be passed into C:
+
+In earlier versions of this particular usage, we had `mod(progress/360)` as B - but in C, we only had `progress`.  We also have a few other "parameters" in C:  `point1, point2`.  How can we get away with not using the same thing in both?  The trick is that `point1` and `point2` are known to be constant values, so they don't contribute uniqueness to the calculation, and `progress` is known to be a parameter being passed into a `sin()` function, so only values between 0 and 360 will ever yield unique results.
  	
 We've subsquently changed this to have additional decimal precision, so we now have 3600 cache slots instead of 360, but the basic principle still holds.
  
