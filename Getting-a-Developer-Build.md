@@ -18,5 +18,25 @@ When you install Argentum Age, it downloads modules to a `dlc` folder somewhere 
 * Windows — `User(your username)\AppData\Roaming\citadel\dlc`
 * Mac — `~/Library/Application Support/citadel/dlc`
 
+Put your copy of the frogatto module in this folder.
+
 ### Running the Frogatto module:
-Right now, 
+Since you downloaded a copy of Argentum Age rather than Frogatto, it will 'preferentially' try to run the Argentum Age module instead of Frogatto's, if it finds it.  This is not hard-coded, it's merely a setting - there's a file called `module.cfg` that configures which game you want the `exe`/`app` to launch.
+
+> Note:  to avoid confusion, it's worth noting that Argentum Age's codename during development was `citadel`, so the module was and remains named `citadel` internally.
+
+##### Finding the `module.cfg` file:
+* Windows — `User(your username)\AppData\Roaming\frogatto\dlc\frogatto\module.cfg`
+* Mac — `~/Library/Application Support/frogatto/dlc/frogatto/module.cfg`
+
+##### Editing the `module.cfg` file:
+Within this file, you'll want to make two changes.
+
+Look for a chunk of text that says `--module=citadel` and change it to `--module=frogatto`.  This will make the engine run frogatto instead of citadel.
+
+Also, look for a chunk of text that says `--update-module=true` and change it to `--update-module=false`.   You're turning-off the auto-update process for Frogatto itself, leaving it on only for the engine, because you don't want any new changes to overwrite what you're making.
+
+### Conclusion
+This should leave you with a running copy of Frogatto, any time you double-click on the Argentum Age icon.  It will be up to you to keep the frogatto data files up to date (using git), but the engine will automatically update itself.
+
+If you're curious, there's a [similar tutorial for Argentum Age](https://github.com/davewx7/citadel/wiki/GettingStartedAsADeveloper) which might offer a helpfully different way of explaining some of the same concepts.
