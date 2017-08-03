@@ -32,7 +32,7 @@ When an FFL formula is executed, it has an object it is operating on. When you f
 
 You can output the entire player object by entering self as a command — it will show you all the fields the player has to offer!
 
-###Where Clauses
+### Where Clauses
 For convenience, FFL supports where clauses that appear at the end of an expression to define additional values:
 
 ```
