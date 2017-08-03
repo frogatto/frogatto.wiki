@@ -2,7 +2,7 @@ Frogatto Formula Language (FFL) is the language used to customize Frogatto and c
 
 Today I’m going to talk more about how FFL works, giving an overview of the language.
 
-###Getting Started
+### Getting Started
 Becoming familiar with FFL is easy. Just start Frogatto and press ctrl+d to enter the debug console. The debug console allows you to type FFL statements and have them evaluated right then and there. Try some basic commands:
 
 ```
@@ -15,7 +15,7 @@ Becoming familiar with FFL is easy. Just start Frogatto and press ctrl+d to ente
 -->
 ```
 
-###Accessing an Object
+### Accessing an Object
 When an FFL formula is executed, it has an object it is operating on. When you first open the debug console, that object is the player. Let’s try some basic formulas that find information about the player:
 
 ```
@@ -40,7 +40,7 @@ For convenience, FFL supports where clauses that appear at the end of an express
 35
 ```
 
-###Object Mutation
+### Object Mutation
 So far we’ve seen how to query the values from an object. If you enter a formula that returns a command, the debug console will execute the command on the object. It might be a good idea to pause the game, by pressing ctrl+p before executing commands, so you can clearly see what’s going on.
 
 Let’s try executing some commands:
@@ -59,7 +59,7 @@ Remember, what you are executing here in the debug console is the same kind of t
 
 When the debug console is open, you can click on objects to select them, and they will become the focused object — they will be the context of any formulas you enter. For instance, you could click on a door, and then start typing commands to modify it.
 
-###Basic data types
+### Basic data types
 As we’ve seen, Frogatto can handle manipulation of integers. You may have noticed it also supports strings. e.g.
 
 ```
@@ -99,7 +99,7 @@ FFL decimals are not floating point numbers. They use fixed point arithmetic and
 
 FFL also supports the boolean types, true and false as well as the value null to represent no object.
 
-###Basic Operators
+### Basic Operators
 FFL supports the following basic operators:
 
 `+ – * /`: arithmetic operations
@@ -114,7 +114,7 @@ FFL supports the following basic operators:
 
 Note that unlike many languages, `=` is used to test for equality, as FFL doesn’t have built-in assignment. Assignment is done by returning a `set()` object from a formula, requesting the game engine to perform the equivalent of an assignment.
 
-###Random Numbers
+### Random Numbers
 FFL supports random numbers using the d operator:
 
 ```
@@ -132,7 +132,7 @@ FFL supports random numbers using the d operator:
 16
 ```
 
-###Functions
+### Functions
 FFL has a wide range of built-in functions. A function is executed using `function_name(parameters)`. A fundamental function is the `if` function:
 
 ```
@@ -169,7 +169,7 @@ false
 4
 ```
 
-###Lists
+### Lists
 FFL supports lists which are enclosed in square brackets:
 
 ```
@@ -232,7 +232,7 @@ You can find if an item is in a list using the in operator:
 true
 ```
 
-###Functions for Operating on Lists
+### Functions for Operating on Lists
 FFL supplies a range of functions for operating on lists. One such function is the `map` function:
 
 
@@ -278,7 +278,7 @@ For instance,
 [1, 3, 5, 7, 9]
 ```
 
-###Map + Filter + Range: Example
+### Map + Filter + Range: Example
 The spawn function can be used to create an object. For instance, `spawn('coin_silver', x, y-80, 1)` will create a silver coin 80 pixels above Frogatto’s head. Let’s suppose we wanted to create ten coins in a row, we could do this:
 
 ```
@@ -297,7 +297,7 @@ Now suppose we wanted to move all these coins up by 20 pixels. `level.chars` hol
 This will move all silver coins in the level up 10 pixels.
 
 
-###List Comprehensions
+### List Comprehensions
 Frogatto supports a convenient way to build lists, known as list comprehensions. Let’s start with an example:
 
 ```
@@ -325,7 +325,7 @@ As a list comprehension:
 [spawn('coin_silver', (x - 200) + n*30, y - 80, 1) | n <- range(10)]
 ```
 
-###Dictionaries
+### Dictionaries
 FFL supports dictionaries, also known as maps. A dictionary is a series of key:value pairs written within curly brackets. For instance,
 
 ```
@@ -352,7 +352,7 @@ Elements in maps can be looked up either using the `.` operator, or using `[]`:
 
 The `.` operator only works on string keys that are valid identifiers (a valid FFL identifier begins with a letter or underscore and consists of letters, underscores, and digits). The `[]` operator can be used for all types of keys.
 
-###Objects
+### Objects
 FFL supports objects as data types. An object looks and behaves similar to a dictionary, however an object may have additional behavior or properties to a regular dictionary. FFL doesn't have support for directly creating objects, but an FFL formula might be given access to an object, or have an object returned by a function.
 
 One example of an object is the game object that represents Frogatto. When you start the debugger, you have access to the player's game object. That is why you can enter a formula such as x or y or type and see a result. The level itself is exposed as an object, and all objects have access to it through their level property.
@@ -368,7 +368,7 @@ This formula returns a spawn command object, but the contents of the object are 
 
 This is a general tutorial on FFL, so I'm not going to get too into the different types of objects available. The crucial thing to understand, though, is that FFL is a pluggable language that can be used in different contexts. The most common use for FFL right now is to write Frogatto event handlers with, however it's designed to be used in different contexts -- we also use it to write editor scripts with, gui scripts, and scripts to manipulate FSON documents. Depending on how and where you use FFL you will have access to different types of objects.
 
-###Functions
+### Functions
 You can define your own functions in FFL:
 
 ```
@@ -392,7 +392,7 @@ Functions can have *default arguments* specified:
 [2, 7]
 ```
 
-###Recursion
+### Recursion
 Functions can call themselves. As an example, suppose you wanted to write a function
 
 ```
@@ -414,7 +414,7 @@ qsort(filter(list, value > pivot))
 where pivot = list[0])
 ```
 
-###True or False?
+### True or False?
 At certain times, FFL will test whether a value is considered `true` or `false`. The following values are considered false:
 
 ```
@@ -428,7 +428,7 @@ null
 All other values are considered `true`. Note that the `and` and `or` operators have particularly interesting behavior: `or` will evaluate to its first argument if its first argument is a `true` value, otherwise it will evaluate to its second argument. Likewise, `and` will evaluate to its first argument if its first argument is a `false` value, otherwise it will evaluate to its second argument.
 
 
-###Wrap-up
+### Wrap-up
 
 Hopefully this provides a nice intro to FFL.
 
