@@ -34,11 +34,11 @@ You can try to run Frogatto with,
 But at this point we expect that to fail complaining it can't find Frogatto. So, let's get Frogatto.
 
 ### Getting the Frogatto module:
-Go to the `citadel\dlc` folder and clone Frogatto from github: `git clone https://github.com/frogatto/frogatto.git` -- Frogatto now downloads from github into this folder.
+Go to the `modules` folder below the `citadel\dlc\anura_windows` folder and clone Frogatto from github: `git clone https://github.com/frogatto/frogatto.git` -- Frogatto now downloads from github into this folder.
 
 ### Running the Frogatto module:
 
-As we did earlier when we ran Argentum Age directly, go to the `citadel\dlc\anura_windows` (or platform equivalent) folder and run,
+Go one folder up, back to `citadel\dlc\anura_windows` (or platform equivalent) folder and run,
 
 `anura --module=frogatto`
 
