@@ -9,34 +9,42 @@ http://www.argentumage.com/
 
 Run this game at least once, and let it fully start up, and then quit/exit it.   This will download two things - a brand new copy of the engine, and a brand new copy of the "module" (a game-pack; a folder with all the data/image/etc files needed) for the Argentum Age game.  You don't actually need this module to run Frogatto, but AA is a delightful game that's well worth checking out.
 
-### Getting the Frogatto module:
-Just like Argentum Age has, you'll want a "module" for Frogatto.  To get one, clone this repository we're looking at the wiki for, right now:  https://github.com/frogatto/frogatto/
+##Locate the install
 
-Conveniently, the github repo for Frogatto is the Frogatto module; nothing more, nothing less.  The folder you get when you clone it is exactly what needs to go into the modules folder, and when placed there, it needs to be named `frogatto`.
+You will want to track down where Argentum Age's main data files were installed, because you want to install Frogatto's git checkout there too. The install directories should be in this form:
 
-When you install Argentum Age, it downloads modules to a `dlc` folder somewhere on your hard drive - putting additional modules in there will allow you to run them.  You can find this folder at the following locations:
 * Windows — `User(your username)\AppData\Roaming\citadel\dlc`
 * Mac — `~/Library/Application Support/citadel/dlc`
+* Linux - `~/.citadel/dlc`
 
-Put your copy of the frogatto module in this folder.
+If you have trouble finding it, on Windows you can run Argentum Age and then once the updater has completed, look in task manager for the `anura` process, right-click on it and select "open file location" to track down the folder.
+
+##Run Argentum Age directly
+
+To test the engine, go to the `citadel\dlc\anura_windows` (or mac/linux depending on platform) directory using a command line. Then run the game with,
+
+`anura --module=citadel`
+
+This should start up Argentum Age (but without the update process). This is running the anura engine directly with the Argentum Age module.
+
+You can try to run Frogatto with,
+
+`anura --module=frogatto`
+
+But at this point we expect that to fail complaining it can't find Frogatto. So, let's get Frogatto.
+
+### Getting the Frogatto module:
+Go to the `citadel\dlc` folder and clone Frogatto from github: `git clone https://github.com/frogatto/frogatto.git` -- Frogatto now downloads from github into this folder.
 
 ### Running the Frogatto module:
-Since you downloaded a copy of Argentum Age rather than Frogatto, it will 'preferentially' try to run the Argentum Age module instead of Frogatto's, if it finds it.  This is not hard-coded, it's merely a setting - there's a file called `module.cfg` that configures which game you want the `exe`/`app` to launch.
 
-> Note:  to avoid confusion, it's worth noting that Argentum Age's codename during development was `citadel`, so the module was and remains named `citadel` internally.
+As we did earlier when we ran Argentum Age directly, go to the `citadel\dlc\anura_windows` (or platform equivalent) folder and run,
 
-##### Finding the `module.cfg` file:
-* Windows — `User(your username)\AppData\Roaming\frogatto\dlc\frogatto\module.cfg`
-* Mac — `~/Library/Application Support/frogatto/dlc/frogatto/module.cfg`
+`anura --module=frogatto`
 
-##### Editing the `module.cfg` file:
-Within this file, you'll want to make two changes.
-
-Look for a chunk of text that says `--module=citadel` and change it to `--module=frogatto`.  This will make the engine run frogatto instead of citadel.
-
-Also, look for a chunk of text that says `--update-module=true` and change it to `--update-module=false`.   You're turning-off the auto-update process for Frogatto itself, leaving it on only for the engine, because you don't want any new changes to overwrite what you're making.
+Frogatto should now start.
 
 ### Conclusion
-This should leave you with a running copy of Frogatto, any time you double-click on the Argentum Age icon.  It will be up to you to keep the frogatto data files up to date (using git), but the engine will automatically update itself.
+You can now run and develop Frogatto using the command line to run the game. You can run Argentum Age using the icon in the start menu if you need to update to the latest version of the engine.
 
 If you're curious, there's a [similar tutorial for Argentum Age](https://github.com/davewx7/citadel/wiki/GettingStartedAsADeveloper) which might offer a helpfully different way of explaining some of the same concepts.
