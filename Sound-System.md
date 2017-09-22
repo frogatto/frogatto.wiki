@@ -178,3 +178,37 @@ anyhow yeah hopefully all this will be useful. :)
 The way the new sound API works is you have an actual sound 'object'. You can go audio.sound('sfx.wav', { bunch of possible args }) to return a sound object. This sound object includes an API to look at and change all its parameters. Also you can call play() and stop() on it, or inspect it to see how far it is along at playing.
 
 For convenience the API I put around it lets you just 'fire and forget' using a play_sound call which creates a sound object and then just plays it without keeping a reference. But for something like the sound coordinator you actually create a sound object, play it, but keep your reference to the sound object so you can manipulate it dynamically.
+
+-----
+
+@Action Jack let me just check that...
+@Action Jack uh-huh you're actually right. :)
+or aha! rather
+@Action Jack okay so this is how it works, when you play a sound you can specify the layer the sound is in, a string like "atmosphere" or "player" or "enemy" or however you want to group sounds.
+@Action Jack if you don't specify a layer, as in this case, it plays in the "default" layer
+@Action Jack so check out the file data/sound-info.cfg
+it contains parameters for things. You will see it sets the default layer to have pitch variation of 90-110%
+@Action Jack so change that as desired
+also note that data/sound-info.cfg can specify actual sound events, or can specify layers
+
+
+@Action Jack so it's your choice. Choice #1 is to play it like this:
+
+lib.sound.play_sound(me, 'sound-name', {
+    layer: 'atmosphere',
+    ...possibly other options...
+})
+
+
+Then in data/sound-info.cfg you can specify some additional options you want on all 'atmosphere' sounds
+@Action Jack choice #2 is to just play it like this:
+
+lib.sound.play_sound(me, 'sound-name')
+
+
+Then in data/sound-info.cfg you specify its options:
+
+"sound-name": {
+    layer: "atmosphere",
+    ...other options...
+}
