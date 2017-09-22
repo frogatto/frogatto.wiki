@@ -19,3 +19,6 @@ use this to jump to right before where the loop happens so you can test the tran
 Basically you put loop settings for music in music_settings.cfg. You use loop_from to specify the exact point in the track to loop from, and loop_point to specify the exact point in the track to loop back to. You can not use loop_from if you want it to just loop when reaching the end of hte track.
 @Phanterm 🎭 I made it so the title screen music (FrogattoTitle.ogg) just loops in a really tight loop around the beginning of the track so you can see an example.
 you should naturally remove this when you no longer need it.
+
+
+in the debug console type audio.status to see the current audio status including track position
