@@ -4,6 +4,16 @@ FFL supports two different ways to play a sound.  When simplicity is needed, (li
 
 data/audio allows sounds to be assigned to different categories called layers, each with its own customizable characteristics.  For instance, all sounds classified as "ambient" could be set to automatically have a randomized variance in pitch, while all sounds classified as "enemy" could be told to always play at half volume.  A core file, sound-info.cfg, houses a master list of both every layer and their associated parameters, and of every sound assigned to every layer.  Any sound not so designated will fall under a default layer.
 
+(sample code of layer definitions and sound assignments)
+
+Note that the effects of a sound's layer only apply when called with data/audio.  If the sound is called with sound(), it will play in its unmodified form.
+
+Below is the most basic example of data/audio:
+
+lib.sound.play_sound(me, 'footstep')
+
+The audio file extension does not need to be specified. If there are multiple sounds in the same folder with names that are nearly identical but ending in numbers, such as footstep1.wav and footstep3.wav, it will play one at random.  The numbers do not need to be sequential; if there is no footstep2.wav, data/audio will never try to play a file by that name.
+
 Frogatto has a built-in class at `data/audio` which wraps some built-in functions.  The way the built-in functions work is described below:
 
 on another topic I should note that my underwater sound implementation uses this:
