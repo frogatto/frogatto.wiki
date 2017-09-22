@@ -1,4 +1,8 @@
-We've recently built a new sound system in Anura that allows for a number of significant feature improvements over our previous sound system.   For the time being, we're loosely collecting any and all info related to that in this document, which we'll try to format better, later.
+**WARNING: The following page is a serious work in process.  We have made massive additions to our audio engine and are presently assembling all available information into one place.**
+
+FFL supports two different ways to play a sound.  When simplicity is needed, (link to existing documentation).  However, more precision can be gained through the built-in class known as 'data/audio.'
+
+data/audio allows sounds to be assigned to different categories called layers, each with its own customizable characteristics.  For instance, all sounds classified as "ambient" could be set to automatically have a randomized variance in pitch, while all sounds classified as "enemy" could be told to always play at half volume.  A core file, sound-info.cfg, houses a master list of both every layer and their associated parameters, and of every sound assigned to every layer.  Any sound not so designated will fall under a default layer.
 
 Frogatto has a built-in class at `data/audio` which wraps some built-in functions.  The way the built-in functions work is described below:
 
