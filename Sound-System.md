@@ -1,0 +1,3 @@
+We've recently built a new sound system in Anura that allows for a number of significant feature improvements over our previous sound system.   For the time being, we're loosely collecting any and all info related to that in this document, which we'll try to format better, later.
+
+Frogatto has a built-in class at `data/audio` which wraps some built-in functions.  The way the built-in functions work is described below:
