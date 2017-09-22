@@ -13,3 +13,9 @@ all in all this allows for a ton of different possible effects.
 typing audio.current_music is also pretty useful, will show you all the info about the currently playing track
 and you can go e.g. set(audio.current_music.pos, 100.0) to set the current playing position
 use this to jump to right before where the loop happens so you can test the transition is as seamless as you intend.
+
+@Phanterm 🎭 alright I committed a fix which should let you do it. You do need latest Anura and Frogatto though. Anura hasn't built on the buildbot yet if you need binaries from there.
+
+Basically you put loop settings for music in music_settings.cfg. You use loop_from to specify the exact point in the track to loop from, and loop_point to specify the exact point in the track to loop back to. You can not use loop_from if you want it to just loop when reaching the end of hte track.
+@Phanterm 🎭 I made it so the title screen music (FrogattoTitle.ogg) just loops in a really tight loop around the beginning of the track so you can see an example.
+you should naturally remove this when you no longer need it.
