@@ -22,3 +22,6 @@ you should naturally remove this when you no longer need it.
 
 
 in the debug console type audio.status to see the current audio status including track position
+
+@Jetrel / @Action Jack / @Phanterm 🎭 oh also in case it wasn't clearly, this new audio stuff also gives us support for loop points in sounds. You can specify loop_point a decimal value which specifies the exact point to loop back to after reaching the end
+you can also specify loop_from if you don't want it to get all the way to the end before looping
