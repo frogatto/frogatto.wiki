@@ -25,3 +25,43 @@ in the debug console type audio.status to see the current audio status including
 
 @Jetrel / @Action Jack / @Phanterm 🎭 oh also in case it wasn't clearly, this new audio stuff also gives us support for loop points in sounds. You can specify loop_point a decimal value which specifies the exact point to loop back to after reaching the end
 you can also specify loop_from if you don't want it to get all the way to the end before looping
+
+So in sound-info.cfg is our database of sound events.
+suppose you are going lib.sound.play_sound('tongueOut') and you want to duck the sound to 50% volume. Just go to that file and add this:
+
+"tongueOut": {
+    volume: 0.5,
+}
+If you want you can also do it on an individual file basis. e.g. you can go,
+
+"tongueOut-1.wav": {
+    volume: 0.5
+}
+
+
+This will override the 'event level' entry for this specific file.
+also, every sound event is in a mix layer. If you want to add this sound to the 'character' mix layer do this:
+
+"tongueOut": {
+    layer: "character",
+    volume: 0.5,
+}
+then you can add an entry for "character":
+
+character: {
+    volume: 0.3,
+}
+
+
+So the 'hierarchy' goes mix layer -> sound event -> sound file.
+so if a setting is set in the mix layer it will get used unless it is specified in the sound event or the sound file.
+by default sounds are in the "default" mix layer. You will see I put some parameters into it:
+
+    default: {
+        pitch_variation: [0.9, 1.1],
+        volume_variation: [0.9, 1.1],
+        volume: 1.0,
+        delay: 0.0,
+        embargo: 0.0,
+    }
+that does pitch and volume variations, so this means that now all sounds in Frogatto played through the new sound system will by default have a 20% range of both pitch and volume variation (this is probably going to be a tad on the high side and should be reduced)
