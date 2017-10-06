@@ -5,7 +5,7 @@ Today I’m going to talk more about how FFL works, giving an overview of the la
 ### Getting Started
 Becoming familiar with FFL is easy. Just start Frogatto and press ctrl+d to enter the debug console.
 
-<img src="images/console.png" width=472>
+<img src="https://raw.githubusercontent.com/wiki/frogatto/frogatto/images/console.png" width=472>
 
 The debug console allows you to type FFL statements and have them evaluated right then and there. Try some basic commands:
 
