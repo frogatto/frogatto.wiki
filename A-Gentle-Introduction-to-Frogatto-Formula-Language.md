@@ -3,7 +3,11 @@ Frogatto Formula Language (FFL) is the language used to customize Frogatto and c
 Today I’m going to talk more about how FFL works, giving an overview of the language.
 
 ### Getting Started
-Becoming familiar with FFL is easy. Just start Frogatto and press ctrl+d to enter the debug console. The debug console allows you to type FFL statements and have them evaluated right then and there. Try some basic commands:
+Becoming familiar with FFL is easy. Just start Frogatto and press ctrl+d to enter the debug console.
+
+<img src="../images/console.png" width=472>
+
+The debug console allows you to type FFL statements and have them evaluated right then and there. Try some basic commands:
 
 ```
 --> 4 + 5
