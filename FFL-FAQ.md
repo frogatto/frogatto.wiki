@@ -2,10 +2,10 @@
 
 [//]: # (Note: The trailing whitespace in this document is important for formatting. It makes newlines.)
 
-Q: So what is FFL, anyway?
+Q: So what is FFL, anyway?  
 A: FFL stands for Frogatto Formula Language. It's the scripting language for Anura, the engine our game runs on!
 
-Q: Why should I use Anura to write my game, anyway?
+Q: Why should I use Anura to write my game, anyway?  
 A: Anura provides some extremely nice safety guarantees as your project matures. Often, in a successful project, you'll be looking at a core function you wrote two years ago. It is now All Wrong™. But… the value it returns is stored in like 10 places, which are each referenced a numerous times. And then those references are consumed by other functions! So you are kind of stuck with the old function, because a lot of stuff depends on it. With Anura set to 'strict mode', when you change the function signature of the old function, the engine will tell you all the places that relied on the old signature. And, in turn, all the places that relied upon those places. And it will do so without making you actually *run* the code to find the error, which is hideously useful when you are looking at the problem space potentially being "everything".
 
 Q: I'm writing some expressions in FFL, I keep quitting the game and reloading after updating the file, this is a pain as it often crashes with an assertion error if I get something slightly wrong.  
