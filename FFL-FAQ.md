@@ -39,7 +39,7 @@ A: Those usually get defined as a [[custom object property|How-to-make-Variables
 Q: Huh? I thought FFL was a pure functional language. but all the commands like set(), debug() etc clearly mutate state!  
 A: They do change the state *but* they don't mutate the state when FFL is executing. What happens internally is that the FFL is executed and it returns a command object/series of command objects. When these command objects are executed they modify state. So FFL when it is executed doesn't modify state, but it does return commands that subsequently do. THAT SAID, the `;` operator is basically the anti-functional operator; it says "Ok, before I evaluate this following command, evaluate and run this other command first."    
   
-Q: How do I do a loop in FFL? How do I iterate over lists? What about foreach?
+Q: How do I do a loop in FFL? How do I iterate over lists? What about foreach?  
 A: `map([1,3,5], value*2)` yields `[2,6,10]`. You can also `fold` a list, like `fold([1,2,3], a+b)` which yields `6`. You could also write a [[recursive function|Data-Types]] - but this is hardly ever needed.     
   
 Q: What are map, filter, find, fold and how do I use them?  
