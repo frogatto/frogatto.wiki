@@ -2,47 +2,47 @@
 
 [//]: # (Note: The trailing whitespace in this document is important for formatting. It makes newlines.)
 
-Q: So what is FFL, anyway?  
+**Q: So what is FFL, anyway?**  
 A: FFL stands for Frogatto Formula Language. It's the scripting language for Anura, the engine our game runs on!
 
-Q: Why should I use Anura to write my game, anyway?  
+**Q: Why should I use Anura to write my game, anyway?**  
 A: Anura provides some extremely nice safety guarantees as your project matures. Often, in a successful project, you'll be looking at a core function you wrote two years ago. It is now All Wrong™. But… the value it returns is stored in like 10 places, which are each referenced a numerous times. And then those references are consumed by other functions! So you are kind of stuck with the old function, because a lot of stuff depends on it. With Anura set to 'strict mode', when you change the function signature of the old function, the engine will tell you all the places that relied on the old signature. And, in turn, all the places that relied upon those places. And it will do so without making you actually *run* the code to find the error, which is hideously useful when you are looking at the problem space potentially being "everything".
 
-Q: I'm writing some expressions in FFL, I keep quitting the game and reloading after updating the file, this is a pain as it often crashes with an assertion error if I get something slightly wrong.  
+**Q: I'm writing some expressions in FFL, I keep quitting the game and reloading after updating the file, this is a pain as it often crashes with an assertion error if I get something slightly wrong.**  
 A: There are a few solutions.  
 * Press ctrl+d in game to bring up the debug console, you can paste (ctrl+v) and copy (ctrl+c) expressions to and from there. The assertions don't cause the game to crash, so you can test till you're happy the code works the way you intend.  
 * The game has a built-in text editor which causes updates to the behaviour in real time. Press ctrl+e for the in-game editor. There is a "code" button at the top brings up the code for the currently selected object.  
 * If you're running the game from the command-line, try running with the option `--edit-and-continue`. (Example: `./anura --level=to-nenes-house.cfg --edit-and-continue`.) This will bring up the code editor for the object that is causing the crash.  
   
-Q: When I try to set the value in an array it doesn't work. e.g `set(some_list[1], 5)`  
+**Q: When I try to set the value in an array it doesn't work. e.g `set(some_list[1], 5)`**  
 A: Lists items are immutable, you need to set the whole list, `set(some_list, some_list[0] + [5] +some_list[2:])`. 
   
-Q: I wanted to write multiple sequential FFL statements, but it complained of errors.  
+**Q: I wanted to write multiple sequential FFL statements, but it complained of errors.**  
 A1: FFL statements need to be enclosed in square brackets (`[]`), thus making them a list. Then each statement will be executed.  
 A2: There is no guarantee that FFL statements are going to be sequentially evaluated when separated by the comma operator. This means that `[set(custom_storage.x,5), debug(custom_storage.x)]` will print `null`. However, `[set(custom_storage.x,5); debug(custom_storage.x)]` will display `5` since it uses a semicolon instead.  
   
-Q: What are all these on_xxxx things?  
+**Q: What are all these on_xxxx things?**  
 A: Those are event handlers called in response to the given event. The value of them is the FFL to be executed in response. e.g `on_process:"debug('A statement')"`. `on_process` is called at the tick frequency that the game runs (usually 60 times a second). There are [[lots of different handlers|Object-Events]].  
   
-Q: So how do I print out debug information?  
+**Q: So how do I print out debug information?**  
 A: You can print a variable with `debug(x)`, where `x` is whatever you are curious about. However, since debug() returns an FFL command, it can't be used inside a calculation which relies on `x`. If you need the return value of `x`, you can use `dump(x)` which does the same thing but returns `x` instead of an FFL command.
   
-Q: I see the word context used as a variable in some files, what's this for?  
+**Q: I see the word context used as a variable in some files, what's this for?**  
 A: It is a remnant from the way map/etc used to work and is no longer necessary. The scope of execution inside these functions limits the namespace making context unnecessary.  
   
-Q: I want to store information somewhere between calls to the FFL, how?  
+**Q: I want to store information somewhere between calls to the FFL, how?**  
 A: You'll want to make a [[custom object property|How-to-make-Variables,-or-what-we-call-"Properties"]], and then store the information in it. (There are also a bunch of [[built-in properties|Object-Properties]] for pre-existing things like position, scale, and so on.)
   
-Q: How do I define my own functions?  
+**Q: How do I define my own functions?**  
 A: Those usually get defined as a [[custom object property|How-to-make-Variables,-or-what-we-call-"Properties"]]. (Basically, in the `properties` section, you could declare `double: def(int x) -> int x*2`.)    
   
-Q: Huh? I thought FFL was a pure functional language. but all the commands like set(), debug() etc clearly mutate state!  
+**Q: Huh? I thought FFL was a pure functional language. but all the commands like set(), debug() etc clearly mutate state!**  
 A: They do change the state *but* they don't mutate the state when FFL is executing. What happens internally is that the FFL is executed and it returns a command object/series of command objects. When these command objects are executed they modify state. So FFL when it is executed doesn't modify state, but it does return commands that subsequently do. THAT SAID, the `;` operator is basically the anti-functional operator; it says "Ok, before I evaluate this following command, evaluate and run this other command first."    
   
-Q: How do I do a loop in FFL? How do I iterate over lists? What about foreach?  
+**Q: How do I do a loop in FFL? How do I iterate over lists? What about foreach?**  
 A: `map([1,3,5], value*2)` yields `[2,6,10]`. You can also `fold` a list, like `fold([1,2,3], a+b)` which yields `6`. You could also write a [[recursive function|Data-Types]] - but this is hardly ever needed.     
   
-Q: What are map, filter, find, fold and how do I use them?  
+**Q: What are map, filter, find, fold and how do I use them?**  
 A:
 * map: Applies the given function to each element in a list or map object.  
 * filter: Searches through a list and returns a new list containing only those elements matching the selection criteria.  
@@ -63,18 +63,18 @@ e.g.
 
 Oh and from the example of summing lists, this is how you would do it in FFL: `zip([1,2,3],[4,5,6],a+b)` -- easy eh?  
   
-Q: Wait, what's all this stuff with value and a/b in those functions?  
+**Q: Wait, what's all this stuff with value and a/b in those functions?**  
 A: In order to make them easy to use, the symbol value is supplied which represents the element currently being operated on. For the fold function a/b are the current item on the list and the current accumulated value. When map is used on a map object there is also the symbol key representing the key value. So this function while recurse over a map and turn it into a list of maps, each map containing a single key:value pair.  
 > --> map({a:1, b:2, c:3}, {(key):value})  
 > [{a:1}, {b:2}, {c:3}]  
   
-Q: Wait! The above example looks fishy, why is there a pair of parenthesis around the key symbol?  
+**Q: Wait! The above example looks fishy, why is there a pair of parenthesis around the key symbol?**  
 A: Because of how maps are constructed, i.e. key values can be specified as strings when constructing a map with or without quotation marks. So `'id'` is equivalent to `id`. The downside of this is that when using a key in this way inside a map statement the key symbol is treated as a string literal. Thus to protect it we need to enclose it in parenthesis to indicate that we want the symbol value.   
   
-Q: I noticed that FFL is surrounded by double quotes in the event handlers and uses single quotes for strings. What if I want to use " or ' inside a string?  
+**Q: I noticed that FFL is surrounded by double quotes in the event handlers and uses single quotes for strings. What if I want to use " or ' inside a string?**  
 A: Inside an FFL statement you can use the q operator to change from using single quotes to some other symbol to delimit strings. so q~This is a string~ is treated as being equivalent to 'This is a string', except that it frees you up to use single quotes inside your string. The q operator can used most symbols as delimiters for this purpose. Brackets are matched and can be nested.  
   
-Q: Does FFL support tail recursion?  
+**Q: Does FFL support tail recursion?**  
 A: Yes, so long as you structure your recursive function so that the calling function simply returns the value it gets from the called function. Compare these two functions the first is not tail recursive the second is. The difference is the accumulator we pass, in the first case we do the multiplication on returning back up the call stack. In the second case we do the evaluation going down the call stack, meaning that each returned value is simple, thus the FFL interpreter can optimize removing the tail recursion.  
 > def fact(n)if(n=0,1,fact(n-1)*n)  
 > fact(10) = 3628800  
@@ -90,12 +90,12 @@ def my_index(ls, item, n)
     recursive: my_index(ls[1:], item, n+1)  #recursive case: no match -- search next item#
 ```
   
-Q: How do I do if … else in FFL? How do I do if…else if…else…?  
+**Q: How do I do if … else in FFL? How do I do if…else if…else…?**  
 A1: `if(condition, statement_if_true, statement_if_false)`  
 A2: `if(condition1, statement1_if_true, if(condition2, statement2_if_true, else_condition))`  
 By nesting the basic if() statement we can chain together if/else logic.  
   
-Q: What is `where` for?  
+**Q: What is `where` for?**  
 A: It's used simplify statements that might be used in multiple places in an expression, or just to keep the logic clear. It can be thought of as macro expansion, in simple terms, but it's more expressive than a straight macro expansion, in that where gets evaluated before being substituted into the expression.  
 e.g.  
 > [set(vars.button_left, b), debug('Left button assigned to ', b), set(vars.buttons, vars.buttons+b)]  
@@ -111,14 +111,15 @@ Basically we only want to do the find once, then use it in three different place
 > --> fact(10)  
 > 3628800  
   
-Q: recurse? tell me, tell me.  
+**Q: recurse? tell me, tell me.**  
 A: recurse basically lets you recursively call on the current anonymous function. See above for the factorial example using recurse.  
   
   
-# Not specifically FFL questions, but more FSON.  
   
-Q: So I looked at some of game files, but they didn't seem to make much sense.  
+## Not specifically FFL questions, but more FSON.  
+  
+**Q: So I looked at some of game files, but they didn't seem to make much sense.**  
 A: And your question was?  
   
-Q: Okay, smart alec, what's inside the files then?  
+**Q: Okay, smart alec, what's inside the files then?**  
 A: All the game files are FSON, which is very similar to JSON. It has a few extensions to support comments. Strictly speaking FSON is also a subset of FFL. On the most basic level all the document is, is a series of key:value pairs, split into lists and maps. These map directly into the primitives used in FFL, which supports maps and lists. Maps are also often referred to as hash-maps, dictionaries, or associative arrays. Generally speaking they lets you search very quickly for an indexed item (`O(log(n)` time -- but this implementation dependent). The basic syntax for a map in an FSON file is `{a:1, b:2, c:3}`. Keys are generally string values, and may be unquoted - the parser treats id as synonymous with 'id'. The value portion doesn't have to be a simple integer either. It can be another map, or a list, string, or number. Thus complex data can be built up. Lists are simply comma delimited series of items. For example, [{a:1},{b:2},{c:3}] is a list of maps.  
