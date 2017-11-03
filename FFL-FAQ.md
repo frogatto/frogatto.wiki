@@ -28,38 +28,47 @@ A: There are a few solutions.
 * Press ctrl+d in game to bring up the debug console, you can paste (ctrl+v) and copy (ctrl+c) expressions to and from there. The assertions don't cause the game to crash, so you can test till you're happy the code works the way you intend.  
 * The game has a built-in text editor which causes updates to the behaviour in real time. Press ctrl+e for the in-game editor. There is a "code" button at the top brings up the code for the currently selected object.  
 * If you're running the game from the command-line, try running with the option `--edit-and-continue`. (Example: `./anura --level=to-nenes-house.cfg --edit-and-continue`.) This will bring up the code editor for the object that is causing the crash.  
+
+**Q: How do I make a variable? Seems like a lot of stuff is read-only.**  
+A: Yeah, being read-only (aka "immutable") is one of those "force multipliers" we were talking about.  You'll want to make a [[custom object property|How-to-make-Variables,-or-what-we-call-"Properties"]], and then store the information in it. (There are also a bunch of [[built-in properties|Object-Properties]] for pre-existing things like position, scale, and so on.)
   
 **Q: When I try to set the value in an array it doesn't work. e.g `set(some_list[1], 5)`**  
 A: Lists items are immutable, you need to set the whole list, `set(some_list, some_list[0] + [5] +some_list[2:])`. 
   
-**Q: I wanted to write multiple sequential FFL statements, but it complained of errors.**  
-A1: FFL statements need to be enclosed in square brackets (`[]`), thus making them a list. Then each statement will be executed.  
-A2: There is no guarantee that FFL statements are going to be sequentially evaluated when separated by the comma operator. This means that `[set(custom_storage.x,5), debug(custom_storage.x)]` will print `null`. However, `[set(custom_storage.x,5); debug(custom_storage.x)]` will display `5` since it uses a semicolon instead.  
-  
+**Q: I want to write several lines of FFL code that each do different things, and have them all run.**  
+A: The way you run multiple lines of code in FFL, is to use a `list` (you can also call this an `array` if you'd like, but we call it list in our docs).  To make a list, take all of your FFL statements (those lines that each do something separate), and enclose them in square brackets (`[]`).  If this code is in some `event` (described elsewhere in this FAQ), then when that event fires, all the code in your list will run.
+
+**Q: Okay, that's nice, but I want this list of code to have each line happen separately, one by one.  I can't make sense of what order they're happening in.**
+A: This may sound a bit wild, but they're trying to all happen at once.  This is one of those 'force multiplier' things we mentioned - it's called 'pure functional' programming.  The idea is that they all run themselves in a way that keeps them from screwing each other up.  For example, let's say you've got one command that's supposed to deal damage to an enemy in a game.  Then you've got a second command that 'knocks back' that enemy.  Well... what happens if that first command does so much damage that the enemy 'dies' and gets deleted by the game?  In most engines that's a crash.
+
+Turns out that a pretty bulletproof way to solve this is to handle each step separately - in the sense that each command acts like it's in its own dimension, free to figure out the results of what it's going to do (including deleting other stuff) without *immediately* deleting that other stuff.  Instead, it just tallies up a list of plans, such as "yeah, I'm gonna need to delete that **after** the other thing is done calculating its results."  This way, you know that every command's *ingredients* don't get screwed with or deleted before it has a chance to read them.  Then at the end of that graphical frame (or really, 'internal, physics-calculation' frame), they all get applied at once.
+
+**Q: Well, great, but I really *need* them to happen separately, one by one.**
+A: We definitely *do* support that.  You don't want to do that most of the time, but sometimes, it's critical.  The way to change this behavior is to still make a list (one of these `[]` guys) of commands, but to separate them by semicolons instead of commas.  The semicolons signal to the engine that it should figure out the results of the command(s) that came before it, *and then change the game state accordingly*, before feeding the 'state of the game' in as the ingredients for the next command.
+
+For example, this means that `[set(custom_storage.x,5), debug(custom_storage.x)]` will print `null`. However, `[set(custom_storage.x,5); debug(custom_storage.x)]` will display `5` since it uses a semicolon instead.  
+
+**Q: So I read up on what 'pure functional' programming means, and it seems like FFL is breaking those rules? All the commands like `set()`, `debug()` etc clearly mutate state!**  
+A: They do change the state *but* they don't mutate the state **when that FFL is executing**. What happens internally is that the FFL is executed and it returns a command object/series of command objects. When these command objects are executed they modify state. So FFL when it is executed doesn't modify state, but it does return commands that subsequently do. THAT SAID, the `;` operator is basically the anti-functional operator; it says "Ok, before I evaluate this following command, evaluate and run this other command first."    
+
 **Q: What are all these on_xxxx things?**  
 A: Those are event handlers called in response to the given event. The value of them is the FFL to be executed in response. e.g `on_process:"debug('A statement')"`. `on_process` is called at the tick frequency that the game runs (usually 60 times a second). There are [[lots of different handlers|Object-Events]].  
   
 **Q: So how do I print out debug information?**  
 A: You can print a variable with `debug(x)`, where `x` is whatever you are curious about. However, since debug() returns an FFL command, it can't be used inside a calculation which relies on `x`. If you need the return value of `x`, you can use `dump(x)` which does the same thing but returns `x` instead of an FFL command.
   
-**Q: I see the word context used as a variable in some files, what's this for?**  
+**Q: I see the word `context` used as a variable in some files, what's this for?**  
 A: It is a remnant from the way map/etc used to work and is no longer necessary. The scope of execution inside these functions limits the namespace making context unnecessary.  
-  
-**Q: I want to store information somewhere between calls to the FFL, how?**  
-A: You'll want to make a [[custom object property|How-to-make-Variables,-or-what-we-call-"Properties"]], and then store the information in it. (There are also a bunch of [[built-in properties|Object-Properties]] for pre-existing things like position, scale, and so on.)
   
 **Q: How do I define my own functions?**  
 A: Those usually get defined as a [[custom object property|How-to-make-Variables,-or-what-we-call-"Properties"]]. (Basically, in the `properties` section, you could declare `double: def(int x) -> int x*2`.)    
-  
-**Q: Huh? I thought FFL was a pure functional language. but all the commands like set(), debug() etc clearly mutate state!**  
-A: They do change the state *but* they don't mutate the state when FFL is executing. What happens internally is that the FFL is executed and it returns a command object/series of command objects. When these command objects are executed they modify state. So FFL when it is executed doesn't modify state, but it does return commands that subsequently do. THAT SAID, the `;` operator is basically the anti-functional operator; it says "Ok, before I evaluate this following command, evaluate and run this other command first."    
-  
+    
 **Q: How do I do a loop in FFL? How do I iterate over lists? What about foreach?**  
 A: `map([1,3,5], value*2)` yields `[2,6,10]`. You can also `fold` a list, like `fold([1,2,3], a+b)` which yields `6`. You could also write a [[recursive function|Data-Types]] - but this is hardly ever needed.     
   
-**Q: What are map, filter, find, fold and how do I use them?**  
+**Q: What are `map`, `filter`, `find`, `fold` and how do I use them?**  
 A:
-* map: Applies the given function to each element in a list or map object.  
+* `map`: Applies the given function to each element in a list or map object.  
 * filter: Searches through a list and returns a new list containing only those elements matching the selection criteria.  
 * find: Searches through a list and returns a single element matching the search criteria.  
 * fold: Applies the given function to the first two elements on the list, then to that result and each subsequent element.  
@@ -78,8 +87,16 @@ e.g.
 
 Oh and from the example of summing lists, this is how you would do it in FFL: `zip([1,2,3],[4,5,6],a+b)` -- easy eh?  
   
-**Q: Wait, what's all this stuff with value and a/b in those functions?**  
-A: In order to make them easy to use, the symbol value is supplied which represents the element currently being operated on. For the fold function a/b are the current item on the list and the current accumulated value. When map is used on a map object there is also the symbol key representing the key value. So this function while recurse over a map and turn it into a list of maps, each map containing a single key:value pair.  
+**Q: Wait, what's all this stuff with `value` and `a` `b` in those functions?**  
+A: If you're going to customize how those functions combine things (like telling the `zip` function that you want to subtract "the thing in the second list" from "the thing in the first list", you need some nouns to describe the actors in the scene, and some verbs to describe what they do (addition or subtraction, in this case).  It might be possible to do some simple operations like addition and subtraction by just naming the operation you're doing, and assuming it's always "one thing from the first list" doing the operation you picked to "one thing from the second list".
+
+But if you want to do anything more complicated from that, it's **impossible** unless we actually give "one thing from the first list" *a name*.  Without a name, describing what you want to do for anything more complex than a two-element operation is straight-up impossible.  And since it's not much *more* to type, we keep the rules simple by just insisting that you do it all the time.  So we call them `a` and `b` in functions like `zip` where we're working with two lists, and on functions like `map` where we're working on just one list, we call the current item `value`.
+
+(It's worth pointing out that on `fold`, which you could use to add up a list of numbers to get the total, `b` means "the current sum" (aka the "accumulated value") instead of being "the current item from the second list".
+
+It's also worth pointing out that when map is used on a map object there is also the symbol `key` which represents not "the value stored in the current field you're working on", but instead the "name of the field" - also known as a "key", hence the name.)
+
+For an example of that `key` thing: this function will recurse over a map, and turn it into a list of maps, each map containing a single key:value pair.  
 > --> map({a:1, b:2, c:3}, {(key):value})  
 > [{a:1}, {b:2}, {c:3}]  
   
