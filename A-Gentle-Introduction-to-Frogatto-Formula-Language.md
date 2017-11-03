@@ -34,7 +34,7 @@ When an FFL formula is executed, it has an object it is operating on. When you f
 -->
 ```
 
-You can output the entire player object by entering self as a command — it will show you all the fields the player has to offer!
+You can output the fields of player object by entering `lib.debug.pp(self)` as a command — it will show you all the fields the player has to offer! (If you just enter `self`, the game [[will crash|https://github.com/anura-engine/anura/issues/206]] at the moment.)
 
 ### Where Clauses
 For convenience, FFL supports where clauses that appear at the end of an expression to define additional values:
@@ -51,11 +51,11 @@ Let’s try executing some commands:
 
 ```
 --> set(y, y-250)
-(0xaebeb30) {}\
+(set target command (optimized): -30)
 --> set(facing, 1)
-(0xaebec80) {}
+(set target command (optimized): 1)
 --> set(upside_down, true)
-(0xafbed90) {}
+(set target command (optimized): true)
 -->
 ```
 
@@ -75,12 +75,6 @@ Strings can be concatenated, just as integers can be added:
 ```
 --> 'abc' + 'def'
 'abcdef'
-```
-You can also multiply a string by an integer:
-
-```
---> 'abc' * 4
-'abcabcabcabc'
 ```
 
 Other types, such as integers, can be concatenated to a string using +:
@@ -255,7 +249,7 @@ Note how the expression `value*value` is evaluated once for each item in the lis
 The `map` function can take an additional argument specifying the name of the parameter, to something other than value. For instance,
 
 ```
---> map([1,2,3,4], n, n*n)
+--> map([1,2,3,4], 'n', n*n)
 [1, 4, 9, 16]
 ```
 
@@ -263,7 +257,7 @@ The `range` function is useful for generating a list of integers:
 
 ```
 --> range(10)
-[0, 1, 2, 3, 4,5, 6, 7, 8, 9]
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 --> range(5, 10)
 [5, 6, 7, 8, 9]
 ```
@@ -316,7 +310,7 @@ This is equivalent to saying "for each n in range(10), generate a list with n^2"
 A list comprehension can take multiple input lists, in which all the combinations of elements in each list are used. For instance:
 
 ```
-[a + ' ' + b | a <- ['small', 'big', 'huge'], b <- ['ant', 'bird', 'bat']] = ['small ant', 'big ant', 'huge ant', 'small bird', 'big bird', 'huge bird', 'small bat', 'big bat', huge bat']
+[a + ' ' + b | a <- ['small', 'big', 'huge'], b <- ['ant', 'bird', 'bat']] = ['small ant', 'big ant', 'huge ant', 'small bird', 'big bird', 'huge bird', 'small bat', 'big bat', 'huge bat']
 ```
 List comprehensions are a convenient alternative to using `map` and `filter`. This formula from earlier can be re-written using list comprehensions:
 
@@ -357,18 +351,26 @@ Elements in maps can be looked up either using the `.` operator, or using `[]`:
 The `.` operator only works on string keys that are valid identifiers (a valid FFL identifier begins with a letter or underscore and consists of letters, underscores, and digits). The `[]` operator can be used for all types of keys.
 
 ### Objects
-FFL supports objects as data types. An object looks and behaves similar to a dictionary, however an object may have additional behavior or properties to a regular dictionary. FFL doesn't have support for directly creating objects, but an FFL formula might be given access to an object, or have an object returned by a function.
+FFL supports objects as data types. An object looks and behaves similar to a dictionary, however an object may have additional behavior or properties to a regular dictionary. We can create objects with the `object()` function. For example:
+```
+lib.debug.pp(object('coin_silver'))
+```
 
-One example of an object is the game object that represents Frogatto. When you start the debugger, you have access to the player's game object. That is why you can enter a formula such as x or y or type and see a result. The level itself is exposed as an object, and all objects have access to it through their level property.
+One example of an object is the game object that represents Frogatto. When you start the debugger, you have access to the player's game object. That is why you can enter a formula such as x or y or type and see a result. The level an object itself is on is another object, and all objects on it have access to it through their level property.
 
 Another example of objects are command objects. Command objects are created and returned when you call a function like set() or spawn(). These types of objects don't actually have any interesting values that can be queried from FFL. That is why you see a result like this:
 
 ```
 --> spawn('coin_silver', 10, 10, 1)
-(0xb825640){}
+(object at address 0x55876e8aced0){Uninspectable Object: commands}
 ```
 
-This formula returns a spawn command object, but the contents of the object are opaque to FFL, so all FFL knows about it are the address and then has an empty `{}` properties map. FFL doesn't need to know how to query or manipulate a command object though, since the entire idea is to return it to the game engine, and the game engine knows how to execute the command and make the object get spawned.
+This formula returns a spawn command object, but the contents of the object are opaque to FFL, so all FFL knows about it are the address and then has an empty `{}` properties map. FFL doesn't need to know how to query or manipulate a command object though, since the entire idea is to return it to the game engine, and the game engine knows how to execute the command and make the object get spawned. This means that, until the command object is actually returned to the engine, it has no effect. You can store it in a variable for as long as you want, or `schedule()` it to run later.
+
+For example, to make Frogatto teleport into the air after one second:
+```
+schedule(60, add(y, -250))
+```
 
 This is a general tutorial on FFL, so I'm not going to get too into the different types of objects available. The crucial thing to understand, though, is that FFL is a pluggable language that can be used in different contexts. The most common use for FFL right now is to write Frogatto event handlers with, however it's designed to be used in different contexts -- we also use it to write editor scripts with, gui scripts, and scripts to manipulate FSON documents. Depending on how and where you use FFL you will have access to different types of objects.
 
@@ -383,11 +385,15 @@ You can define your own functions in FFL:
 Functions are themselves variables that can be passed to functions and otherwise treated as regular values. For instance,
 
 ```
---> def f(fn, x) fn(5, x); def add(a, b) a + b; f(add, 2)
+--> set(custom_storage.f1, def(fn, x) fn(5,x))
+(set command: f1 -> (0x55876ee76750)(fn, x)fn(5,x))
+--> set(custom_storage.add, def(a, b) a+b)
+(set command: add -> (0x55876f083610)(a, b)a+b)
+--> custom_storage.f1(custom_storage.add, 2)
 7
 ```
 
-> Note: Built-in functions currently cannot be treated as values or passed around. We are looking to fix that in a future release.
+> Note: Built-in functions currently cannot be treated as values or passed around. We are looking to fix that in a future release. (You can still wrap them in user-defined functions, though.)
 
 Functions can have *default arguments* specified:
 
@@ -409,14 +415,13 @@ you could do it like this:
 def index(list, item, n=0) if(list = [], -1, if(list[0] = item, n, index(list[1:], item, n+1)))
 ```
 
-As another example, FFL has a builtin `sort()` function, but if you wanted to make your own sort, you could implement quicksort like this:
+Or, from [[data-types]], a find-index function with explicit base cases:
 
-```
-def qsort(list) if(size(list) qsort(filter(list, value < pivot)) +
-filter(list, value = pivot) +
-qsort(filter(list, value > pivot))
-where pivot = list[0])
-```
+def my_index(ls, item, n)
+    base ls = []: -1       #case where we've got to the end of the list and nothing found#
+    base ls[0] = item: n   #case where we've found a match#
+    recursive: my_index(ls[1:], item, n+1)  #recursive case: no match -- search next item#
+
 
 ### True or False?
 At certain times, FFL will test whether a value is considered `true` or `false`. The following values are considered false:
@@ -436,4 +441,4 @@ All other values are considered `true`. Note that the `and` and `or` operators h
 
 Hopefully this provides a nice intro to FFL.
 
-This article was originally posted on our website inside [the following blog post](http://www.frogatto.com/?p=1060) in 2012. It is still current as of 2015, although we have added [[Data Types]] since then.
+This article was originally posted on our website inside [the following blog post](http://www.frogatto.com/?p=1060) in 2012. It is still current as of 2017, although we have added [[Data Types]] since then.
