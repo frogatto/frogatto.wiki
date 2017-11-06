@@ -37,7 +37,7 @@ We'll start by defining our heroine, Elisa.
 
 Here is the sprite sheet for her, which goes in `~modules/elisa/images/characters/elisa-spritesheet1.png`.
 
-<img src="https://raw.githubusercontent.com/wiki/frogatto/frogatto/images/elisa_tutorial/elisa-spritesheet1.png" width=500 height=350>
+<div align="center"><img src="https://raw.githubusercontent.com/wiki/frogatto/frogatto/images/elisa_tutorial/elisa-spritesheet1.png" width=500 height=350></div>
 
 Both the background colour (hex `#6f6d51`) and the red rectangles (hex `#f9303d`) are special colours. The Anura engine treats as fully transparent. This allows you to organize your sprite sheets and indicate frame boundaries. This isn’t strictly necessary – Anura fully supports the alpha channel which is used for transparency as well. (I recommend using the solid colours when you can, though - they make stray pixels much more apparent.)
 
