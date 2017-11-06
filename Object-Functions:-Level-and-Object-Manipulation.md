@@ -59,9 +59,9 @@
 * `achievement(id)` — unlocks the achievement with the given id
 
 ###### Water
-* `add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50])` — adds water of the given color in the given rectangle.
+* `add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50])` — Put a rectangle of fluid on the level. There is a water controller object in Frogatto than wraps this up nicely as well. There's also an acid controller which adds some danger!
 * `add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length)` — will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
-* `remove_water(int x1, int y1, int x2, int y2)` — removes water that has the given rectangular area.
+* `remove_water(int x1, int y1, int x2, int y2)` — Get rid of all the fluid inside a rectangular area. This can be used with `add_water()` to create non-rectangular shapes.
 
 ###### Currents
 * `radial_current(int intensity, int radius) -> current object` — Creates a current generator with the given intensity and radius.
