@@ -127,3 +127,6 @@ Finally, to actually use the option, you'd run Anura like so: `./anura --some_ar
 
 ## Note on `~/`
    When we refer to: `~/`, we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the `~/` folder is the one inside "Contents" called "Resources".
+
+## Note
+   An option to specify the loading path of a module, so you can have modules such as Frogatto in a different location than your Anura installation, is not provided. You can use [[symbolic links|https://kb.iu.edu/d/abbe]] to get the same effect. For example, instead of `--module-path=/modules/go/here`, you might create a link on Linux like `ln -s modules /modules/go/here`.
