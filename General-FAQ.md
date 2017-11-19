@@ -12,4 +12,4 @@ A: This has happened to a few people on Linux, and it is due to the system incor
 
 Q: Where are my save files, saved levels, or configuration data stored?
 
-A: On Windows, your data is in `C:\Users\«your_username_here»\AppData\Roaming\Frogatto`. On Linux, it's in `~/.frogatto`.
+A: On Windows, your data is in `C:\Users\«your_username_here»\AppData\Roaming\Frogatto`. On Linux, it's in `~/.frogatto`. On Mac, it's in `~/Library/Application Support/frogatto`. Save games, preferences, and edited levels get stored here.
