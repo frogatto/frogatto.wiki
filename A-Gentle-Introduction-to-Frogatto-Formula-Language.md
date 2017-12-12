@@ -416,12 +416,12 @@ def index(list, item, n=0) if(list = [], -1, if(list[0] = item, n, index(list[1:
 ```
 
 Or, from [[data-types]], a find-index function with explicit base cases:
-
+```
 def my_index(ls, item, n)
     base ls = []: -1       #case where we've got to the end of the list and nothing found#
     base ls[0] = item: n   #case where we've found a match#
     recursive: my_index(ls[1:], item, n+1)  #recursive case: no match -- search next item#
-
+```
 
 ### True or False?
 At certain times, FFL will test whether a value is considered `true` or `false`. The following values are considered false:
