@@ -4,7 +4,9 @@
 
 
 
-For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. Here are the videos:
+For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. While the videos are from 2012; the transcription (not complete yet) has been updated where needed for 2018.
+
+Here are the videos:
 
 <div align="center">
 	<a href="https://www.youtube.com/watch?v=h8-YO-2Poks" title="Watch on YouTube">
