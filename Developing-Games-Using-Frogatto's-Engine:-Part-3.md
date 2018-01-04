@@ -1,5 +1,9 @@
 # Developing Games Using Frogatto's Engine: Part 3
 
+*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
+
+
+
 For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. Here are the videos:
 
 <div align="center">
