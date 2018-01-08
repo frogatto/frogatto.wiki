@@ -1,6 +1,6 @@
 # Developing Games Using Frogatto's Engine: Part 2
 
-*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
+*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
 
 
 
