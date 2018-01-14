@@ -10,6 +10,15 @@
 * `fire_event((optional) object target, string id, (optional)callable arg)` — fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
 * `schedule(int cycles_in_future, list of commands)` — schedules the given list of commands to be run on the current object the given number of cycles in the future. Note that the object must be valid (not destroyed) and still present in the level for the commands to be run.
 * `set_var(string varname, variant value)` — sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
+* `sleep(int nanoseconds)` — When encountered, wait for the specified time before running the FFL after the next `;`.
+* `sleep_until(condition)` — When encountered, wait for the condition to be true before running the FFL after the next `;`. For example:
+```
+frogatto.say('hello!');
+frogatto.walk(1); //start walking to the right
+sleep_until(frogatto.x > 500); //wait for frogatto to be past x = 500
+frogatto.say('I say, hello!')
+```
+* `sleep_until_animation_finished()` — When encountered, wait for the current animation to finish playing before running the FFL after the next `;`.
 * `swallow_event()` — when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
 * `swallow_mouse_event()` — when used in an instance-specific event handler, this causes the mouse event to be swallowed and not passed to the next object in the z-order stack.
 * `query(object, str)` — Equivalent to object.str. You may also use execute(object, str).
