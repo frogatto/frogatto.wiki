@@ -33,7 +33,7 @@ The file we just made, `~/modules/elisa/module.cfg`, is our module configuration
 
 ## Aside: Getting Help
 
-If you encounter a problem you can not solve, you'll need to get some help. There's no shame in it - us on the project all often have to seek help, and we've been doing this for years! The best way to get help is to hit us up on our [[Discord chat|https://discord.gg/2MwMhdd]]. If you've got a more complex problem, we recommend making a post in our [[forums|https://forum.frogatto.com/c/users/tools-tutorials-modding-questions]] instead. (It's probably best to link to it on Discord after, though – we'll see it faster that way. 😉)
+If you encounter a problem you can not solve, you'll need to get some help. There's no shame in it - us on the project all often have to seek help, and we've been doing this for years! The best way to get help is to hit us up on our [[Discord chat|https://discord.gg/2MwMhdd]]. If you've got a more complex problem, we recommend making a post in our [[forums|https://forum.frogatto.com/c/users/tools-tutorials-modding-questions]] instead. (It's probably best to link to it on the Discord after, though – we'll see it faster that way. 😉)
 
 
 
@@ -179,6 +179,7 @@ Now, let’s make it so Elisa can swing her sword. To do this, we’ll need to d
 		frames_per_row: 3
 	}]
 }
+```
 
 Note how ctrl_tongue has its code enclosed in an if statement, so the event handler will only cause anything to happen if Elisa is in her stand animation. If she’s already in her attack animation, the event won’t do anything. This is a simple example of the logic capabilities of FFL. Next time I want to explore FFL in much more detail.
 
