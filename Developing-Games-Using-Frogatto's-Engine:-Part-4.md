@@ -4,7 +4,7 @@
 
 
 
-For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. While the videos are from 2012; the transcription, which is not complete yet, has been updated where needed for 2018.
+For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. While the videos are from 2012; the transcription, which is not complete yet, has been updated where needed for 2018. This is the second video in the series. If you are confused about what code is going where (some of this part of the tutorial moves really quickly) scroll to the bottom and see if you can find it in the example code there.
 
 ## Jumping:
 
@@ -70,16 +70,127 @@ We can see that that makes her jump a little higher. Let's change it to -100 and
 
 ## Mid-Air Movement
 
-Next, we want to make it so Elisa can actually move in mid-air. What we want to do is make it so while we're processing jump or fall… we'll put this in `on_process`… and we want to be able to turn while she's jumping too, at the moment the arrow keys are completely unresponsive and she can't turn or anything while she's actually jumping… [10:00] So we'll add `if(animation in ['jump', 'fall'], something)` to the end of `on_process`. We'll have two independent commands - I think that's going to be easiest - one for ctrl_left and one for ctrl_right. So, `something` becomes ```[if(ctrl_left, [set(facing, -1), add(velocity_x, -50)]),
+Next, we want to make it so Elisa can actually move in mid-air. What we want to do is make it so while we're processing jump or fall… we'll put this in `on_process`… and we want to be able to turn while she's jumping too, at the moment the arrow keys are completely unresponsive and she can't turn or anything while she's actually jumping… [10:00] So we'll add `if(animation in ['jump', 'fall'], something)` to the end of `on_process`. We'll have two independent commands - I think that's going to be easiest - one for ctrl_left and one for ctrl_right. So, `something` becomes:
+```
+[if(ctrl_left, [set(facing, -1), add(velocity_x, -50)]),
 if(ctrl_right, [set(facing, 1), add(velocity_x, 50)])
-```. This will set her facing and we will sort of manually give her some x velocity. I don't know what a good value is so let's do negative 50. [11:00] The first line is the left rule, the second line is the right rule and is quite similar.
+```
+
+This will set her facing and we will sort of manually give her some x velocity. I don't know what a good value is so let's do negative 50. [11:00] The first line is the left rule, the second line is the right rule and is quite similar.
 
 Okay. By the way, just a nice feature, if there's an error, we can mouse over the error in the bottom-right corner and it actually tells us what the error is. It tells us that on line 10 there's an unmatched bracket. We fix this error by adding a `]` to the end of the second line from above. We can see that everything is okay now.
 
-So, let's try this out! … OK! I can actually make a move and turn while jumping. The effect is probably a little bit too dramatic right now. Let's turn the 50s down to 40s… [12:00] Yeah, I think that's quite reasonable now.
+So, let's try this out! … OK! I can actually make a move and turn while jumping. The effect is probably a little bit too dramatic right now. Let's turn the `50`s down to `40`s… 
 
-So, that is Elisa jumping. Jumping looks like it works completely. She can jump and use her attack, we would probably like some different graphics for her attack when she's jumping but we don't currently have those so we're just gonna go with this for now!
+[12:00]
+
+Yeah, I think that's quite reasonable now. So, that is Elisa jumping. Jumping looks like it works completely, she can jump and use her attack. We would probably like some different graphics for her attack when she's jumping but we don't currently have those – so we're just gonna go with this for now!
+
+[12:27]
 
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-5]]
+
+-----
+
+## Listing: elisa.cfg
+
+The complete code listing for Elisa, after this tutorial so far:
+
+```
+{
+id: "elisa",
+is_human: true,
+friction: 2000,
+editor_info: { category: "elisa" },
+on_end_stand_anim: "set(animation, 'stand')",
+on_end_attack_anim: "set(animation, 'stand')",
+on_ctrl_tongue: "[set(animation, 'attack')]",
+
+on_process: "[if((ctrl_left or ctrl_right) and animation in ['stand'],
+                [set(animation, 'walk')]),
+                if(animation in ['jump', 'fall'],
+                [if(ctrl_left, [set(facing, -1), add(velocity_x, -40)]),
+                 if(ctrl_right, [set(facing, 1), add(velocity_x, 40)])]
+                )
+                ]",
+
+on_process_walk: "if(not (ctrl_left or ctrl_right), set(animation, 'stand'),
+                   set(facing, if(ctrl_left, -1, 1)))",                
+on_end_walk_anim: "set(animation, 'walk')",
+
+on_ctrl_jump: "if(animation in ['stand', 'walk'], set(animation, 'jump'))",
+on_process_jump: "if(ctrl_jump, add(velocity_y, -80))",
+on_end_jump_anim: "[set(animation, 'fall')]",
+
+on_collide_feet: "set(animation, 'stand')",
+
+animation: [
+	{
+		id: "stand",
+		image: "characters/elisa-spritesheet1.png",
+		rect: [4,4,57,57],
+		solid_area: [16,10,32,50],
+		pad: 3,
+		duration: 5,
+		frames: 3,
+		reverse: true,
+		accel_x: 0,
+		accel_y: 80
+	},
+	{
+		frames_per_row: 4,
+
+		id: "jump",
+		image: "characters/elisa-spritesheet1.png",
+		rect: [9,62,62,115],
+		solid_area: [19,4,35,44],
+		pad: 3,
+		duration: 4,
+		frames: 4,
+		accel_x: 0,
+		accel_y: 80,
+		velocity_y: -1200
+	},
+	{
+		frames_per_row: 4,
+
+		id: "fall",
+		image: "characters/elisa-spritesheet1.png",
+		rect: [180,62,233,115],
+		solid_area: [18,4,34,44],
+		pad: 3,
+		duration: 5,
+		frames: 1,
+		accel_x: 0,
+		accel_y: 80
+	},
+	
+	{
+		frames_per_row: 8,
+
+		id: "walk",
+		image: "characters/elisa-spritesheet1.png",
+		rect: [5,121,58,174],
+		solid_area: [22,10,38,50],
+		pad: 3,
+		duration: 6,
+		frames: 8,
+		accel_x: 1200,
+		accel_y: 80
+	},
+	{
+		id: "attack",
+		image: "characters/elisa-spritesheet1.png",
+		rect: [5,180,93,240],
+		solid_area: [31,17,47,57],
+		pad: 3,
+		duration: 5,
+		frames: 6,
+		frames_per_row: 3,
+		accel_y: 80
+	},
+	]
+}
+```
