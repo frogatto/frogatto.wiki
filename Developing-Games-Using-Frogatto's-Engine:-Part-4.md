@@ -6,13 +6,13 @@ The video above was produced in 2012, for an older version of this tutorial. It 
 
 [0:00]
 
-In this video, I'm going to take Eliza from this basic form I've left her with in the tutorial so far and show you how we can make her walk and jump and do some basic actions like that. So, what I've shown so far is we have her idle animation and we have so when you press the S button she swings her sword like that and then I made something where if you press the left arrow she slides along the ground. So, we're going to press ctrl-e and go into the editor and then we're going to press teh code button to load up her code. And so we see here this is the code. 
+In this video, I'm going to take Eliza from this basic form I've left her with in the tutorial so far and show you how we can make her walk and jump and do some basic actions like that. So, what I've shown so far is we have her idle animation and we have so when you press the S button she swings her sword like that and then I made something where if you press the left arrow she slides along the ground. So, we're going to press ctrl-e and go into the editor and then we're going to press the code button to load up her code. And so we see here this is the code. 
 
 We see that the stand animation repeats. (`on_end_stand_anim` and co.)
 
 When we go into an attack animation, we go back into the stand animation. (`on_end_attack_anim`) 
 
-When you press the tongue button (which is the s button) it starts into her attack animatio.
+When you press the tongue button (which is the s button) it starts into her attack animation.
 
 In this `on_process`, when we detect a press of the left control (the left arrow) it'll shift her x across by 2.
 
@@ -54,7 +54,8 @@ And to start walking, [Elisa] has to be in her standing animation. There might b
 
 `on_process` is modified to this:
 ```on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
-	set(x, x-2))",```
+	set(x, x-2))",
+```
 
 Later if there is some other animation we could add it to the list here.
 
@@ -62,7 +63,8 @@ And if this happens, we want to start her walking. Replace `set(x, x-2)` with `s
 
 `on_process` is now:
 ```on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
-	[set(facing, if(ctrl_left, -1, 1)), set(animation, 'walk')])",```
+	[set(facing, if(ctrl_left, -1, 1)), set(animation, 'walk')])",
+```
 
 Let's try this out! … So we can see that she gets to the end of her walk animation and freezes. That's because her walk doesn't cycle. Her walk goes to the end of the walk animation and then just freezes there. [4:00] We need to put a handler for `on_end_walk_anim`.
 
@@ -83,7 +85,8 @@ Now, what we want to do—and this is a little bit subtle—if somebody started 
 	[set(animation, 'walk')])",
 
 on_process_walk: "if(not (ctrl_left or ctrl_right), set(animation, 'stand'),
-	set(facing, if(ctrl_left, -1, 1)))",```
+	set(facing, if(ctrl_left, -1, 1)))",
+```
 
 [6:00]
 
@@ -111,7 +114,7 @@ Adding `accel_x: 0,` to Elisa's stand animation, we can see that works nicely.
 
 Let's see how this works with her attacking. Right now, if you attack while you're moving, she kind of continues to slide along. We could nerf that if we wanted by doing the same `accel_x: 0` trick as we did with stand in attack. However, if we try that out, although it's slightly more realistic I think it's awkward for a game to do that. I think it will make the game feel better if she can just walk and continue slashing away. [10:00] So I'm just going to keep the sliding behaviour.
 
-I think with her walk, we want to take the acceleration up a little more. Let's take it up to, say, 1200. I think i like that.
+I think with her walk, we want to take the acceleration up a little more. Let's take it up to, say, 1200. I think I like that.
 
 Next up: Jumping!
 
