@@ -31,6 +31,12 @@ The file we just made, `~/modules/elisa/module.cfg`, is our module configuration
 
 
 
+## Aside: Getting Help
+
+If you encounter a problem you can not solve, you'll need to get some help. There's no shame in it - us on the project all often have to seek help, and we've been doing this for years! The best way to get help is to hit us up on our [[Discord chat|https://discord.gg/2MwMhdd]]. If you've got a more complex problem, we recommend making a post in our [[forums|https://forum.frogatto.com/c/users/tools-tutorials-modding-questions]] instead. (It's probably best to link to it on Discord after, though – we'll see it faster that way. 😉)
+
+
+
 ## Adding Objects
 
 In our game, we'll want Elisa to jump from platform to platform, battling vampire bats, collecting coins, and avoiding traps of spikes. Each of these things — our heroine, the platforms, bats, coins, and spikes — are examples of game _objects_ that we must define to the game engine. 
