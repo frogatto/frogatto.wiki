@@ -22,6 +22,8 @@ The video above was produced in 2012, for an older version of this tutorial. It 
 
 OK, so we have Elisa walking around and she can hit people. The next step, in this video, we want to make her jump.
 
+So, to make her jump, we want to add her jump animation of course. To do that, I'm going to go ahead and I'll duplicate her stand animation.
+
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-5]]
