@@ -1,4 +1,4 @@
-# Developing Games Using Frogatto's Engine: Part 2
+# Developing Games Using Frogatto's Engine: Part 2/5
 
 *This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
 
@@ -76,3 +76,7 @@ Perfect — Elisa will now fall, until she lands on a surface, which she’ll st
 ```
 
 That is all for today’s lesson. Next time I intend to show you how you can make Elisa walk and jump, and in doing so we’ll step more into Frogatto’s event handling mechanisms, and learn more of Frogatto Formula Language.
+
+-----
+
+Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-3]]

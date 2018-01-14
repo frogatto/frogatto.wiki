@@ -1,4 +1,4 @@
-# Developing Games Using Frogatto's Engine: Part 1
+# Developing Games Using Frogatto's Engine: Part 1/5
 
 *This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
 
@@ -177,3 +177,7 @@ Now, let’s make it so Elisa can swing her sword. To do this, we’ll need to d
 Note how ctrl_tongue has its code enclosed in an if statement, so the event handler will only cause anything to happen if Elisa is in her stand animation. If she’s already in her attack animation, the event won’t do anything. This is a simple example of the logic capabilities of FFL. Next time I want to explore FFL in much more detail.
 
 I think this is enough for our first lesson — we’ve added an object, and made her perform a few basic actions. We are a little lacking in documentation on the Frogatto engine right now, and I’m hoping this series can improve it, so please feel free to reply with any questions or comments on the [[forums|https://forum.frogatto.com/c/users/tools-tutorials-modding-questions]]!
+
+-----
+
+Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-2]]
