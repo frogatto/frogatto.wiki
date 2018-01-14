@@ -4,6 +4,7 @@
 
 ###### Code Evaluation
 * `bind_closure(fn, obj)` — binds the given lambda fn to the given object closure
+* `cancel(fn, obj)` — When encountered, do not execute any code after the next `;`.
 * `eval(str)` — Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
 * `delay_until_end_of_loading(string)` — delays evaluation of the enclosed until loading is finished
 * `execute(object context, command cmd)` — this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
@@ -28,7 +29,7 @@ frogatto.say('I say, hello!')
 * `circle_light(object, radius)` — creates a circle of light with the given radius
 * `blur(int alpha=0, int fade=10, int granularity=1)` — creates a motion blur for the current object.
 * `add_particles(string id)` — adds the particle system with the given id to the object
-* `animate(custom_obj obj, map attr, map options)` — Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as ` {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null} `. Additional easings (as visualised on [[easings.net|http://easings.net]]) can be found in lib.math. replace_existing works on animations with the same name; so if you have `foo` and `bar` both running and queue up another animation named `bar` with `replace_existing: false`, the newly-queued animation will run after bar has completed. Example: `animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })`
+* `animate(custom_obj obj, map attr, map options)` — Smoothly animate an object's attributes from their current value to those in the attr map. Default duration is 10 frames, or 1/5 of a second. Options is typed as ` {on_process: null|commands, on_complete: null|commands, name: null|string, easing: null|string|function(decimal)->decimal, duration: null|int, replace_existing: bool|null, sleep: bool|null} `. If sleep is set to true, Anura will not execute code after the next `;` until the specified animation has finished. Additional easings (as visualised on [[easings.net|http://easings.net]]) can be found in lib.math. replace_existing works on animations with the same name; so if you have `foo` and `bar` both running and queue up another animation named `bar` with `replace_existing: false`, the newly-queued animation will run after bar has completed. Example: `animate(level.player, { mid_x: 100, mid_y: 100, alpha: 128 }, { duration: 100 })`
 * `animation(string id)` — changes the current object's animation to the given animation. time_in_animation is reset to 0.
 
 ###### Position
