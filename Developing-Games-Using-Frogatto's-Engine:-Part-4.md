@@ -14,6 +14,14 @@ For part 3 of the tutorial on developing a game with the Frogatto engine, I've d
 	</a>
 </div>
 
+The video above was produced in 2012, for an older version of this tutorial. It has been transcribed below, and a few alterations needed for the 2017 version of the engine have been noted.
+
+## Intro
+
+[0:00]
+
+OK, so we have Elisa walking around and she can hit people. The next step, in this video, we want to make her jump.
+
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-5]]
