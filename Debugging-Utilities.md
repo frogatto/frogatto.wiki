@@ -30,6 +30,12 @@ So for example, if I wanted to know how many hitpoints Frogatto had, I could ope
 
 * `debug_console()` will open the debug console when evaluated, with the object that called it selected by default.  It's not very useful when you're already inside the debug console, [for obvious reasons.](http://knowyourmeme.com/memes/subcultures/inception)
 
+### To determine why your current code is getting executed
+A common problem is having some chunk of code execute, but (especially in any action game with near limitless combinations of interactions) being unsure *why* that chunk of code is being triggered.  Sure, i.e. an enemy may be dying, but perhaps they're not supposed to be, and you're struggling to figure out what on earth is dealing damage to them.
+* `call_stack` - will list only the events that led to the current code being called.
+* `get_call_stack()`
+* `get_full_call_stack()`
+
 ### There are also a few helpful command-line options
 * `--set-fps=` - if you follow this with something less than `50`, which is our maximum frame rate, the game will run in slow motion.  E.g. `25` would be half-speed.  Sometimes broken animations and such are really hard to see right at full speed.
 * `--show-hitboxes` - this surrounds everything with translucent boxes indicating solidity, named collision rects (like attack_area), and terrain solidity.  Useful for seeing how these actually line up with an object's sprite.
