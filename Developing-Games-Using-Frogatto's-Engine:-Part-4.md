@@ -26,7 +26,7 @@ So, to make her jump, we want to add her jump animation of course. To do that, I
 
 What's interesting when you're implementing jumping is you probably want to make two animations. One where we jump, and the other where we fall. The difference is that jump is used when somebody presses a jump button and they accelerate upwards, and after the jump animation finishes they go into their fall animation. [1:00] Now, if somebody just walks off a ledge or whatever, they're just going to go straight into falling.
 
-# Adding the Animations
+## Adding the Animations
 
 For Elisa, the difference between jump and fall is that fall is only going to have one frame, while jump is the whole deal of four frames. (Here, we duplicate the jump animation, name it fall, click on the last frame of the jump animation row to use it, and set `frames` to `1`.)
 
