@@ -17,11 +17,11 @@ I will also assume that you have some level of familiarity with the Frogatto Edi
 
 ## Introduction
 
-We are going to develop a simple platform game, Elisa's Quest. It will feature our sword-wielding heroine, Elisa!
+We are going to develop a simple platforming character, Elisa, our sword-wielding heroine!
 
-Frogatto's engine is called Anura. Each game that uses Anura has its own module. We will develop Elisa's Quest as a new module, so we don't have to interfere with our copy of the Frogatto module.
+Frogatto's engine is called Anura. Each game that uses Anura has its own module. We will develop Elisa as a new module, so we don't have to interfere with our copy of the Frogatto module.
 
-To create the new module for Elisa’s Quest, we first make a new directory in our Frogatto install. In the `modules` folder, there is a folder called `frogatto`. We will create a folder beside it, called `elisa`. In that folder, we create a new file called `module.cfg` using our favourite text editor. We will add the following text to it:
+To create the new module for Elisa, we first make a new directory in our Frogatto install. In the `modules` folder, there is a folder called `frogatto`. We will create a folder beside it, called `elisa`. In that folder, we create a new file called `module.cfg` using our favourite text editor. We will add the following text to it:
 ```javascript
 {
 	id: "elisa"
