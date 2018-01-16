@@ -85,7 +85,7 @@ This definition of Elisa is written in Frogatto’s Object Notation (FSON) — b
 
 Now we can try out the Elisa object in-game. One of the nice things about Frogatto’s module system is when you run a module you still have access to Frogatto core game data, when you’re first testing your game you can do so, mixing it with Frogatto’s assets, before all yours are fully developed.
 
-We invoke the game with the --module command line argument: frogatto --module=elisa. This runs the game, loading our module. We press ctrl+e to open the editor, and then we can easily find and add the elisa object to a game of Frogatto:
+We invoke the game with the --module command line argument: `--module=elisa`. (eg, on linux, `./anura --module=elisa`) This runs the game, loading our module. We press ctrl+e to open the editor, and then we can easily find and add the elisa object to a game of Frogatto:
 
 <div align="center"><img src="https://raw.githubusercontent.com/wiki/frogatto/frogatto/images/elisa_tutorial/20.hello_elisa.png" width=574 height=494></div>
 
