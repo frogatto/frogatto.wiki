@@ -9,8 +9,9 @@ For part 3 of the tutorial on developing a game with the Frogatto engine, I've d
 ## Jumping:
 
 <div align="center">
-	<a href="https://www.youtube.com/watch?v=h8-YO-2Poks" title="Watch on YouTube">
-		<img src="https://img.youtube.com/vi/h8-YO-2Poks/0.jpg" width=560 height=315 alt="Frogatto Engine Tutorial -- Building a simple platformer">
+	<a href="https://www.youtube.com/watch?v=-BEbPramWYI" title="Watch on YouTube">
+		<img src="https://img.youtube.com/vi/-BEbPramWYI/0.jpg" width=560 height=315 alt="Frogatto Engine Tutorial -- Building a simple platformer">
+		https://www.youtube.com/watch?v=-BEbPramWYI
 	</a>
 </div>
 
