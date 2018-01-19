@@ -121,7 +121,7 @@ As you can see, she actually flies very quickly off the screen – that's becaus
 
 <div align="center"><img src="https://raw.githubusercontent.com/wiki/frogatto/frogatto/images/elisa_tutorial/60.larger-level.png" height=386></div>
 
-Now, let's try that again. See how she just flies off the screen like crazy. We want to give Elisa a friction setting, which is a global setting. We'll add `friction: 2000,` near the top of the file, below `is_human` and above `editor_info`. These are kind of arbitrary numbers you'll have to play with. They do have a meaning, but in the end you just kind of play with them.
+Now, let's try that again. See how she just flies off the screen like crazy. We want to give Elisa a friction setting, which is a global setting. We'll add `friction: 2000,` near the top of the file, below `prototype: ["player_controlled"],` and above `editor_info`. These are kind of arbitrary numbers you'll have to play with. They do have a meaning, but in the end you just kind of play with them.
 
 You'll see Elisa will continue sliding when she's standing, which I'll explain in a minute. I think this walking speed is reasonable, so let's actually take care of marking her stop. The way that these accel settings work is if `accel_x` is set to, say, 1000 that means that when she starts the walking animation she will have her x acceleration set to a thousand. This is the same as if we put an event handler that said `on_begin_walk_anim: "set(accel_x, 1000 * facing)"`. This is kind of a convenience for that. 
 
