@@ -68,7 +68,8 @@ So then, we want to make it so that she actually starts walking when we press th
 And to start walking, [Elisa] has to be in her standing animation. There might be some other animations she could be in as well which would qualify her to start walking, which we could add later. [3:00]
 
 `on_process` is modified to this:
-```on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
+```
+on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
 	set(x, x-2))",
 ```
 
@@ -77,7 +78,8 @@ Later if there is some other animation we could add it to the list here.
 And if this happens, we want to start her walking. Replace `set(x, x-2)` with `set(animation, 'walk')`. What we also want to do is set the facing correctly, so if left is pressed she faces to the left and if right is pressed she faces to the right.
 
 `on_process` is now:
-```on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
+```
+on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
 	[set(facing, if(ctrl_left, -1, 1)), set(animation, 'walk')])",
 ```
 
@@ -92,11 +94,14 @@ Now, we don't have any exit condition for her walking. I just pressed the arrow 
 [5:00]
 
 Above `on_end_walk_anim`, we add:
-```on_process_walk: "if(not (ctrl_left or ctrl_right), set(animation, 'stand'))",```
+```
+on_process_walk: "if(not (ctrl_left or ctrl_right), set(animation, 'stand'))",
+```
 
 Now, what we want to do—and this is a little bit subtle—if somebody started to press to the left and then they press to the right at the same time and then they let go of the left, Elisa would keep on walking to the left because that's what she started doing. So in `on_process_walk` we want to set her facing. What we can do is move the facing code from `on_process` and put it in `on_process_walk`, like this:
 	
-```on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
+```
+on_process: "if((ctrl_left or ctrl_right) and animation in ['stand'], 
 	[set(animation, 'walk')])",
 
 on_process_walk: "if(not (ctrl_left or ctrl_right), set(animation, 'stand'),
