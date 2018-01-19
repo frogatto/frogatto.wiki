@@ -55,8 +55,6 @@ Now, we can see it's walking here, but it's going in reverse because in our idle
 		pad: 3,
 		duration: 6,
 		frames: 8,
-		accel_x: 1200,
-		accel_y: 80
 	},
 ```
 
