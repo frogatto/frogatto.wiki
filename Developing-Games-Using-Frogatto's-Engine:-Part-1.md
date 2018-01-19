@@ -27,6 +27,7 @@ To create the new module for Elisa, we first make a new directory in our Frogatt
 	id: "elisa",
 	name: "Elisa",
 	min_engine_version: 1.4,
+	arguments: ["--edit-and-continue"],
 	dependencies: ["frogatto"],
 	player_type: "obj player_controlled",
 }
@@ -35,6 +36,7 @@ The file we just made, `~modules/elisa/module.cfg`, is our module configuration 
 * `id`: The internal name of our module. Must be set to our folder name.
 * `name`: The external name of our module, displayed as the window title. Can be pretty much anything.
 * `min_engine_version`: The version of Anura we're using.
+* `arguments`: A list of default command-line args. `--edit-and-continue` make it so that when we make a mistake, the engine pops up an editor so we can fix it instead of just exiting and letting us deal with it ourselves.
 * `dependencies`: A list of one item. By setting this to "frogatto", we're telling the engine to look for files first in our module Elisa, and then in Frogatto's module. This means we can build our game piece-by-piece, using Frogatto assets as placeholders until we make our own.
 * `player_type`: Required by the Frogatto module to run.
 
@@ -113,7 +115,7 @@ Here is the code to turn the still standing frame into a proper animation:
 ```javascript
 {
 	id: "elisa",
-	is_human: true,
+	prototype: ["player_controlled"],
 	editor_info: { category: "elisa" },
 	animation: [{
 		id: "stand",
@@ -133,7 +135,7 @@ After making this change, when we play the game, Elisa will play through her ani
 
 ## Events
 
-When we think about the behavior we want to specify for an object, much of it revolves around us wanting to specify how the object behaves when something happens. What should the object do when it lands on the ground? When it collides with a bat? When the player presses a button? When an amount of time elapses? When the level starts? These are all events. In this case, we are interested in what elisa should do when her `stand` animation finishes.
+When we think about the behaviour we want to specify for an object, much of it revolves around us wanting to specify how the object behaves when something happens. What should the object do when it lands on the ground? When it collides with a bat? When the player presses a button? When an amount of time elapses? When the level starts? These are all events. In this case, we are interested in what Elisa should do when her `stand` animation finishes.
 
 We specify what should happen when an event occurs in an event handler. An event handler is a property in FSON which contains a formula that is evaluated when the event occurs. The formula is written in Frogatto Formula Language (FFL). This formula is able to query the current state of the game, and then return some commands. These commands that the formula returns will be executed by the game engine.
 
@@ -142,9 +144,11 @@ In this case, all we want to do is specify that when the animation finishes, it 
 ```javascript
 {
 	id: "elisa",
-	is_human: true,
+	prototype: ["player_controlled"],
 	editor_info: { category: "elisa" },
+
 	on_end_stand_anim: "set(animation, 'stand')",
+
 	animation: [{
 		id: "stand",
 		image: "characters/elisa-spritesheet1.png",
@@ -166,6 +170,7 @@ Now, let’s make it so Elisa can swing her sword. To do this, we’ll need to d
 	id: "elisa",
 	is_human: true,
 	editor_info: { category: "elisa" },
+
 	on_end_stand_anim: "set(animation, 'stand')",
 	on_end_attack_anim: "set(animation, 'stand')",
 	on_ctrl_tongue: "if(animation = 'stand', set(animation, 'attack'))",
@@ -190,7 +195,7 @@ Now, let’s make it so Elisa can swing her sword. To do this, we’ll need to d
 }
 ```
 
-Note how ctrl_tongue has its code enclosed in an if statement, so the event handler will only cause anything to happen if Elisa is in her stand animation. If she’s already in her attack animation, the event won’t do anything. This is a simple example of the logic capabilities of FFL. Next time I want to explore FFL in much more detail.
+Note how `ctrl_tongue` has its code enclosed in an if statement, so the event handler will only cause anything to happen if Elisa is in her stand animation. If she’s already in her attack animation, the event won’t do anything. This is a simple example of the logic capabilities of FFL. Next time I want to explore FFL in much more detail.
 
 I think this is enough for our first lesson — we’ve added an object, and made her perform a few basic actions. We are a little lacking in documentation on the Frogatto engine right now, and I’m hoping this series can improve it, so please feel free to reply with any questions or comments on the [[forums|https://forum.frogatto.com/c/users/tools-tutorials-modding-questions]]!
 
