@@ -24,10 +24,19 @@ Frogatto's engine is called Anura. Each game that uses Anura has its own module.
 To create the new module for Elisa, we first make a new directory in our Frogatto install. In the `modules` folder, there is a folder called `frogatto`. We will create a folder beside it, called `elisa`. In that folder, we create a new file called `module.cfg` using our favourite text editor. We will add the following text to it:
 ```javascript
 {
-	id: "elisa"
+	id: "elisa",
+	name: "Elisa",
+	min_engine_version: 1.4,
+	dependencies: ["frogatto"],
+	player_type: "obj player_controlled",
 }
 ```
-The file we just made, `~/modules/elisa/module.cfg`, is our module configuration file. For now we're only setting the ID of the module, but we will add more settings here later.
+The file we just made, `~/modules/elisa/module.cfg`, is our module configuration file. It has a few fields:
+* `id`: The internal name of our module. Must be set to our folder name.
+* `name`: The external name of our module, displayed as the window title. Can be pretty much anything.
+* `min_engine_version`: The version of Anura we're using.
+* `dependencies`: A list of one item. By setting this to "frogatto", we're telling the engine to look for files first in our module Elisa, and then in Frogatto's module. This means we can build our game piece-by-piece, using Frogatto assets as placeholders until we make our own.
+* `player_type`: Required by the Frogatto module to run.
 
 
 
