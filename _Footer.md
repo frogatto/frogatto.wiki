@@ -1,1 +1,1 @@
-More help can be found via IRC, [#Frogatto](irc://irc.freenode.net/#frogatto) on freenode.net. This wiki is not a complete reference.
+More help can be found via chat in [Frogatto's Discord server](https://discord.gg/2MwMhdd), or by posting on [the forums](https://forum.frogatto.com/). This wiki is not a complete reference. Thank you for reading! You're the best. :slightly_smiling_face: 
