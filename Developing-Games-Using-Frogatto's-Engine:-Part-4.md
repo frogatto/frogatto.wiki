@@ -1,21 +1,15 @@
 # Developing Games Using Frogatto's Engine: Part 4/5
 
-*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
-
-
-
-For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. While the videos are from 2012; the transcription, which is not complete yet, has been updated where needed for 2018. This is the second video in the series. If you are confused about what code is going where (some of this part of the tutorial moves really quickly) scroll to the bottom and see if you can find it in the example code there.
+For chapters 3 to 5 of this tutorial, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high a resolution as you can. While the videos are from 2012, the transcription and code listings have had minor updates to make them compatible with Anura in 2018.
 
 ## Jumping:
 
 <div align="center">
-	<a href="https://www.youtube.com/watch?v=-BEbPramWYI" title="Watch on YouTube">
-		<img src="https://img.youtube.com/vi/-BEbPramWYI/0.jpg" width=560 height=315 alt="Frogatto Engine Tutorial -- Building a simple platformer">
+	<a href="https://www.youtube.com/watch?v=-BEbPramWYI" title="Watch &quot;Frogatto Engine Tutorial (continued -- part 2)&quot; on YouTube">
+		<img src="https://img.youtube.com/vi/-BEbPramWYI/0.jpg" width=560 height=315>
 		https://www.youtube.com/watch?v=-BEbPramWYI
 	</a>
 </div>
-
-The video above was produced in 2012, for an older version of this tutorial. It has been transcribed below, and a few alterations needed for the 2017 version of the engine have been noted.
 
 ## Intro
 
@@ -104,6 +98,7 @@ Yeah, I think that's quite reasonable now. So, that is Elisa jumping. Jumping lo
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-5]]
+Previously: [[Developing-Games-Using-Frogatto's-Engine:-Part-3]]
 
 -----
 

@@ -1,21 +1,15 @@
-# Developing Games Using Frogatto's Engine: Part 5
+# Developing Games Using Frogatto's Engine: Part 5/5
 
-*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
-
-
-
-For part 3 of the tutorial on developing a game with the Frogatto engine, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high resolution as you can. While the videos are from 2012; the transcription, which is not complete yet, has been updated where needed for 2018.
+For chapters 3 to 5 of this tutorial, I've decided to do a series of videos demonstrating how to add walking, jumping, and crouching to Elisa. I recommend watching the videos in as high a resolution as you can. While the videos are from 2012, the transcription and code listings have had minor updates to make them compatible with Anura in 2018.
 
 ## Crouching:
 
 <div align="center">
-	<a href="https://www.youtube.com/watch?v=-BEbPramWYI" title="Watch on YouTube">
-		<img src="https://img.youtube.com/vi/-BEbPramWYI/0.jpg" width=560 height=315 alt="Frogatto Engine Tutorial (continued -- part 2)">
-		https://www.youtube.com/watch?v=-BEbPramWYI
+	<a href="https://www.youtube.com/watch?v=KNo0plLPQ34" title="Watch &quot;Frogatto Engine Tutorial (continued -- part 3)&quot; on YouTube">
+		<img src="https://img.youtube.com/vi/KNo0plLPQ34/0.jpg" width=560 height=315>
+		https://www.youtube.com/watch?v=KNo0plLPQ34
 	</a>
 </div>
-
-The video above was produced in 2012, for an older version of this tutorial. It has been transcribed below, and a few alterations needed for the 2017 version of the engine have been noted.
 
 ## Intro
 
@@ -74,10 +68,11 @@ Now, when we jump, we can see she kind of flies a little bit up in the air. (Rel
 
 So, that's it for now, in the next video I'll probably try to add some enemies and show you how to make Elisa interact with them.
 
+*The tutorial ends here, no further videos were ever recorded. The code for this tutorial is available on Github at [[https://github.com/frogatto/elisa]]. Thank you for reading!*
 
 -----
 
-The tutorial ends here, however, no further videos were published. The code for this tutorial is available on Github at [[https://github.com/frogatto/elisa]]. Thank you for reading!
+Previously: [[Developing-Games-Using-Frogatto's-Engine:-Part-4]]
 
 -----
 

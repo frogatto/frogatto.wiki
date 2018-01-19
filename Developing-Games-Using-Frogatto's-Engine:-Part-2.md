@@ -1,9 +1,5 @@
 # Developing Games Using Frogatto's Engine: Part 2/5
 
-*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
-
-
-
 ## Gravity and Collision Detection
 
 Last time, we made our hero, Elisa, and gave her a basic slashing animation. Since we’re making a platformer, we’d really like Elisa to be subjected to gravity, and to be able to land on and walk on the ground.
@@ -85,3 +81,4 @@ That is all for today’s lesson. Next time I intend to show you how you can mak
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-3]]
+Previously: [[Developing-Games-Using-Frogatto's-Engine:-Part-1]]

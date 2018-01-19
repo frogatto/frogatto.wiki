@@ -1,9 +1,5 @@
 # Developing Games Using Frogatto's Engine: Part 1/5
 
-*This tutorial is in the process of being translated from [[the 2012 version|https://frogatto.com/developing-games-using-the-frogatto-engine-table-of-contents/]] on [[frogatto.com|https://frogatto.com]]. It is not complete yet; you should not follow it.*
-
-
-
 ## So, you want to make your own game?
 
 This is the first page of a walkthrough which will show just how to do that. This walkthrough is targeted at people with some technical knowledge — ideally, you:
