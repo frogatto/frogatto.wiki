@@ -179,7 +179,7 @@ The complete code listing for Elisa, after this tutorial so far:
 		reverse: true,
 		accel_x: 0,
 		accel_y: 80,
-	},	{
+	},{
 		frames_per_row: 8,
 
 		id: "walk",
