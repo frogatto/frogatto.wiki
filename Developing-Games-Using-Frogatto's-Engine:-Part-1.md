@@ -64,12 +64,12 @@ Both the background colour (hex `#6f6d51`) and the red rectangles (hex `#f9303d`
 
 Note also the size of the image. In Anura, for compatibility with different graphics cards, we recommend a spritesheet's dimensions be an even number smaller than 2048. For example; `100`, `500`, `512`, and `1024` are all valid dimensions.
 
-Now it’s time to start defining Elisa’s behavior. We create a file in ~modules/elisa/data/objects/characters/elisa.cfg:
+Now it’s time to start defining Elisa’s behavior. We create a file in `~modules/elisa/data/objects/characters/elisa.cfg`:
 
 ```javascript
 {
 	id: "elisa",
-	is_human: true,
+	prototype: ["player_controlled"],
 	editor_info: { category: "elisa" },
 	animation: [{
 		id: "stand",
@@ -81,9 +81,9 @@ Now it’s time to start defining Elisa’s behavior. We create a file in ~modul
 
 This is a fairly bare-bones definition of an object. Let’s see what it tells us:
 
-* The object’s ID is elisa. This must correspond to the filename (elisa.cfg)
-* elisa is `human’. That is, she is controlled by the player. In a single player game, there may only be one object in existence at a time that has this flag. Many games will only have one object that has is_human: true.
-* elisa goes into an editor category called `elisa’. This means when you want to add an elisa object to a level in the Frogatto editor, you will find her under a category called elisa.
+* The object’s ID is 'elisa'. This must correspond to the filename (`elisa.cfg`)
+* Elisa's prototype matches what we specified in module.cfg for Frogatto, which means she inherits some behaviour from Frogatto that makes her a playable character in the game. In a single player game, there may only be one object in existence at a time that has this prototype. Many games will only have one object that is player controlled.
+* elisa goes into an editor category called 'elisa'. This means when you want to add an elisa object to a level in the Frogatto editor, you will find her under a category called elisa.
 * All objects must have a list of one or more animations. An animation consists of one or more frames. Right now we just have a single frame animation for elisa. Note that the rect: [4,4,57,57] specifies the top-left most sprite in her sprite-sheet.
 
 This definition of Elisa is written in Frogatto’s Object Notation (FSON) — basically [[JSON|https://www.json.org/]] with a few additional features. FSON is used extensively throughout Frogatto as a data language to define the properties of objects.
