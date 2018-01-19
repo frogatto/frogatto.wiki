@@ -38,7 +38,11 @@ We can see the collision area for Elisa by tapping `h` in the editor, or selecti
 
 <div align="center"><img src="https://raw.githubusercontent.com/wiki/frogatto/frogatto/images/elisa_tutorial/50.elisa-hit.png" width=212 height=274></div>
 
-Perfect — Elisa will now fall, until she lands on a surface, which she’ll stand on. Here is the full code listing:
+Perfect — Elisa will now fall, until she lands on a surface, which she’ll stand on.
+
+Now that she's standing, let's make her move a little! We'll add `on_process: "if(ctrl_left, set(x, x-2))",` after the `on_ctrl_tongue` event. Now, if we hold the left arrow key, Elisa moves left.
+
+Here is the full code listing:
 
 ```javascript
 {
@@ -50,6 +54,8 @@ Perfect — Elisa will now fall, until she lands on a surface, which she’ll st
 	on_end_attack_anim: "set(animation, 'stand')",
 	on_ctrl_tongue: "[set(animation, 'attack')]",
 	
+	on_process: "if(ctrl_left, set(x, x-2))",
+
 	animation: [{
 		id: "stand",
 		image: "characters/elisa-spritesheet1.png",
