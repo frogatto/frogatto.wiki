@@ -74,7 +74,18 @@ We can see that that makes her jump a little higher. Let's change it to -100 and
 Next, we want to make it so Elisa can actually move in mid-air. What we want to do is make it so while we're processing jump or fall… we'll put this in `on_process`… and we want to be able to turn while she's jumping too, at the moment the arrow keys are completely unresponsive and she can't turn or anything while she's actually jumping… [10:00] So we'll add `if(animation in ['jump', 'fall'], something)` to the end of `on_process`. We'll have two independent commands - I think that's going to be easiest - one for ctrl_left and one for ctrl_right. So, `something` becomes:
 ```
 [if(ctrl_left, [set(facing, -1), add(velocity_x, -50)]),
-if(ctrl_right, [set(facing, 1), add(velocity_x, 50)])
+if(ctrl_right, [set(facing, 1), add(velocity_x, 50)])]
+```
+which makes the whole `on_process` event now
+```
+on_process: "[
+	if((ctrl_left or ctrl_right) and animation in ['stand'], 
+		[set(animation, 'walk')]),
+	if(animation in ['jump', 'fall'], [
+		if(ctrl_left, [set(facing, -1), add(velocity_x, -50)]),
+		if(ctrl_right, [set(facing, 1), add(velocity_x, 50)])
+	]),
+]",
 ```
 
 This will set her facing and we will sort of manually give her some x velocity. I don't know what a good value is so let's do negative 50. [11:00] The first line is the left rule, the second line is the right rule and is quite similar.
