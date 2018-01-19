@@ -31,7 +31,7 @@ To create the new module for Elisa, we first make a new directory in our Frogatt
 	player_type: "obj player_controlled",
 }
 ```
-The file we just made, `~/modules/elisa/module.cfg`, is our module configuration file. It has a few fields:
+The file we just made, `~modules/elisa/module.cfg`, is our module configuration file. It has a few fields:
 * `id`: The internal name of our module. Must be set to our folder name.
 * `name`: The external name of our module, displayed as the window title. Can be pretty much anything.
 * `min_engine_version`: The version of Anura we're using.
@@ -50,7 +50,7 @@ If you encounter a problem you can not solve, you'll need to get some help. Ther
 
 In our game, we'll want Elisa to jump from platform to platform, battling vampire bats, collecting coins, and avoiding traps of spikes. Each of these things — our heroine, the platforms, bats, coins, and spikes — are examples of game _objects_ that we must define to the game engine. 
 
-An object's appearance and behaviour is specified in a single .cfg file that will be placed under `~/modules/elisa/data/objects/`. It can be placed directly in this directory or in any sub-directory, so if you're making a substantial game, it’s a good idea to categorize the different objects into different directories.
+An object's appearance and behaviour is specified in a single .cfg file that will be placed under `~modules/elisa/data/objects/`. It can be placed directly in this directory or in any sub-directory, so if you're making a substantial game, it’s a good idea to categorize the different objects into different directories.
 
 An object also needs a sprite sheet, a .png file which contains its art. Multiple objects can share a single sprite sheet, or one complex object might have its images split across multiple sprite sheets. All our sprite sheets will go in `~modules/elisa/images/` – this is the directory Anura will search for our images.
 
@@ -64,7 +64,7 @@ Both the background colour (hex `#6f6d51`) and the red rectangles (hex `#f9303d`
 
 Note also the size of the image. In Anura, for compatibility with different graphics cards, we recommend a spritesheet's dimensions be an even number smaller than 2048. For example; `100`, `500`, `512`, and `1024` are all valid dimensions.
 
-Now it’s time to start defining Elisa’s behavior. We create a file in ~/modules/elisa/data/objects/characters/elisa.cfg:
+Now it’s time to start defining Elisa’s behavior. We create a file in ~modules/elisa/data/objects/characters/elisa.cfg:
 
 ```javascript
 {
