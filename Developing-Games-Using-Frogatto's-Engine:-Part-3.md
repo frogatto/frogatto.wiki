@@ -21,7 +21,7 @@ The video above was produced in 2012, for an older version of this tutorial. It 
 
 [0:00]
 
-In this video, I'm going to take Elisa from this basic form I've left her with in the tutorial so far and show you how we can make her walk and jump and do some basic actions like that. So, what I've shown so far is we have her idle animation and we have so when you press the S button she swings her sword like that and then I made something where if you press the left arrow she slides along the ground. So, we're going to press ctrl-e and go into the editor and then we're going to press the code button to load up her code. And so we see here this is the code. 
+In this video, I'm going to take Elisa from this basic form I've left her with in the tutorial so far and show you how we can make her walk and jump and do some basic actions like that. So, what I've shown so far is we have her idle animation and we have so when you press the S button she swings her sword like that and then I made something where if you press the left arrow she slides along the ground. So, we're going to press ctrl-e and go into the editor and then we're going to press the code button to load up her code. (Note: You may need to click Elisa's icon, below `@instance`, to see this.) And so we see here this is the code. 
 
 We see that the stand animation repeats. (`on_end_stand_anim` and co.)
 
