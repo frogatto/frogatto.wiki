@@ -114,7 +114,7 @@ The complete code listing for Elisa, after this tutorial so far:
 ```
 {
 id: "elisa",
-is_human: true,
+prototype: ["player_controlled"],
 friction: 2000,
 editor_info: { category: "elisa" },
 on_end_stand_anim: "set(animation, 'stand')",
