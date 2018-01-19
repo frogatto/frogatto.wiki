@@ -98,6 +98,7 @@ Yeah, I think that's quite reasonable now. So, that is Elisa jumping. Jumping lo
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-5]]
+
 Previously: [[Developing-Games-Using-Frogatto's-Engine:-Part-3]]
 
 -----

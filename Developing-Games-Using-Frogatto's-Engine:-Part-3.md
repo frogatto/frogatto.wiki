@@ -136,6 +136,7 @@ Next up: Jumping!
 -----
 
 Next up: [[Developing-Games-Using-Frogatto's-Engine:-Part-4]]
+
 Previously: [[Developing-Games-Using-Frogatto's-Engine:-Part-2]]
 
 -----
