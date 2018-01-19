@@ -43,13 +43,12 @@ Perfect — Elisa will now fall, until she lands on a surface, which she’ll st
 ```javascript
 {
 	id: "elisa",
-	is_human: true,
+	prototype: ["player_controlled"],
 	editor_info: { category: "elisa" },
+
 	on_end_stand_anim: "set(animation, 'stand')",
 	on_end_attack_anim: "set(animation, 'stand')",
 	on_ctrl_tongue: "[set(animation, 'attack')]",
-
-	on_process: "if(ctrl_left, set(x, x-2))",
 	
 	animation: [{
 		id: "stand",
