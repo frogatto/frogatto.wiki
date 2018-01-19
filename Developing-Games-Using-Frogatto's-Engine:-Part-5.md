@@ -65,7 +65,7 @@ Now, what we can do is hit h (in the level editor) and it shows the solidity are
 
 Now, this does give us problems in some cases. Say she was crouching and then she stood up, but there was some moving platform that came in and was above her. This would cause a problem with the game. (Two solid things can't overlap.) There's a special event called `on_change_animation_failure` where if the animation tries to change – say it charges from crouching and now she stands, but she can't stand because now there's something above her – that's called a change animation failure. She tried to change the animation, but there's something blocking so you can't. In such a case, what we need to do is we need to handle it here. Otherwise, this would be a fatal game error because the game tries very hard to make sure that solid objects are not on top of each other. There is a special command you can use to try to re-place the object in the level, so it'll shift it as necessary, but what we're gonna do here is we'll just say that if she can't stand up we'll just set her animation to her previous animation. After `on_collide_feet`, add:
 ```
-on_change_animation_failure: "set(animation, previous_animation)",
+on_change_animation_failure: "set(animation, arg.previous_animation)",
 ```
 
 This means if she's crouching and she tries to stand and she can't, it'll just keep her crouching until she is able to stand up. I think this is a good solution in a large portion of cases, but the game lets you handle this because there's different ways you might want to handle it. You might want to just make the character die in some cases if they can't change animation. However, what you want to note is that change animation failures can only happen if two animations have different solid areas. For that reason, it's good to make sure that solid areas are always the same size in different animations unless there's a really good reason why they shouldn't be. So, our crouch has a really good reason why it should be small, but everything else is the same size and that minimizes this kind of error.
@@ -119,7 +119,7 @@ on_end_jump_anim: "[set(animation, 'fall')]",
 
 on_collide_feet: "set(animation, 'stand')",
 
-on_change_animation_failure: "set(animation, previous_animation)",
+on_change_animation_failure: "set(animation, arg.previous_animation)",
 
 animation: [
 	{
