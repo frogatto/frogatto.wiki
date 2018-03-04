@@ -1,8 +1,8 @@
 ###### String Manipulation
-* `compress(string, (optional) compression_level)`: Compress the given string object
+* `compress(string, (optional) int compression_level)`: Compress the given string object. Compression_level is an integer between -1 and 9 inclusive. -1 is automatic. 0 is least compression, 9 is most compression. This is mostly useful for long strings, as the compression does have some overhead.
 * `decompress(expr)`: Tries to decompress the given object, returns the data if successful.
-* `regex_match(string, re_string) -> string`: returns null if not found, else returns the whole string or a list of sub-strings depending on whether blocks were demarcated.
-* `regex_replace(string, string, string) -> string`: Unknown.
+* `regex_match(string, regex_string) -> string`: returns null if not found, else returns the whole string or a list of sub-strings depending on whether blocks were demarcated.
+* `regex_replace(input_string, regex_string, replacement_string) -> output_string`: Replace anything the regex_string matches matches with the replacement_string. Note that backslashes themselves may need to be backslash-escaped when used in .cfg files, as the first backslash will be used to escape the FSON data structure, and only the second will be seen by the regex engine. This doesn't apply in the debug console, because you're not inside a FSON string there. So, on the debug console it's `regex_replace('blah a + 3', '\+', 'x')`, while in FSON code it's `regex_replace('blah a + 3', '\\+', 'x')`. For more details on the regex syntax itself, https://regexr.com/ is probably a good site to poke around on.
 * `split(string, deliminator)`: Returns a list of strings separated by the deliminator string. eg, `split('test.cfg','.')` gives `['test', 'cfg']`
 * `translate(str)`: returns the translated version of the given string
 
