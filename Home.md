@@ -78,6 +78,7 @@ A collection of various documents describing data formats and so on for differen
 * **[Repeating Segmented Levels](Creating-Repeating-Arcade-Levels)** — as seen in the 'arcade' segment of Frogatto.
 * **[[Custom-drawing-with-uv-mapping]]** — How to deform sprites from their normal, rectangular shape
 * **[Debugging Utilities](Debugging-Utilities)** — Tools to diagnose why things you're writing aren't working right.
+* **[Profiling Utilities](Profiling)** — Tools to diagnose why things are running slowly.
 * **[Developer Utilities](Developer-Utilities)** — The `query` tool, which allows mass-modification of level (or game) data, and a tool to export images of a level's layout for external use.
 * **[[Module-Server-FFL-API]]** — Anura has an online package-manager for game mods; this is the FFL API for it.
 * **[[Relative-Positioning]]** — How to attach one sprite to another, and have it follow the other sprite around automatically.
