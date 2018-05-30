@@ -92,8 +92,8 @@ Water is an engine-level feature of Anura, used heavily in Frogatto that marks o
 
 
 #### Keyboard/Input Events
-* **`on_ctrl`_(xxx)``**: Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)
-* **`on_end_ctrl`_(xxx)``**: Triggered when a control key stops being pressed. 
+* **`on_ctrl_(xxx)`**: Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)
+* **`on_end_ctrl_(xxx)`**: Triggered when a control key stops being pressed. 
 
 ###### Other
 * **`on_begin_dialog`**: Triggered whenever a dialog begins.  Dialogs are a special, engine-level behavior built for Frogatto, which lock player input, and take over the main processing loop of an object.  We use these in most of our cutscenes, and they're able to provide the player with a series of written dialog lines coming from multiple (i.e. >2) characters.  You can also nest them, have multiple branching options for player-responses, and execute almost any arbitrary commands at the start of a given line of dialogue.
@@ -101,12 +101,28 @@ Water is an engine-level feature of Anura, used heavily in Frogatto that marks o
 
 
 #### Mouse Events
-* **`on_mouse_(xxx)`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`. Triggered by mouse buttons being pressed/released or mouse motion over an active object at the mouse location. mouse_x, mouse_y are the current level x and y locations.  mouse_index is a number, most useful in the case of touchscreen devices where every finger touch is a different mouse.  mouse_button is a the mouse button being pressed, left=1, middle=2, right=3, mouse wheel up=4, mouse wheel down=5, 6&7 are side buttons if the mouse supports them. mouse_button is not passed to the on_mouse_move event. Note that all args need to be accessed through the `arg` variable in strict mode, eg, `mouse_index` is referenced by `arg.mouse_index`. 
+* **`on_mouse_(xxx)`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`. Triggered by mouse buttons being pressed/released or mouse motion over an active object at the mouse location.
+
+  ######Variants:
+  * `on_mouse_down`: fires when a mouse button is pressed down, i.e. when the button is pressed, and clicks.
+  * `on_mouse_up`: fires when a mouse button is let up, i.e. when you stop putting pressure on it, and the spring-action inside pops the button back upwards so you can press it again.
+  * `on_mouse_move`: fires when the mouse moves up/down or sideways.
+
+  There are alternate versions of these these events, called `on_mouse_up*`, `on_mouse_down*`, `on_mouse_move*` - these are exactly like the other ones just described, but they have one major difference, which is that these events are given to *every* object on a level, and don't require the mouse to be moving over any active object.  This is a performance concern, and the expectation is that the number of objects actually implementing these handlers would be small.
+  
+  The arguments to these functions are interpreted in the same way as for the `on_mouse_(xxx)` handlers.  The exception being the `handled` parameter which indicates that there was an active object under the mouse position that got the message first. 
+  
+  ######Arguments:
+  * `mouse_x`, `mouse_y` are the current level x and y locations.
+  * `mouse_index` is a number, most useful in the case of touchscreen devices where every finger touch is a different mouse.
+  * `mouse_button` is a the mouse button being pressed, `left` is `1`, `middle` is `2`, `right` is `3`, `mouse wheel up` is `4`, `mouse wheel down` is `5`, and finally, `6` and `7` are side buttons if the mouse supports them. Note that `mouse_button` is not passed to the `on_mouse_move` event.
+ 
+  Note that all args need to be accessed through the `arg` variable in strict mode, eg, `mouse_index` is referenced by `arg.mouse_index`. 
 * **`on_click`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`. Click event passed to the item at the top of the z-order when items are stacked together.  The order of testing is z-order, then sub-z-order, then the item with the highest midpoint value of the z-order and sub-z-order are the same for multiple items.  See `on_mouse_(xxx)` for a discussion regarding the arguments passed to the handler. 
-* **`on_mouse_(xxx)`**: Args: `mouse_x`, `mouse_y`, `mouse_index`, `mouse_button`, `handled`. Triggered by mouse buttons being pressed/released and mouse motion.  The full set of names is on_mouse_up*, on_mouse_down*, on_mouse_move*.  These events are given to *every* object on a level, though the expectation is that the number of objects actually implementing handlers would be small. The arguments to the function are interpreted in the same way as for the `on_mouse_(xxx)` handlers.  The exception being the handled parameter which indicates that there was an active object under the mouse position that got the message first. 
-* **`on_drag`**: as in on_mouse_* Fired when the object is dragged. 
-* **`on_drag_end`**: as in on_mouse_* See on_drag.
-* **`on_drag_start`**: as in on_mouse_* See on_drag.
+at there was an active object under the mouse position that got the message first. 
+* **`on_drag`**: has the same parameters and general usage as in `on_mouse_(xxx)` Fired when the object is dragged. 
+* **`on_drag_end`**: same as in `on_mouse_(xxx)` See `on_drag`.
+* **`on_drag_start`**: same as in `on_mouse_(xxx)` See `on_drag`.
 
 
 
