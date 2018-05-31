@@ -105,13 +105,13 @@ Water is an engine-level feature of Anura, used heavily in Frogatto that marks o
 
   These events are **only** triggered for the exact object the mouse is over; if you move the mouse, and you've got an `on_mouse_move` event in objects of type `foo`, it won't trigger that event if the mouse isn't over an object of type `foo`.  These are meant to be the convenient/performant versions of the event for regular use - we've also got a more primitive way to just get the mouse's movement on the screen described a few paragraphcs down.
 
-  >######Note:
+  >###### Note:
   >These functions actually respect pixel opacity - they'll only register as "inside" an object if the mouse cursor tip is over a non-transparent pixel of that object's sprite.  Only complete transparency counts as being outside - values that are 99% transparent count as inside despite likely being indistinguishable from full transparency.
    
   >Note also that these functions do not apply any "layering" or "event swallowing" - if you've got a button `A` sitting on top of a button `B`, both A and B will receive an event if pixels of them are under the mouse cursor tip.  For a non-contrived example, consider a TBS game where both tiles of the map, and units moving on this map are objects drawn as sprites.  You may have good reasons to want to receive events on both of them, and if you do, you'll need to sort out the click precedence on your own.
 
 
-  ######Variants:
+  ###### Variants:
   * `on_mouse_down`: fires when a mouse button is pressed down, i.e. when the button is pressed, and clicks.
   * `on_mouse_up`: fires when a mouse button is let up, i.e. when you stop putting pressure on it, and the spring-action inside pops the button back upwards so you can press it again.
   * `on_mouse_move`: fires when the mouse moves up/down or sideways.
@@ -122,7 +122,7 @@ Water is an engine-level feature of Anura, used heavily in Frogatto that marks o
   
     The arguments to these functions are interpreted in the same way as for the `on_mouse_(xxx)` handlers.  The exception being the `handled` parameter which indicates that there was an active object under the mouse position that got the message first. 
   
-  ######Arguments:
+  ###### Arguments:
   * `mouse_x`, `mouse_y` are the current level x and y locations.
   * `mouse_index` is a number, most useful in the case of touchscreen devices where every finger touch is a different mouse.
   * `mouse_button` is a the mouse button being pressed, `left` is `1`, `middle` is `2`, `right` is `3`, `mouse wheel up` is `4`, `mouse wheel down` is `5`, and finally, `6` and `7` are side buttons if the mouse supports them. Note that `mouse_button` is not passed to the `on_mouse_move` event.
