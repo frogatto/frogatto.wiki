@@ -9,7 +9,7 @@ http://www.argentumage.com/
 
 Run this game at least once, and let it fully start up, and then quit/exit it.   This will download two things - a brand new copy of the engine, and a brand new copy of the "module" (a game-pack; a folder with all the data/image/etc files needed) for the Argentum Age game.  You don't actually need this module to run Frogatto, but AA is a delightful game that's well worth checking out.
 
-##Locate the install
+## Locate the install
 
 You will want to track down where Argentum Age's main data files were installed, because you want to install Frogatto's git checkout there too. The install directories should be in this form:
 
@@ -19,7 +19,7 @@ You will want to track down where Argentum Age's main data files were installed,
 
 If you have trouble finding it, on Windows you can run Argentum Age and then once the updater has completed, look in task manager for the `anura` process, right-click on it and select "open file location" to track down the folder.
 
-##Run Argentum Age directly
+## Run Argentum Age directly
 
 To test the engine, go to the `citadel\dlc\anura_windows` (or mac/linux depending on platform) directory using a command line. Then run the game with,
 
