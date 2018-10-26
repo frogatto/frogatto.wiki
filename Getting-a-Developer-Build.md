@@ -3,9 +3,7 @@ If you're interested in making levels (or any sort of content for frogatto), you
 In order to get this, you *could* compile the game yourself, but the easiest way to do this is to use a new feature we've built which lets an Anura-driven game automatically update its engine over the internet!
 
 ### Downloading the engine:
-We've got a game we're openly posting which uses this already - a deck-building card game called Argentum Age.  (Yes, as you may infer, we don't currently have a posted build of Frogatto which can do this; we'll correct that at some point, but for the time being, we can use Argentum Age's build instead.)  Start by downloading it from this website:
-
-http://www.argentumage.com/
+We've got a game we're openly posting which uses this already - a deck-building card game called Argentum Age.  (Yes, as you may infer, we don't currently have a posted build of Frogatto which can do this; we'll correct that at some point, but for the time being, we can use Argentum Age's build instead.)  Start by downloading Anura from [Prebuilt-Binaries](https://github.com/anura-engine/anura/wiki/Prebuilt-Binaries).
 
 Run this game at least once, and let it fully start up, and then quit/exit it.   This will download two things - a brand new copy of the engine, and a brand new copy of the "module" (a game-pack; a folder with all the data/image/etc files needed) for the Argentum Age game.  You don't actually need this module to run Frogatto, but AA is a delightful game that's well worth checking out.
 
