@@ -38,7 +38,7 @@ Next, since Frogatto is already has a release, we'll let apt figure out how to b
 
 However, since that release is quite old now, we'll have to install some more dependencies:
 
-	apt-get install libsdl2-dev libcairo-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev libboost-filesystem-dev libglew-dev
+	apt-get install libsdl2-dev libcairo-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev libboost-filesystem-dev libglew-dev libvorbis-dev
 
 Installing ccache (`apt-get install ccache`) will speed up future builds, but is not required.
 
