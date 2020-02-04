@@ -14,6 +14,7 @@ These properties are available on all objects.
 |accel_y|i|rw|cpx/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards. Measured in "cpx" ("centipixels"), 1/100th of a pixel.||
 |activation_area|l|w|list|A list containing a rectangle defined by it's upper-left and lower-right corners. When this rectangle intersects with the screen area, the object becomes active.|t|
 |activation_border|i|rw|px|Expand the activation_area of an object by this much.|t|
+|active|b|r||Is the object active? An inactive object is "paused"; it is neither drawn nor has its events processed.|t|
 |alpha|i|rw|0-255|The opacity of the object, where 0 is transparent, and 255 opaque.|t|
 |always_active|b|||Determines whether the object should ever deactivate, to save processing time? An object with always_active set to true will always appear in the level.active_chars list. We use this variable for some important, short-lived objects such as projectile shots, and for some objects whose active_rect is very hard to determine.|t|
 |animation|s|rw|name|What animation the object is currently in. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
