@@ -44,6 +44,8 @@
 * `point_solid(level, object, int x, int y) -> boolean` — Tells if you a point is solid (or standable) from the perspective of the object that's provided as a parameter. Unlike `solid(level)`, you cannot specify the solidity dimension - it uses the default solidity dimension.
 * `object_can_stand(Level, object, int x, int y) -> boolean` — returns true iff the given point is standable from the perspective of the object that's provided as a parameter.
 * `standable(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean` — returns true iff the level contains standable space within the given (x,y,w,h) rectangle
+* `find_first_solid_point_on_line(level, object, int x1, int y1, int x2, int y2, int step_size) -> [x,y]|none` — Return the first point along the line from x1 to y1 that is solid, from the point of the object in the level. Inverse of find_first_open_point_on_line. See also: `point_solid`.
+* `find_first_solid_point_on_line(level, object, int x1, int y1, int x2, int y2, int step_size) -> [x,y]|none` — Return the first point along the line from x1 to y1 that is **not** solid, from the point of the object in the level. Inverse of find_first_solid_point_on_line.
 * `find_point_object_can_stand_on(Level, object, int x, int y, int dx, int dy, (optional) int max_search=1000) -> [int,int]|null` — returns the first point that an object can stand on, starting at [x,y] and incrementing by [dx,dy] until the point is found.
 * `collides_with_level(object) -> boolean` — returns true if the given object collides with the level.
 
