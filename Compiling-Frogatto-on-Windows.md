@@ -1,0 +1,1 @@
+See https://github.com/anura-engine/anura/wiki/Building-On-Windows.
