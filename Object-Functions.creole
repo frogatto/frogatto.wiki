@@ -1,7 +1,10 @@
-This page contains a semi-ordered list of most defined function calls you can find in Frogatto. Some of these are engine, some are defined in functions.cfg (or the frogatto module's functions-custom.cfg), and I expect some might be defined in a common prototype. To use this page, just search for the function you want. To find out which function you want, drop by the forums or IRC and ask us.
+This page, and the other Object Functions * pages, contain semi-ordered lists of most defined function calls you can find in Frogatto. Some of these are engine, some are defined in functions.cfg (or the frogatto module's functions-custom.cfg), and I expect some might be defined in a common prototype. If you have a specific function you're looking for, search the wiki to find it. To find out which function you want, drop by the forums or IRC and ask us.
+
+To define new functions for an object, see [[How-to-make-Variables,-or-what-we-call-"Properties"]].
 
 
 ----
+Turn-based strategy game functions. These are multiplayer!
 
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
   * {{{ tbs_process(tbs_client) }}}: processes events for the tbs client
@@ -10,12 +13,10 @@ This page contains a semi-ordered list of most defined function calls you can fi
 ----
 
 
-Functions in libraries are accessible via lib.{{{library name}}}.{{{function name}}}(). These are listed separately of the above functions, since they're not in the global namespace. Future globally-accessible functions should prefer libraries, since they don't pollute the global namespace like functions.cfg-based functions do. Libraries also have much better static typing support.
-
+Functions in libraries are accessible via lib.{{{library name}}}.{{{function name}}}(). These are listed separately of the above functions, since they're not in the global namespace. Note — most libraries are disabled by default, and must be included in module.cfg - they are usually in separate modules, in the same sense that Frogatto or Argentum Age are separate modules.
 
 **{{{debug}}}:**
 
-//Note: This library is disabled by default.//
   * {{{ xywh(x,y,w,h) }}}: Returns a command to draw a debug rect on screen, enclosing the rectangle as defined by start x, start y, rectangle width, rectangle height.
   * {{{ xywh(list) }}}: See above. Same args, but this time contained in a list {{{[x,y,w,h]}}}.
   * {{{ xyxy(x1, y1, x2, y2) }}}: Returns a command to draw a debug rect on screen, enclosing the rectangle as defined by the points x1/y1 and x2/y2.
