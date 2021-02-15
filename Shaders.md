@@ -1,11 +1,11 @@
 This page documents the Frogatto team's rather tenuous grasp of the Anura engine's shaders.
 
-##Introduction
+## Introduction
 Shaders in Anura are written with the GLSL (OpenGL Shading Language), not FFL. A shader is made of two parts, a vertex shader and a fragment shader. Roughly speaking, the first deals with shape, the other with colour. For details on GLSL, see https://www.opengl.org/registry/doc/GLSLangSpec.Full.1.10.59.pdf.
 
 We also have two categories of shaders, global shaders and object shaders. Global shaders apply to entire z-orders, while object shaders apply only to their specific object. Due to their more limited scope, object shaders are much faster than global shaders. Object shaders are also easier to organize over a large project.
 
-##Object Shaders
+## Object Shaders
 To give an object a shader, set the object's `shader` field to a FSON object with the keys `name`, `vertex`, and `fragment`. For example, a do-nothing shader definition from _shader_example_minimal.cfg_:
 
 	shader: {
@@ -66,11 +66,11 @@ _shader_example_data.cfg_ demonstrates how to pass data from FFL to a shader. Wh
 
 An example of a real object shader used in-game can be found in the _foliage.cfg_ prototype. This shader has a vertex shader that makes the object shake as if it were in a breeze, and a fragment shader to do [[Palette Shifting]].
 
-##Global Shaders
+## Global Shaders
 These shaders are defined in _shaders.cfg_. For example, the `wind_distort` shader is driven by _wind_distortion_controller.cfg_.
 
 If nothing is drawn on the zorders a global shader is active on, the shader will not be run.
 
-##Passing Values
+## Passing Values
 Some data, such as the current cycle, is passed in automatically to a shader. For example, `u_anura_cycle` is a uniform floating point value which matches FFL's decimal value `cycle`. _foilage.cfg_ might be a good place to see some of these. For an example of data being passed from FFL to a shader, look at how the `wind_distort` global shader is driven by _wind_distortion_controller.cfg_.
 You can set a shader's uniform values by setting it's key in the `shader.uniform_commands` map. For a simple example of this, check out _shader_example_data.cfg_.
