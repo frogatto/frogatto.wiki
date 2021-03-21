@@ -66,16 +66,16 @@
 * `remove_water(int x1, int y1, int x2, int y2)` — Get rid of all the fluid inside a rectangular area. This can be used with `add_water()` to create non-rectangular shapes.
 
 ###### Currents
-* `radial_current(int intensity, int radius) -> current object` — Creates a current generator with the given intensity and radius.
-* `rect_current(int x, int y, int w, int h, int xvelocity, int yvelocity, int strength) -> current generator object` — creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's rect_current to attach it to an object and thus place it in the level.
+* `radial_current(int intensity, int radius) -> uninspectable current object` — Creates a current generator with the given intensity and radius. Will not have an effect until `set()` as an object's `current_generator`. See also: `rect_current`.
+* `rect_current(int x, int y, int w, int h, int x_velocity, int y_velocity, int strength) -> uninspectable current object` — Creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's `current_generator` to attach it to an object and thus place it in the level. See also: `radial_current`.
 
 ###### Repeating Level Segments
-* `add_level_module(string lvl, int xoffset, int yoffset)` — adds the level module with the given level id at the given offset
+* `add_level_module(string lvl, int x_offset, int y_offset)` — adds the level module with the given level id at the given offset
 * `remove_level_module(string lvl)` — removes the given level module
 
 ###### Level Overflow Management
-* `cosmic_shift(int xoffset, int yoffset)` — adjust position of all objects and tiles in the level by the given offset
+* `cosmic_shift(int x_offset, int y_offset)` — adjust position of all objects and tiles in the level by the given offset
 
 ###### Grouping
-* `set_group((optional)int group_id)` — sets the current object to have the given group id, or to be in no group if group_id is not given
+* `set_group(optional int group_id)` — sets the current object to have the given group id, or to be in no group if group_id is not given
 * `group_size(level, int group_id) -> int` — gives the number of objects in the object group given by group_id
