@@ -13,7 +13,7 @@ properties: {
 }
 ```
 
-These properties are __possibly__ parsed in [https://github.com/anura-engine/anura/blob/master/src/editor_variable_info.cpp](editor_variable_info.cpp), which defines the following attributes:
+These properties are __possibly__ parsed in [editor_variable_info.cpp](https://github.com/anura-engine/anura/blob/master/src/editor_variable_info.cpp), which defines the following attributes:
 
 - `str help`: Effect unknown, probably unimplemented.
 - `str info`: Effect unknown, probably unimplemented.
