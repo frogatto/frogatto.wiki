@@ -29,30 +29,33 @@ Pull these SDL2 projects to the same "projects" directory as well
 Building SDL
 * Open MSVC2017 IDE
 * Select File|Open Project C:\Projects\SDL\VisualC\SDL.sln
-* Re-target SDK and Toolset if prompted to do so
-* Select Release|Win32 Configuration. 
-* Hit F7 or Build|Build Solution
+  * Re-target SDK and Toolset if prompted to do so
+  * Select Release|Win32 Configuration. 
+  * Hit Ctrl-Shift-B or Build|Build Solution
 * Select File|Open Project C:\Projects\SDL_image\VisualC\SDL_image.sln
-* Re-target SDK and Toolset if prompted to do so
-* Select Release|Win32 Configuration. 
-* Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
-* Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
-* Add the following to VC++ Directories|Include Libraries: `..\..\SDL\VisualC\Win32\Release;`
-* Hit F7 or Build|Build Solution
+  * Re-target SDK and Toolset if prompted to do so
+  * Select Release|Win32 Configuration. 
+  * Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
+  * Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
+  * Add the following to VC++ Directories|Library Directories: `;..\..\SDL\VisualC\Win32\Release;`
+    * I had to specify my full path, `C:\Users\rober\source\repos\anura-engine\SDL\VisualC\Win32\Release;`, for this to work.
+  * Hit Ctrl-Shift-B or Build|Build Solution
 * Select File|Open Project C:\Projects\SDL_mixer\VisualC\SDL_mixer.sln
-* Re-target SDK and Toolset if prompted to do so
-* Select Release|Win32 Configuration. 
-* Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
-* Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
-* Add the following to VC++ Directories|Include Libraries: `..\..\SDL\VisualC\Win32\Release;`
-* Hit F7 or Build|Build Solution
+  * Re-target SDK and Toolset if prompted to do so
+  * Select Release|Win32 Configuration. 
+  * Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
+  * Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
+  * Add the following to VC++ Directories|Library Directories: `;..\..\SDL\VisualC\Win32\Release;`
+    * I had to specify my full path, `;C:\Users\rober\source\repos\anura-engine\SDL\VisualC\Win32\Release;`, for this to work.
+  * Hit Ctrl-Shift-B or Build|Build Solution
 * Select File|Open Project C:\Projects\SDL_ttf\VisualC\SDL_ttf.sln
-* Re-target SDK and Toolset if prompted to do so
-* Select Release|Win32 Configuration. 
-* Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
-* Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
-* Add the following to VC++ Directories|Include Libraries: `..\..\SDL\VisualC\Win32\Release;`
-* Hit F7 or Build|Build Solution
+  * Re-target SDK and Toolset if prompted to do so
+  * Select Release|Win32 Configuration. 
+  * Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
+  * Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
+  * Add the following to VC++ Directories|Library Directories: `;..\..\SDL\VisualC\Win32\Release;`
+    * I had to specify my full path, `;C:\Users\rober\source\repos\anura-engine\SDL\VisualC\Win32\Release;`, for this to work.
+  * Hit Ctrl-Shift-B or Build|Build Solution
 
 Download zlib. http://zlib.net/zlib-1.2.11.tar.gz
 * Extract into c:\projects  (obviously, the _contents_ of the tar file; you may have to extract twice)
@@ -67,10 +70,10 @@ Download Bzip2. http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
 Download glew. http://sourceforge.net/projects/glew/files/glew/1.9.0/glew-1.9.0-win32.zip/download
 * Extract into c:\projects
 
-Download gtk windows binaries. http://win32builder.gnome.org/gtk+-bundle_3.6.4-20130921_win32.zip
+Download gtk windows binaries. ~~http://win32builder.gnome.org/gtk+-bundle_3.6.4-20130921_win32.zip~~ [http://lassauge.free.fr/qemu/release/gtk+-bundle_3.6.4-20130921_win32.zip](http://lassauge.free.fr/qemu/release/gtk+-bundle_3.6.4-20130921_win32.zip)?
 * Extract into c:\projects
 
-Download boost. https://www.boost.org/users/history/version_1_71_0.html
+Download boost. https://www.boost.org/users/history/version_1_71_0.html ([https://boostorg.jfrog.io/artifactory/main/release/1.71.0/source/boost_1_71_0.zip](https://boostorg.jfrog.io/artifactory/main/release/1.71.0/source/boost_1_71_0.zip))
 Extract that into c:\projects and rename the directory to just 'boost'
 * From Windows Start Menu, find and run "Developer Command Prompt for VS 2017"
 * cd C:\Projects\boost\boost_1_71_0
@@ -170,3 +173,5 @@ rm -r modules/tbs
 rm -r modules/frogatto/\.git
 rm -r modules/citadel
 ```
+
+Note: Some amount of debugging is available with MS Visual Studio via the command `msbuild /pp:pp.log`. Run in "Developer Command Prompt" in Visual Studio.
