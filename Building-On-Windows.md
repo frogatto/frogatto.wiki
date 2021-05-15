@@ -83,7 +83,7 @@ Extract that into c:\projects and rename the directory to just 'boost'
 * b2 toolset=msvc variant=debug link=static threading=multi architecture=x86 --without-mpi --stagedir=stage32-debug-static stage
 * (then wait)
 
-Download Box2D 2.2.1: https://code.google.com/p/box2d/downloads/detail?name=Box2D_v2.2.1.zip&can=2&q=
+Download Box2D 2.2.1: https://code.google.com/p/box2d/downloads/detail?name=Box2D_v2.2.1.zip&can=2&q= ([https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/box2d/Box2D_v2.2.1.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/box2d/Box2D_v2.2.1.zip))
 * Extract into c:\projects
 Build Box2D
 * From MSVC, File|Open Project C:\Projects\Box2D_v2.2.1\Build\vs2010\Box2D.sln
