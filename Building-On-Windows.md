@@ -62,7 +62,7 @@ Download zlib. http://zlib.net/zlib-1.2.11.tar.gz
 * rename from 'zlib-1.2.11' to 'zlib'
 * if the contents of zlib is just another folder named 'zlib-1.2.11', then cut everything inside that folder and paste it to the parent directory
 
-Download Bzip2. http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+Download Bzip2. ~~http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz~~ https://downloads.sourceforge.net/project/bzip2/bzip2-1.0.6.tar.gz
 * Extract into c:\projects
 * (no rename)
 * if the contents of bzip2-1.0.6 is just another folder named 'bzip2-1.0.6', then cut everything inside that folder and paste it to the parent directory
