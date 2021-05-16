@@ -140,8 +140,10 @@ export BOOST_DIR=boost/boost_1_71_0
 rm -r $ANURA_DIR/external/lib/Win32/libboost* || true
 cp $BOOST_DIR/stage32-release-static/lib/*-x32-*.lib $ANURA_DIR/external/lib/Win32/
 
-#rm $ANURA_DIR/external/include/boost -r
+rm $ANURA_DIR/external/include/boost -r
+rm $ANURA_DIR/vs2013/boost/lib -r
 cp -r $BOOST_DIR/boost $ANURA_DIR/external/include/
+cp -r $BOOST_DIR/stage32-*/lib $ANURA_DIR/vs2013/boost/
 
 cp SDL/VisualC/Win32/Release/*.lib $ANURA_DIR/external/lib/Win32
 cp SDL/VisualC/Win32/Release/*.exp $ANURA_DIR/external/lib/Win32
@@ -155,7 +157,7 @@ cp SDL_image/VisualC/Win32/Release/*.dll $ANURA_DIR/external/bin/Win32
 cp SDL_mixer/VisualC/Win32/Release/*.lib $ANURA_DIR/external/lib/Win32
 cp SDL_mixer/VisualC/Win32/Release/*.exp $ANURA_DIR/external/lib/Win32
 cp SDL_mixer/VisualC/Win32/Release/*.dll $ANURA_DIR/external/bin/Win32
-#rm -r $ANURA_DIR/external/include/SDL/*
+rm -r $ANURA_DIR/external/include/SDL/*
 cp -r  SDL/include/* $ANURA_DIR/external/include/SDL/
 cp -r  SDL_ttf/*.h $ANURA_DIR/external/include/SDL/
 cp -r  SDL_image/*.h $ANURA_DIR/external/include/SDL/
@@ -166,6 +168,8 @@ cp -r Box2D_v2.2.1/Box2D_v2.2.1/Build/vs2010/bin/Release/* $ANURA_DIR/vs2013/Box
 ```
 
 Finally load the the anura project into the MSVC IDE: File|Open Project C:\Projects\anura\vs2012\anura\anura.sln
+* Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
+  * Add the following to VC++ Directories|Library Directories: `;..\boost\lib;`
 * Select Release|Win32 for the build configuration
 * Hit F7 or Build|Build Solution
 
