@@ -140,7 +140,7 @@ rm -r $ANURA_DIR/external/lib/Win32/libboost* || true
 cp $BOOST_DIR/stage32-release-static/lib/*-x32-*.lib $ANURA_DIR/external/lib/Win32/
 
 #rm $ANURA_DIR/external/include/boost -r
-cp -r $BOOST_DIR/boost anura/external/include/
+cp -r $BOOST_DIR/boost $ANURA_DIR/external/include/
 
 cp SDL/VisualC/Win32/Release/*.lib $ANURA_DIR/external/lib/Win32
 cp SDL/VisualC/Win32/Release/*.exp $ANURA_DIR/external/lib/Win32
