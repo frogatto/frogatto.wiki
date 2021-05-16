@@ -80,7 +80,8 @@ Extract that into c:\projects and rename the directory to just 'boost'
 * set ZLIB_SOURCE="c:\projects\zlib"
 * set BZIP2_SOURCE="C:\Projects\bzip2-1.0.6"
 * bootstrap
-* b2 toolset=msvc variant=debug link=static threading=multi architecture=x86 --without-mpi --stagedir=stage32-release-static stage
+* b2 toolset=msvc variant=debug   link=static threading=multi architecture=x86 runtime-link=shared --without-mpi --stagedir=stage32-debug-static   stage
+* b2 toolset=msvc variant=release link=static threading=multi architecture=x86 runtime-link=shared --without-mpi --stagedir=stage32-release-static stage
 * (then wait)
 
 Download Box2D 2.2.1: https://code.google.com/p/box2d/downloads/detail?name=Box2D_v2.2.1.zip&can=2&q= ([https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/box2d/Box2D_v2.2.1.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/box2d/Box2D_v2.2.1.zip))
