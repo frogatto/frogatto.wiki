@@ -98,8 +98,9 @@ Then follow the follwing instructions for building http://www.webmproject.org/co
 Alternatively you can change the project pre-processor options to remove USE_LIBVPX
 
 Download lua. http://www.lua.org/ftp/lua-5.2.2.tar.gz
-* Extract into c:\projects
-* rename the 'lua-5.2.2' folder to 'lua'
+* ~~Extract into c:\projects~~
+* ~~rename the 'lua-5.2.2' folder to 'lua'~~
+* grab the prebuilt libs for 5.2.3 from https://sourceforge.net/projects/luabinaries/files/5.2.3/Windows%20Libraries/Static/ and put it in ~\vs2013\lua\Release\Win32\* I think, but the error will tell you where it goes if you mess it up.
 
 Update the contents of Projects\anura\external
 * Replace the existing library, header, and dll files with the new versions acquired above
@@ -158,6 +159,9 @@ cp -r  SDL/include/* $ANURA_DIR/external/include/SDL/
 cp -r  SDL_ttf/*.h $ANURA_DIR/external/include/SDL/
 cp -r  SDL_image/*.h $ANURA_DIR/external/include/SDL/
 cp -r  SDL_mixer/include/*.h $ANURA_DIR/external/include/SDL/
+
+rm -rf $ANURA_DIR/vs2013/Box2D/Release/Win32/*
+cp -r Box2D_v2.2.1/Box2D_v2.2.1/Build/vs2010/bin/Release/* $ANURA_DIR/vs2013/Box2D/Release/Win32/
 ```
 
 Finally load the the anura project into the MSVC IDE: File|Open Project C:\Projects\anura\vs2012\anura\anura.sln
