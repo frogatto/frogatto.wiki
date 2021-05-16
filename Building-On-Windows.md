@@ -80,7 +80,7 @@ Extract that into c:\projects and rename the directory to just 'boost'
 * set ZLIB_SOURCE="c:\projects\zlib"
 * set BZIP2_SOURCE="C:\Projects\bzip2-1.0.6"
 * bootstrap
-* b2 toolset=msvc variant=debug link=static threading=multi architecture=x86 --without-mpi --stagedir=stage32-debug-static stage
+* b2 toolset=msvc variant=debug link=static threading=multi architecture=x86 --without-mpi --stagedir=stage32-release-static stage
 * (then wait)
 
 Download Box2D 2.2.1: https://code.google.com/p/box2d/downloads/detail?name=Box2D_v2.2.1.zip&can=2&q= ([https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/box2d/Box2D_v2.2.1.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/box2d/Box2D_v2.2.1.zip))
@@ -133,12 +133,12 @@ copy  SDL_mixer\*.h anura\external\include\SDL\
 ```
 **OR** in WSL
 ```bash
-export ANURA_DIR=Anura
-export BOOST_DIR=boost_1_71_0
+export ANURA_DIR=anura
+export BOOST_DIR=boost/boost_1_71_0
 rm -r $ANURA_DIR/external/lib/Win32/libboost* || true
-cp $BOOST_DIR/stage32-release-static/lib/*-x32-*.lib Anura/external/lib/Win32/
+cp $BOOST_DIR/stage32-release-static/lib/*-x32-*.lib $ANURA_DIR/external/lib/Win32/
 
-rm $ANURA_DIR/external/include/boost -r
+#rm $ANURA_DIR/external/include/boost -r
 cp -r $BOOST_DIR/boost anura/external/include/
 
 cp SDL/VisualC/Win32/Release/*.lib $ANURA_DIR/external/lib/Win32
@@ -153,7 +153,7 @@ cp SDL_image/VisualC/Win32/Release/*.dll $ANURA_DIR/external/bin/Win32
 cp SDL_mixer/VisualC/Win32/Release/*.lib $ANURA_DIR/external/lib/Win32
 cp SDL_mixer/VisualC/Win32/Release/*.exp $ANURA_DIR/external/lib/Win32
 cp SDL_mixer/VisualC/Win32/Release/*.dll $ANURA_DIR/external/bin/Win32
-rm -r $ANURA_DIR/external/include/SDL/*
+#rm -r $ANURA_DIR/external/include/SDL/*
 cp -r  SDL/include/* $ANURA_DIR/external/include/SDL/
 cp -r  SDL_ttf/*.h $ANURA_DIR/external/include/SDL/
 cp -r  SDL_image/*.h $ANURA_DIR/external/include/SDL/
