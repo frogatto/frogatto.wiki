@@ -168,9 +168,10 @@ cp -r Box2D_v2.2.1/Box2D_v2.2.1/Build/vs2010/bin/Release/* $ANURA_DIR/vs2013/Box
 ```
 
 Finally load the the anura project into the MSVC IDE: File|Open Project C:\Projects\anura\vs2012\anura\anura.sln
-* Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
-  * Add the following to VC++ Directories|Library Directories: `;..\boost\lib;`
 * Select Release|Win32 for the build configuration
+* Select the anura project within the solution, then right-click and choose Properties
+  * Add the following to VC++ Directories|Library Directories: `;..\boost\lib;`
+  * Set the following as Debugging|Working Direcotry: $(ProjectDir)../../build-Win32
 * Hit F7 or Build|Build Solution
 
 You can clean the solution with the following script. (Run it in your build root, in my case, ~Anura/build-Win32, in WSL.)
