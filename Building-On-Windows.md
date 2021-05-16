@@ -103,7 +103,7 @@ Download lua. http://www.lua.org/ftp/lua-5.2.2.tar.gz
 
 Update the contents of Projects\anura\external
 * Replace the existing library, header, and dll files with the new versions acquired above
-```
+```powershell
 cd C:\Projects\
 erase anura\external\lib\Win32\libboost*
 copy boost\boost_1_67_0\stage32-debug-static\lib\*-x32-*.lib anura\external\lib\Win32
