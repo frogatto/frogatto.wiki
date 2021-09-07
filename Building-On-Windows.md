@@ -2,15 +2,17 @@ Anura Windows Build Instructions
 ================================
 
 Assumes the following are installed 
- * git  (I like to use Git Extensions https://code.google.com/p/gitextensions/)
- * mercurial (https://tortoisehg.bitbucket.io/)
- * Microsoft Visual Studio 2017 (Community edition is sufficient) https://visualstudio.microsoft.com/vs/features/cplusplus/ (choose the installation options for Visual C++ and for building Windows Desktop Applications)
- * 7-zip http://sourceforge.net/p/sevenzip/discussion/45797/thread/49e6a4d4/
+ * git (I like to use [Git Extensions](https://gitextensions.github.io/).)
+ * [mercurial](https://tortoisehg.bitbucket.io/)
+ * [Microsoft Visual Studio 2019](https://visualstudio.microsoft.com/vs/features/cplusplus/)
+  * Community edition is good.
+  * Choose the installation options for Visual C++ and for building Windows Desktop Applications.
+ * [7-zip](https://sourceforge.net/projects/sevenzip/)
 
-Decide on a directory to put the anura project and dependencies. I like to use c:\projects
-Open a command prompt, change directory to your projects directory
+Decide on a directory to put the [Anura project](https://github.com/anura-engine/anura/) and dependencies. I like to use `C:\projects`.
+Open a command prompt, change directory to your projects directory.
 
-_Note: box2d, lua, libvpx are optional, and not built by default._
+_Note: box2d, lua, libvpx are optional, and are not built by default._
 
 * cd /d c:\projects
 * git clone https://github.com/anura-engine/anura.git   
