@@ -5,8 +5,8 @@ Assumes the following are installed
  * git (I like to use [Git Extensions](https://gitextensions.github.io/).)
  * [mercurial](https://tortoisehg.bitbucket.io/)
  * [Microsoft Visual Studio 2019](https://visualstudio.microsoft.com/vs/features/cplusplus/)
-  * Community edition is good.
-  * Choose the installation options for Visual C++ and for building Windows Desktop Applications.
+   * Community edition is good.
+   * Choose the installation options for Visual C++ and for building Windows Desktop Applications.
  * [7-zip](https://sourceforge.net/projects/sevenzip/)
 
 Decide on a directory to put the [Anura project](https://github.com/anura-engine/anura/) and dependencies. I like to use `C:\projects`.
