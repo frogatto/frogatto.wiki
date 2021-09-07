@@ -39,8 +39,9 @@ Building SDL
   * Select Release|Win32 Configuration. 
   * Select all the projects within the solution by holding down Ctrl while clicking them, then right-click and choose Properties
   * Add the following to VC++ Directories|Include Directories: `..\..\SDL\include;..\..\..\SDL\include;`
-  * Add the following to VC++ Directories|Library Directories: `;..\..\SDL\VisualC\Win32\Release;`
-    * I had to specify my full path, `C:\Users\rober\source\repos\anura-engine\SDL\VisualC\Win32\Release;`, for this to work.
+  * Add the following to VC++ Directories|Library Directories: `;..\..\SDL\VisualC\Win32\Release;..\..\..\SDL\VisualC\Win32\Release;`
+    * Yes, it doesn't work if you don't include both. No, I don't know why.
+$(VC_IncludePath);$(WindowsSDK_IncludePath);..\..\SDL\include;..\..\..\SDL\include;
   * Hit Ctrl-Shift-B or Build|Build Solution
 * Select File|Open Project C:\Projects\SDL_mixer\VisualC\SDL_mixer.sln
   * Re-target SDK and Toolset if prompted to do so
