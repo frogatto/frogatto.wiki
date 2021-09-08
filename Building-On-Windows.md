@@ -175,7 +175,7 @@ Finally load the the anura project into the MSVC IDE: File|Open Project C:\Proje
 * Select the anura project within the solution, then right-click and choose Properties
   * Add the following to VC++ Directories|Library Directories: `;..\boost\lib;`
   * Add the following to VC++ Directories|Include Directories: `;..\..\..\SDL_mixer\include;..\..\..\SDL_ttf;..\..\..\SDL_image`
-  * Set the following as Debugging|Working Direcotry: $(ProjectDir)../../build-Win32
+  * Set the following as Debugging|Working Directory: $(ProjectDir)../../build-Win32
 * Hit F7 or Build|Build Solution
 
 You can clean the solution with the following script. (Run it in your build root, in my case, ~Anura/build-Win32, in WSL.)
