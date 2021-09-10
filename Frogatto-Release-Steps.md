@@ -19,13 +19,19 @@
 				- Files and modules can be included/excluded in `~anura\vs2013\anura\excluded_from_build_files.txt`.
 			- Zip up the build-Win32 folder, such that - again - there is a top-level folder called `modules`.
 		- Linux assets file, `anura-linux.zip`
-			- `cp -r Anura anura-linux`
-			- `cd anura-linux`
-			- Run the following script to clear out the cruft:
+			- In the folder with the Anura root directory in it, such that ./Anura/modules is the modules folder, run the following script:
 				```bash
+				echo Working...
+				rm -rf anura-linux
+				cp -r Anura anura-linux
+				cd anura-linux
+				strip anura
 				rm -rf .git/ modules/* build* src android MacOS vs2013 external imgui
+				cd ../
+				zip -r anura-linux anura-linux/*
+				echo -ne "\a"
 				```
-			- Compress as .zip, such that the modules folder is in the root-level of the zip file.
+			- Note that this script does not produced a cleaned modules folder, this is produced during the Windows build process instead.
 	- Wait for the "building depot" step to finish, usually about 1 minute.
 		- Commit with note, but DO NOT set as live build. 
 		
