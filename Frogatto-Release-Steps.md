@@ -2,7 +2,7 @@
 
 - Bump version number on Frogatto main screen.
 	- Set in ~/modules/frogatto/module.cfg.
-	- last was 0.18
+	- last was 0.20
 
 - Upload depots to Steam
 	- Upload: https://partner.steamgames.com/apps/depotuploads/865030
