@@ -21,6 +21,8 @@
 		- Linux assets file, `anura-linux.zip`
 			- In the folder with the Anura root directory in it, such that ./Anura/modules is the modules folder, run the following script:
 				```bash
+				which setopt > /dev/null && setopt +o nomatch
+				which setopt > /dev/null && setopt localoptions rmstarsilent
 				echo Working...
 				rm -rf anura-linux
 				cp -r Anura anura-linux
@@ -29,6 +31,7 @@
 				rm -rf .git/ modules/* build* src android MacOS vs2013 external imgui
 				cd ../
 				zip -r anura-linux anura-linux/*
+				rm -rf anura-linux
 				echo -ne "\a"
 				```
 			- Note that this script does not produced a cleaned modules folder, this is produced during the Windows build process instead.
