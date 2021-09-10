@@ -28,7 +28,7 @@
 				cp -r Anura anura-linux
 				cd anura-linux
 				strip anura
-				rm -rf .git/ modules/* build* src android MacOS vs2013 external imgui
+				rm -rf .git/ modules/* build* utils src android MacOS vs2013 external imgui
 				zip -r anura-linux.zip .
 				mv anura-linux.zip ../
 				cd ../
