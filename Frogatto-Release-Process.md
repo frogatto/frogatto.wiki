@@ -76,8 +76,16 @@
 					rm -rf modules/lib_dialog
 					rm -rf modules/tbs
 					rm -rf modules/citadel
-					cp ../master-config.cfg ./
-					cp -r ../music ./
+					rm -rf modules/elisa_ref
+					rm -rf MacOS
+					rm -rf vs2013
+					rm -rf build
+					rm -rf android
+					rm -rf imgui
+					rm -rf external
+					rm -rf src
+					rm -rf utils
+					rm Makefile*
 					rm modules/frogatto4
 					mv modules/frogatto modules/frogatto4
 				```
@@ -86,8 +94,10 @@
 		> cp -r Anura anura-linux
 		> cd anura-linux
 		- Run the above "clean" script, less the last line.
-		- Also `rm -r build* src android MacOS vs2013 external imgui modules/frogatto*`.
-		- Compress as .zip, such that the modules folder is in the root-level of the zip file.
+		- Also `rm -r build* modules/frogatto*`.
+		> mkdir sos
+		> for so in $(ldd anura | sed -rn "s/^.*?=>(.*?) \(.*?$/\1/p"); cp $so sos/
+		> Compress as .zip, such that the modules folder is in the root-level of the zip file.
 			
 - Upload:
 	The shortcut to the site is the following url.  Note that this is safe to be seen, publicly, because the only unique info here is just the steam id of our game, which is publicly available (i.e. any customer can literally see it on the game's store page). 
