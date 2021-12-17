@@ -27,4 +27,4 @@ You can type or paste text into this window. (Tap `enter` to run.) You can selec
 
 
 # Am I Allowed To Cheat?
-Hell yeah. Frogatto is a single-player, offline game. You own your copy, and it is yours, and thus you are largely free to do with it what you will as with anything else you own. This is especially useful if you get stuck somewhere, or need to teleport yourself half-way back into the game if you loose your save file or it gets corrupted. It's also a lot of fun!
+Hell yeah. Frogatto is a single-player, offline game. You own your copy, and it is yours, and thus you are largely free to do with it what you will as with anything else you own. This is especially useful if you get stuck somewhere, or need to teleport yourself half-way back into the game if you lose your save file or it gets corrupted. It's also a lot of fun!
