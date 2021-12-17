@@ -12,9 +12,13 @@ You can type or paste text into this window. (Tap `enter` to run.) You can selec
 
 # L33t C0dez
 
-`hax`: Become super powerful!
+`hax`: Become super powerful! (Adds all abilities, several upgrade items, and gives +3 hearts)
 
-`supes`: Frog of Steel
+`hax_mtm`: Become roughly what you'd get after mortimer's house (firebreath, map, and +1 heart piece)
+
+`supes`: Frog of Steel  (`hax`, `choppa`, and invincibility)
+
+`thor1`: Lose all of your superpowers.  Possibly also crash into an RV in Arizona, IDK.  (the reverse of supes)
 
 `choppa`: The art of flight.
 
