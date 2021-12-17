@@ -14,6 +14,8 @@ You can type or paste text into this window. (Tap `enter` to run.) You can selec
 
 `hax`: Become super powerful!
 
+`supes`: Frog of Steel
+
 `choppa`: The art of flight.
 
 `teleport('level-name.cfg')`: Go to a level in the game, any level. Level names can be found in subfolders in [~anura/modules/frogatto4/data/level](https://github.com/frogatto/frogatto/tree/master/data/level). (Only the name is needed, not the folder or anything.)
