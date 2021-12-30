@@ -127,7 +127,10 @@ properties: {
 	time_I_was_created: { type: "int", init: "level.cycle" },
 },
 ```
-The one gotcha with `init` is that you cannot rely on other non-built-in properties from within the same object, since these would be trying to look at them whilst you're halfways into creating them.  A frequent desire is also to pipe in initial values from a parent object; this can often fulfill the needs which one would have relied on such an init expression for.
+One gotcha with `init` is that you cannot rely on other non-built-in properties from within the same object, since these would be trying to look at them whilst you're halfways into creating them.  A frequent desire is also to pipe in initial values from a parent object; this can often fulfill the needs which one would have relied on such an init expression for.
+
+Another gotcha with `init` is that values set inside it will not be saved to disk in the editor.  Even if something is treated as a savable, mutable value, and is written into a level file, it will correctly load in, but it won't be written to the disk.  This is because although several things that can be expressed inside an `init` statement are something our engine can serialize to disk, there are several things it can't.  Furthermore, if it is actually a "dynamic expression" that depends on some surrounding condition in the level, we want the expression to remain dynamic.
+
 ```
 properties: {
 	my_value: { type: "int", dynamic_initialization: true },
