@@ -12,6 +12,10 @@
 
   * **--level `LEVEL_FILE`** - Starts the game on the specified level.  The `LEVEL_FILE` is a path to a file, relative to the `~~/data/levels/` directory.
 
+  * **--log-file=filename** - Log to a file.
+
+  * **--log-level=** - ?
+
   * **--module=modulename** - Frogatto's "Anura" engine is now a general 2d game-making system, and has an add-on system which lets us separate packs of game-data into folders; these folders can contain entire individual games (with all of their data, levels, art and sound collected together in one folder), or add-ons for other existing games (such as additional levels for frogatto).  We've applied this to frogatto itself, and turned it into a folder just like the others (in fact, the game uses this very option, set in the file `~/master-config.cfg` to indicate that it should launch frogatto when you launch the engine.  The value passed to this option is the name of a folder inside `~/modules/`.  Inside that folder there should be a file which automatically sets any other options (like screen size, what other modules it depends on, etc) for that given module, with the intention that a game made in our engine can be launched with just one option.
 
   * **--music, --no-music** - Enables/disables the background music.  This is a persistent value recorded in the preferences/settings file, and will continue its effect on subsequent launches unless the opposite setting is passed.
