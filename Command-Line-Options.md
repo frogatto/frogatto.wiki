@@ -14,7 +14,7 @@
 
   * **--log-file=filename** - Log to a file.
 
-  * **--log-level=** - ?
+  * **--log-level=** - One of verbose, debug, info, warn, error, or critical.
 
   * **--module=modulename** - Frogatto's "Anura" engine is now a general 2d game-making system, and has an add-on system which lets us separate packs of game-data into folders; these folders can contain entire individual games (with all of their data, levels, art and sound collected together in one folder), or add-ons for other existing games (such as additional levels for frogatto).  We've applied this to frogatto itself, and turned it into a folder just like the others (in fact, the game uses this very option, set in the file `~/master-config.cfg` to indicate that it should launch frogatto when you launch the engine.  The value passed to this option is the name of a folder inside `~/modules/`.  Inside that folder there should be a file which automatically sets any other options (like screen size, what other modules it depends on, etc) for that given module, with the intention that a game made in our engine can be launched with just one option.
 
