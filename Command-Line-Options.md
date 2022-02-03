@@ -28,8 +28,6 @@
 
   * **--sound, --no-sound** - Enables/disables sound entirely, including music.  This doesn't just mute the sound, but completely deactivates the sound-playing code, so audio files will not be loaded (This can save a great deal of ram if you're trying to run on a mobile device.)  This is a persistent value recorded in the preferences/settings file, and will continue its effect on subsequent launches unless the opposite setting is passed.
 
-  * **--widescreen** - Activates widescreen mode; rather than the default 800x600 (4:3) screen size, the game launches with a size of 1066x600 (16:9, with a slight rounding error).  The zoom factor stays the same, and the viewable area of the game world increases on the sides to show more content.
-
   * **--width "int"**, **--height "int"**  - Sets the game window to these dimensions, and stretches the graphics up (or down) to that size.
 
   * **--windowed** - Starts in windowed mode.
