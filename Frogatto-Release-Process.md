@@ -92,7 +92,7 @@
 		- Zip up the build-Win32 folder, such that - again - there is a top-level folder called `modules`.
 	- Linux assets file, `anura-linux.zip`:
 		```
-		> rsync -a --delete Anura anura-linux
+		> rsync -a --delete Anura/ anura-linux/
 		> cd anura-linux
 		- Run the above "clean" script, less the last line.
 		- Also `rm -r build* modules/frogatto*`.
