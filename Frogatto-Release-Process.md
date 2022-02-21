@@ -90,7 +90,8 @@
 					mv modules/frogatto modules/frogatto4
 				```
 		- Zip up the build-Win32 folder, such that - again - there is a top-level folder called `modules`.
-	- Linux assets file, `anura-linux.zip`
+	- Linux assets file, `anura-linux.zip`:
+		```
 		> cp -r Anura anura-linux
 		> cd anura-linux
 		- Run the above "clean" script, less the last line.
@@ -98,6 +99,7 @@
 		> mkdir sos
 		> for so in $(ldd anura | sed -rn "s/^.*?=>(.*?) \(.*?$/\1/p"); cp $so sos/
 		> Compress as .zip, such that the modules folder is in the root-level of the zip file.
+		```
 			
 - Upload:
 	The shortcut to the site is the following url.  Note that this is safe to be seen, publicly, because the only unique info here is just the steam id of our game, which is publicly available (i.e. any customer can literally see it on the game's store page). 
