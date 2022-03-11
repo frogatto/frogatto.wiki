@@ -126,3 +126,6 @@
 
 	
 - Restart steam to flush changes & check for updates.
+
+Notes to Integrate:
+Since we switched from just having modules/frogatto as a separate depot or whatever, we now just have a folder called "modules" which needs frogatto4, gui, icons, and lib_2d in it, instead of just frogatto4.
