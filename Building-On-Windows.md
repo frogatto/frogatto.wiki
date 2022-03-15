@@ -138,8 +138,13 @@ copy  SDL_mixer\*.h anura\external\include\SDL\
 ```
 **OR** in WSL
 ```bash
+#!/bin/bash
+set -euo pipefail
+IFS=$'\n\t'
+
 export ANURA_DIR=anura
-export BOOST_DIR=boost/boost_1_71_0
+export BOOST_DIR=boost_1_71_0
+export BOX2D_DIR=Box2D_v2.2.1
 rm -r $ANURA_DIR/external/lib/Win32/libboost* || true
 cp $BOOST_DIR/stage32-release-static/lib/*-x32-*.lib $ANURA_DIR/external/lib/Win32/
 
@@ -166,8 +171,8 @@ cp -r  SDL_ttf/*.h $ANURA_DIR/external/include/SDL/
 cp -r  SDL_image/*.h $ANURA_DIR/external/include/SDL/
 cp -r  SDL_mixer/include/*.h $ANURA_DIR/external/include/SDL/
 
-rm -rf $ANURA_DIR/vs2013/Box2D/Release/Win32/*
-cp -r Box2D_v2.2.1/Box2D_v2.2.1/Build/vs2010/bin/Release/* $ANURA_DIR/vs2013/Box2D/Release/Win32/
+rm -r $ANURA_DIR/vs2013/Box2D/Release/Win32/* || true
+cp -r $BOX2D_DIR/Build/vs2010/bin/Release/* $ANURA_DIR/vs2013/Box2D/Release/Win32/
 ```
 
 Finally load the the anura project into the MSVC IDE: File|Open Project C:\Projects\anura\vs2012\anura\anura.sln
