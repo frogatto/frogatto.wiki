@@ -16,6 +16,8 @@ Most of the controls are listed in the menus.  The big one that isn't is the con
 
 Several things global to a level are set by going to the *Edit -> Level Properties* menu item. Backgrounds, and music are two of these, as well as the next and previous levels, which are the ones you get to by walking off the right/left edges.
 
+Hold g to rotate objects, m to scale.
+
 
 ===Placing Tiles===
 The first tool we'll cover is the *tile rectangle* tool; partly because it's automatically selected for you when the editor starts up.  The tile rectangle tool lets you drag a rectangle on the game screen, and it will fill all the tiles inside that rectangle with the kind of tile you have selected.  If you click with the right mouse button instead of the left one, it will delete those tiles.
