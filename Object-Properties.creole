@@ -52,6 +52,7 @@ These properties are available on all objects.
 |is_human|s|rw|t/f|Is the object controllable by a player? Having more than one is_human object causes Frogatto to start an internet multiplayer game.||
 |is_standing|s|r|t/f|Is the object standing on anything?||
 |is_standing_ on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
+|is_shadow|b|r|t/f|If this is a shadow, it will render only on top of foreground level components. (Note that this is without regard to alpha of said components.) Its purpose is unknown, and its value is not exposed to FFL. {{https://user-images.githubusercontent.com/862627/160296046-9907482f-a542-4ae7-82c9-9b5a059f53b4.png|For example, if Frogatto was a shadow, and standing in front of an element which is half transparent, all of Frogatto would still draw.}}|
 |jumped_on_by|s|r|name|The name of the object that just landed on this one.||
 |label|s|rw| |An identifying string. Can be set in the editor.||
 |[[level|level]]||r|name|The current level. See it's page for a description of the variables in it.||
