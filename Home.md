@@ -28,7 +28,6 @@ Anura has its own pure-functional programming language called the **Frogatto For
 * **[Conditionals](Conditional-Code-Evaluation)** — if/else, switch, and other control-flow statements
 * **[Variables](How-to-make-Variables,-or-what-we-call-"Properties")** — a quick writeup on how to store data
 * **[Data Types](Data-Types)** — how variables, containers, and functions are expressed
-* **[FFL Type System](http://www.frogatto.com/forum/index.php?topic=533.0)** — How variable types work in FFL
 
 ###### Advanced FFL Topics
 * **[FFL Classes](Ffl-classes)** — Lightweight data structures which combine data and related functions

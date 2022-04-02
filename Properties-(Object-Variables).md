@@ -65,7 +65,7 @@ A property map can have the following keys. A sensible default for all these are
 * `persistent`: The value of the property is saved when you save the game.
 * `dynamic_initialization`: I'm not sure about this one. I think it defers the type-check of the variable until after the object is actually made and any setters have been run, eg in [[spawn|https://github.com/frogatto/frogatto/wiki/Object-Functions]]().
 
-For further reading, check out the [FFL Improvement Thread](http://www.frogatto.com/forum/index.php?topic=533.0) on the forums. It covers more topics than just properties, and is a great reference for modern FFL. For some more complex live examples, check [frogatto_playable.cfg](https://github.com/frogatto/frogatto/blob/master/data/objects/playable/frogatto_playable.cfg) and [camera_controller.cfg](https://github.com/frogatto/frogatto/blob/master/data/objects/effects/control/camera_controller.cfg). For a simple example, check the [ant_flying.cfg](https://github.com/frogatto/frogatto/blob/master/data/object_prototypes/enemies/ant_flying.cfg) prototype.
+For a simple example of an enemy, check the [owl.cfg](https://github.com/frogatto/frogatto/tree/master/data/objects/enemies/animals/owl.cfg) object.
 
 ## History
 Disclaimer: This either doesn't work any more, or should be treated like it won't work very soon. It is presented only as a historical curiosity, a quirk of language design.

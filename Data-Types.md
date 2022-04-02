@@ -171,7 +171,7 @@ In the first case, `fun`, we have some code which returns some [FormulaDataTypes
 
 Properties can be accessed by using the dot operator on an object. If we have the variable `obj` set to be some object with a property `prop`, we can simply access that object's property by saying `obj.prop`. It is important to remember that properties are executed in the context of the object calling them, so if we want to set a variable in the object where we defined the property and we are calling the property from another object, we need to use the syntax `set(me.variable, ...)` instead of just `set(variable, ...)`.
 
-Properties can also recurse. A property with an ALL_CAPS name is treated as a static constant by the engine. Properties can be typed, the details of which can be found at [[http://www.frogatto.com/forum/index.php?topic=533.0|http://www.frogatto.com/forum/index.php?topic=533.0]].
+Properties can also recurse. A property with an ALL_CAPS name is treated as a static constant by the engine. Properties can be typed, the details of which can be found on the [Data Types](Data-Types) page.
 
 
 ### Functions
