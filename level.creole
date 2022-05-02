@@ -1,7 +1,7 @@
 The {{{level}}} variable can be accessed anywhere, from any object. It returns a variety of values accessible via the dot operator. For example, to get a list of objects in the level, we might ask for {{{level.chars}}}. Here is a list of all the data in level:
 |//name//||//description//|
 |active_chars|r|A list of every active object in the level. An inactive object doesn't have (engine?) events fired on it and doesn't draw to screen.|
-|camera_position|rw|Returns list containing the upper-left corner x/y coordinates of the screen and the width/height of the screen. It may be set to a two-element list containing an x/y pair to instantly snap the camera to a position. Note that, unlike most variables, the value you set it to is different than the value it returns.|
+|camera_position|rw|Returns list containing the upper-left corner x/y coordinates of the screen and the width/height of the camera. It may be set to a two-element list containing an x/y pair to instantly snap the camera to a position. Note that, unlike most variables, the value you set it to is different than the value it returns. To get the screen size, use {{{window_size}}}.|
 |chars_immune_from_freeze|w|Deprecated. Pause and resume individual objects and the level instead. An object in this list will not have time frozen when level.time_freeze is set.|
 |chars|r|Contains a list of every object in the level. (History: The name 'chars' is a holdover from the earliest days of Anura, when we did not have custom objects at all.)|
 |cycle|rw|An integer value telling how many frames have passed since the level was loaded. If you've paused the level, you can increment this manually if you need to.|
@@ -23,6 +23,7 @@ The {{{level}}} variable can be accessed anywhere, from any object. It returns a
 |segment_width|r|The width, in world coordinates, of arcade mode level segments.|
 |suspended_level|rw|The victim of the most recently {{{suspend_level('level.cfg')}}} call. Effectively the top of a stack of levels. Reading this stops anura with an error if there is no suspended level.
 |time_freeze|rw|Deprecated. Pause and resume individual objects and the level instead. Setting this to a number greater than 1000 pauses objects not in the {{{chars_immune_from_freeze}}} list. Decrements by 1000 each frame if greater than 1000.|
+|window_size|r|The size, in level pixels, of the window. This is the same as {{{camera_position[2:3]}}} at a {{{zoom}}} of 1.|
 |zoom|rw|Target magnification for the current level. Will be tweened to, unlike setting {{{zoom_instant}}}. Default 1. Set to 2 for a double-sized level, and to 0.5 for a half-sized level. Note that objects' animations have a default scale of 2, which is why they appear pixelated by default.|
 |zoom_current|r|How zoomed in on the level the camera actually is. Default 1. Set to 2 for a double-sized level, and to 0.5 for a half-sized level. Note that objects' animations have a default scale of 2, which is why they appear pixelated by default.|
 |zoom_instant|rw|Target magnification for the current level. Will **not** be tweened to, unlike setting {{{zoom}}}. To get the current zoom of the level, read {{{zoom_current}}} - reading {{{zoom_instant}}} is the equivalent of reading {{{zoom}}}.|
