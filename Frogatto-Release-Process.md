@@ -66,7 +66,7 @@
 	
 	- Windows assets file, `anura-win.zip`
 		- Visual Studio
-			- Build Anura "Relase|Win-32"
+			- Build Anura "Relase|Win-64"
 			- Clean the solution with the following script. (Run it in your build root, in my case, ~Anura/build-Win32.)
 				```bash
 					rm -rf .git/
@@ -86,6 +86,7 @@
 					rm -rf external
 					rm -rf src
 					rm -rf utils
+					rm -rf windows
 					rm Makefile*
 					rm modules/frogatto4
 					mv modules/frogatto modules/frogatto4
