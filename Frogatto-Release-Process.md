@@ -71,6 +71,7 @@
 				```bash
 					rm -rf .git/
 					rm -rf modules/frogatto/.git/
+					rm -rf modules/frogatto4/.git/
 					rm -rf modules/Cube_Trains
 					rm -rf modules/elisa
 					rm -rf modules/lib_dialog
