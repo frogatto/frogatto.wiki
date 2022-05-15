@@ -1,6 +1,6 @@
 A start-to-finish guide for adding a new tileset to the game.
 
-###Visible elements inside frogatto are made of 3 different things:
+### Visible elements inside frogatto are made of 3 different things:
 - "Backgrounds" - Non-interactive images can be placed in background (or foreground) parallax layers; these are typically large images (256-512px) wide, and have fairly limited options for placement.
 - "Objects" - Objects are our most flexible in-game entity.  They can be any size, and can be placed anywhere you want.  They can also interact with the player in any way we want.
 - "Tiles" - Tiles are considerably less flexible than objects.  They can be placed only on a 16x16 grid, and their only form of interactivity is to be solid or not.  They exist in our engine for optimization reasons, and for convenience of placement/layout.  This convenience is mostly in the form of "autotiling", where the game automatically chooses the individual tile graphics for you, as you lay out a large section of a tile type, automatically placing edges pieces where they belong, and randomly picking interior pieces to fill in the center areas.
@@ -12,7 +12,7 @@ Tiles are represented in-game by a mnemonic; a 3-letter abbreviation for the til
 Tiles are coded by writing a tileset definition file, which lists all of the different arrangements/patterns which there are individual graphics to represent.  For example, if you have drawn an upper-right-corner edge tile, you will have a pattern corresponding to that in the tileset definition.  Because the list of potential edges for single tiles is a deterministic set about about 26 arrangements, we've made a pre-built arranagement for which you can run a perl-script to generate a full set of tile pattern definitions.
 
 
-###To create a tileset, you do the following:
+### To create a tileset, you do the following:
 1. Draw the tileset, and save the image in `~/images/`.   Most tilesets go in `~/images/tiles`.
 One formatting concern is worth pointing out; make sure the tileset image is a multiple of 16 pixels in dimension (outright being a power of 2 is probably a good idea for future-proofing).
 
@@ -123,7 +123,7 @@ To explain these tags in detail:
  * We then, using `(pattern_regex)->tileName`, give each individual tile a unique name.  These names can be anything - prior to using regular, sequential names, we often used names like `upleft` or `bottom_middle`.  As we used MTPs more and more, we moved up from our initial MTPs which were usually no more than 2x2, and when we moved to larger, 4x4 or bigger arrangements, sequential names made things more manageable.  Remember also - the tiles you choose to replace need not be in a contiguous block, and can be any underlying tile type (for example, an MTP could blend together two types of terrain).
  * Once these names are established, you then need a series of tags, given these names, denoting what goes in each replaced tile.  Prior to our "range" shorthand, every single, individual tile had to have its own listing here, and every single one had to repeat some of the same data.  Although ranges spare us from having to denote which image, and which graphical tile-location within the image gets displayed - which often makes it unnecessary to define most of these tiles at all, it's still useful to be able to specify individual properties which apply only to a specific tile for a set of multi-tiles.  For example, with these spikes, we give only the spikes down at the bottom the property of dealing damage.  **The property names inside these tiles are the same as within single-tile patterns.**
 
-###Final Notes:
+### Final Notes:
 Because STPs have a fairly small finite problem space, we've come up with a standard pattern for 16x16 tiles which handles every possible arrangement they can ever be in.  We've written a perl script which will automatically generate a definition file for these;  this is self-documented and is in the Anura repo at `~/make-tileset.pl`.
 
 Although we've been gradually coalescing on a moderately standard arrangement of multi-tile-patterns, we do not have a script to generate them, and coming up with a set of tiles which could account for all possible arrangements is entirely unfeasible, because the combinatorial space is enormous.  We've settled for something that nicely handles the most common arrangements.
