@@ -1,4 +1,3 @@
-#summary How to generate our tileset definitions.
 
 #### Introduction
 
