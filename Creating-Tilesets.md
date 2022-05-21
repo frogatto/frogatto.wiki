@@ -44,6 +44,8 @@ A single-tile pattern picks which graphic and solidity data will be applied to a
     		          .*   ,(pps)?,.*",
      		},
 
+(Note the lack of a comma at the end of the pattern string.)
+
 The valid parameters are:
 * `image` - This is relative to the images folder.
 * `tiles` - This is the YX position of the tile in the spritesheet, measured in units of individual tiles - **no, that's not a typo**, dave found it more convenient to measure y first, then x.  We use an unusual numerical base here to ensure we only need 2 characters, which is base-52; numbers 0-9, then a-z, then A-Z (though you might hit 52 first before Z).  As you will note in our above example there is not one, but several two-character pairs, separated by `|` characters.  These are a set of different possible tiles from which the game will randomly pick one - this allows you to make otherwise-repetitive areas (especially the solid-fill area on the interior of a tileset) look much more organic.
