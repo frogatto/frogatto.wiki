@@ -2,11 +2,12 @@
 ###### Querying Objects
 * `get_object(level, string label) -> object|null` — Returns the object that is present in the given level that has the given label, or null if it could not be found.
 * `get_object_or_die(level, string label) -> object` — Returns the object that is present in the given level that has the given label.  If it cannot find any such object, it will immediately assert the game.
-* `get_objects_at_point(x, y) -> [object]|null` — Returns all objects which intersect the specified x,y point, in absolute Level-coordinates.`
+* `get_objects_at_point(x, y) -> [object]|null` — Returns all objects which intersect the specified x,y point, in absolute Level-coordinates.
 
 ###### Instantiating Objects
 * `object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object` — constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
 * `object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object` — constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
+* `is_object(string type_id)` — returns `true` if you can construct this type_id with `object()`.
 
 ###### Adding and Removing Objects
 * `add_object(object)` — inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
