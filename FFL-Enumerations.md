@@ -40,3 +40,5 @@ Note that there is protection for mis-typing an enum. For instance,
     "
 
 This would trigger a strict-mode error since we are comparing an expression of type `enum{walk,run,jump}` to an expression of type `enum{jmp}` and completely disjoint enums are considered incompatible with each other.
+
+Enums can be converted into strings via `enum_to_string(enum)`.
