@@ -1,6 +1,8 @@
 Anura Windows Build Instructions
 ================================
 
+Update: See https://github.com/anura-engine/anura/tree/trunk/windows. Ignore below.
+
 Assumes the following are installed 
  * git (I like to use [Git Extensions](https://gitextensions.github.io/).)
  * [mercurial](https://tortoisehg.bitbucket.io/)
