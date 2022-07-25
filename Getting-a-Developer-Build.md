@@ -27,7 +27,7 @@ This should start up Argentum Age (but without the update process). This is runn
 
 You can try to run Frogatto with,
 
-`anura --module=frogatto`
+`anura --module=frogatto4`
 
 But at this point we expect that to fail complaining it can't find Frogatto. So, let's get Frogatto.
 
@@ -38,7 +38,7 @@ Go to the `modules` folder below the `citadel\dlc\anura_windows` folder and clon
 
 Go one folder up, back to `citadel\dlc\anura_windows` (or platform equivalent) folder and run,
 
-`anura`
+`anura --module=frogatto4`
 
 Frogatto should now start.
 
