@@ -5,7 +5,7 @@ The canonical list of properties may be found at https://github.com/anura-engine
 == General Properties ==
 This is a table of values available to a custom_obj in the Anura engine.
 === Table Keys ===
-property name, t=type, p=permissions, units as above, long description, v=verification status; t=verified true, v = verification requested, ?=murky, or x=false.
+property name, t=type, p=permissions, units as above, long description, v=verification status; t=verified true, v=verification requested, ?=murky, or x=false.
 === Table ===
 These properties are available on all objects.
 |property|t|p|units|purpose|v|
@@ -25,6 +25,7 @@ These properties are available on all objects.
 |back|i|r|px|Returns the {{{x}}} position value. Duplicates {{{front}}}.||
 |blue|i|rw|0-255|How strongly the blue color channel (of RGB) is drawn for the object.||
 |clip_area|l|rw|xywh|A list containing x, y, width, and height for the rectangle inside which to draw the object. In level coordinates.||
+|clip_area_absolute|b|rw||Unknown. Please document this if you figure it out, might have something to do with {{{use_absolute_coordinates}}}?|?|
 |consts| |r| |A non-variable container. Set in an object's [vars] tag in it's .cfg file. Accessible via the dot operator, such as in {{{vars.value}}}.||
 |custom_draw|w|list|[decimal…, Point2d…]|Setting custom_draw distorts the object's image on screen. It is set to a list containing at least four decimal offsets and a similar number of points. The initial offsets, such as {{{0,1,2,3}}}, specify a place on the edge of the square image. 0 is the upper-left corner, 1 is the upper-right, and so on. Each offset has a point paired with it. The points are a standard Point2d, or {{{[x,y]}}}, and specify a warp factor to apply to the image. For example, the basic does-nothing value for custom_draw is {{{set(custom_draw, [0.0, 1.0, 2.0, 3.0, [0,0], [0,0], [0,0], [0,0]])}}}. This sets all four corners of the image to no offset.|v|
 |cycle|i|r|ticks|The number of frames the object has existed. The game adds 50 cycles per second.||
