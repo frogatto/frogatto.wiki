@@ -13,7 +13,8 @@ Backgrounds are defined in the `~/data/backgrounds/` folder of your module.  The
 * `bottom: "RRGGBB"` and `top` are hexadecimal color values.  If you simply set them to the same value, they result in a single flat color being applied to the furthest backdrop of your level.  If you combine them with the `height` value, then they split the backdrop color for your level into two halves an upper half, and a lower half.  We used to use this on e.g. frogatto's seaside background to provide a bright-blue flat color in the "sky area" above, and a dark blue for the "underwater area" below, stretching on forever.  However, there's a major caveat at the moment which is the reason we don't use this in frogatto:  the "height" value does not play well with adjusting the level zoom.  This is a known bug which would need to be fixed if you intend to use this in your module.
 * `top` a hexadecimal color value; see `bottom`.
 * `height` an integer value corresponding to level coords, denotes where the top and bottom background colors meet.  See `bottom`'s description for more info.
-* `width` how wide, in level coords, the background is drawn.
+* `width` This is a legacy value that now does nothing.  Originally, it was "how wide, in level coords, the background is drawn." — it's been removed in version 4.
+
 
 ### Layer Values
 Layers are drawn in order from top-to-bottom;  the topmost layers go further "back" in the image, and layers below them are drawn in front of them.
