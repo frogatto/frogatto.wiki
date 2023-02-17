@@ -1,3 +1,13 @@
+# This is a legacy document, and you should look at this, instead:
+https://github.com/anura-engine/anura/blob/trunk/MacOS/README.md
+
+
+
+***
+
+# Legacy document follows:
+
+
 (Current as of 10.11 "El Capitan")
 
 Assumes unix knowledge, does **not** assume knowledge of mac programming esoterica.
