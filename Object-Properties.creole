@@ -17,15 +17,15 @@ These properties are available on all objects.
 |active|b|r||Is the object active? An inactive object is "paused"; it is neither drawn nor has its events processed.|t|
 |alpha|i|rw|0-255|The opacity of the object, where 0 is transparent, and 255 opaque.|t|
 |always_active|b|||Determines whether the object should ever deactivate, to save processing time? An object with always_active set to true will always appear in the level.active_chars list. We use this variable for some important, short-lived objects such as projectile shots, and for some objects whose active_rect is very hard to determine.|t|
-|animation|s|rw|name|What animation the object is currently in. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
 |animation_obj|m|r|current animation|A map containing key/values for the current animation. For example, {{{animation_obj.duration}}} gives the duration a frame is displayed for in the current animation being played.||
+|animation|s|rw|name|What animation the object is currently in. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
 |arg|m|r||A map containing event-specific values. For example; in the mouse_down event, arg has mouse_x and mouse_y. Do not store this object or pass it to a function; it's special that way.||
 |attached_objects|l|rw|objects|A list containing strings that name any objects attached to this one.||
 |available_animations|l|r|list|A list containing all the animation names available to the object.||
 |back|i|r|px|Returns the {{{x}}} position value. Duplicates {{{front}}}.||
 |blue|i|rw|0-255|How strongly the blue color channel (of RGB) is drawn for the object.||
-|clip_area|l|rw|xywh|A list containing x, y, width, and height for the rectangle inside which to draw the object. In level coordinates.||
 |clip_area_absolute|b|rw||Unknown. Please document this if you figure it out, might have something to do with {{{use_absolute_coordinates}}}?|?|
+|clip_area|l|rw|xywh|A list containing x, y, width, and height for the rectangle inside which to draw the object. In level coordinates.||
 |consts| |r| |A non-variable container. Set in an object's [vars] tag in it's .cfg file. Accessible via the dot operator, such as in {{{vars.value}}}.||
 |custom_draw|w|list|[decimal…, Point2d…]|Setting custom_draw distorts the object's image on screen. It is set to a list containing at least four decimal offsets and a similar number of points. The initial offsets, such as {{{0,1,2,3}}}, specify a place on the edge of the square image. 0 is the upper-left corner, 1 is the upper-right, and so on. Each offset has a point paired with it. The points are a standard Point2d, or {{{[x,y]}}}, and specify a warp factor to apply to the image. For example, the basic does-nothing value for custom_draw is {{{set(custom_draw, [0.0, 1.0, 2.0, 3.0, [0,0], [0,0], [0,0], [0,0]])}}}. This sets all four corners of the image to no offset.|v|
 |cycle|i|r|ticks|The number of frames the object has existed. The game adds 50 cycles per second.||
@@ -37,12 +37,16 @@ These properties are available on all objects.
 |driver|o|rw| |The object that is driving the current object.|?|
 |event_handlers|t|rw|string|A container for event handlers. To retrieve or set an event's FFL, you ask for it by {{{event_handlers.event}}}. For example, to set your object's on_process to print 'hi' every frame, you would say {{{set(event_handlers.process, q~debug('hi')~)}}}. (Remember, {{{q}}} is the quote operator.)||
 |facing|s|rw|{{{-1,1}}}|An object can face either left or right.||
+|feet_width|i|?|px|feet|Set as a positive integer to enlarge the foot "area". This may make it easier to land on platforms, stand on buttons, etc.||
+|feet_x|i|?|px|feet|Sprite-local horizontal foot location. Defaults to mid_x.||
+|feet_y|i|?|px|feet|Sprite-local vertical foot location. Defaults to bottom of sprite.||
 |fragment_shaders| | | |define OpenGL shaders and then have objects use those shaders when drawn|?|
 |friction|i|r|  |Values greater than zero will decay an object's velocity, whether standing, or in the air.|?|
 |front|i|r|px|Returns the {{{x}}} position value. Duplicates {{{back}}}.||
 |goes_inactive_only_ when_standing|?|?|?|Set an object to never deactivate when in the air.|v|
 |green|i|rw|0-255|How strongly the green color channel (of RGB) is drawn for the object.||
 |group|i| | |The numeric group that the object is a member of; typically assigned in the editor.  All members of a group activate/pause at once, the use of this is typically to make puzzles that require timing and are made from multiple objects, stay in sync.||
+|has_feet|b|rw|px|Enable the "feet" subsystem. This allows things to stand on other things. On by default. If using `--show-hitboxes`, feet show up as a dot.||
 |hit_by|s|r|name|What object has collided with this object?||
 |hitpoints|i|rw|hp|How much health remains for the object. A value of less than or equal to 0 causes death.||
 |img_h|i|r|pixels|How high is the object's image?||
@@ -51,9 +55,9 @@ These properties are available on all objects.
 |img_w|i|r|pixels|How wide is the object's image?||
 |invincible|s|rw|t/f|Can be set to 'true' or 'false'. When true, the object does not take damage or react to a damaging event.||
 |is_human|s|rw|t/f|Is the object controllable by a player? Having more than one is_human object causes Frogatto to start an internet multiplayer game.||
-|is_standing|s|r|t/f|Is the object standing on anything?||
-|is_standing_ on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
 |is_shadow|b|r|t/f|If this is a shadow, it will render only on top of foreground level components. (Note that this is without regard to alpha of said components.) Its purpose is unknown, and its value is not exposed to FFL. {{https://user-images.githubusercontent.com/862627/160296046-9907482f-a542-4ae7-82c9-9b5a059f53b4.png|For example, if Frogatto was a shadow, and standing in front of an element which is half transparent, all of Frogatto would still draw.}}|
+|is_standing_ on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
+|is_standing|s|r|t/f|Is the object standing on anything?||
 |jumped_on_by|s|r|name|The name of the object that just landed on this one.||
 |label|s|rw| |An identifying string. Can be set in the editor.||
 |[[level|level]]||r|name|The current level. See it's page for a description of the variables in it.||
@@ -62,11 +66,8 @@ These properties are available on all objects.
 |midpoint_x|i|rw|pixels|The horizontal component of the centre of the object, in global coordinates.||
 |midpoint_y|i|rw|pixels|The vertical component of the centre of the object, in global coordinates.||
 |near_cliff_edge|s|r|t/f|Is the object near a cliff edge?||
-|paused|b|rw||True if the object is frozen in time. A paused object doesn't do anything on it's own. (It's properties can still be accessed and called by other objects, however.)||
-|solid_area|l|rw|pixels|Sets the bit of the object that is solid. A list in the form of [x1,y1,x2,y2], such as {{{ant.cfg}}}'s {{{solid_area: [6,10,19,25]}}}.||
-|solid_mid_x|i|rw|pixels|Object midpoint, based on solidity data.||
-|solid_mid_y|i|rw|pixels|See solid_mid_x.||
 |parent|o|rw|custom_obj|The parent of the object. Enables relative_x/y. You should read [[Relative Positioning|Relative Positioning]] now, because this mechanism is not intuitive.||
+|paused|b|rw||True if the object is frozen in time. A paused object doesn't do anything on it's own. (It's properties can still be accessed and called by other objects, however.)||
 |red|i|rw|0-255|How strongly the red color channel (of RGB) is drawn for the object.||
 |registry| |rw| |A permanent variable container. Values stored in here are saved across sessions and across save games.|v|
 |relative_x|i|rw|coordinates|If parent is set, this object's relative horizontal position to it's parent.||
@@ -78,26 +79,29 @@ These properties are available on all objects.
 |schedule_speed|i|w|steps|Controls how many frames to tween between each point set in x_schedule and y_schedule.|v|
 |shader|s|w|OpenGL shader|Specify an OpenGL shader to use. See [[this commit|https://github.com/frogatto/frogatto/commit/d9d130c2d4a579664acf9ede7b23cab14e48a04d]] for an example.|?|
 |slope_standing_on|i|r|degrees|The terrain slope the object is standing on, in degrees.||
+|solid_area|l|rw|pixels|Sets the bit of the object that is solid. A list in the form of [x1,y1,x2,y2], such as {{{ant.cfg}}}'s {{{solid_area: [6,10,19,25]}}}.||
 |solid_dimensions_in|l|rw|string list|An object can be in many "solid" dimensions. It collides with objects in similar dimensions. A ~ means it only listens on the plane, it does not project itself on the plain.|?|
+|solid_mid_x|i|rw|pixels|Object midpoint, based on solidity data.||
+|solid_mid_y|i|rw|pixels|See solid_mid_x.||
 |solid_rect|l|w|px|The area of an object that is it's sacred own. No other object can occupy this spot.||
 |sound_volume|i|rw|percentage|How loud should the sound from this object be?||
 |spawned_children| | |custom_obj list|A list of objects that have been spawned by the current object. Details unknown.||
 |springiness|i|rw|percentage|How high things bounce off the current object.||
 |standing_on|o|r| |Returns the name of the thing the current object is standing on.||
-|stood_on|s|r|t/f|Is the object being stood on?||
 |stood_on_by|o|r| |The name of the thing that is standing on the current object.||
+|stood_on|s|r|t/f|Is the object being stood on?||
 |tags| | | | |?|
-|time_in_animation|i|r|ticks|How many cycles the object is into the current animation.||
 |time_in_ animation_delta|i|rw|ticks|How fast the animation advances. eg, 0 would pause the animation, 1 is the default of playing back one frame per cycle, and a value of 2 would result in double-speed animations. This has no effect on the logic going on inside the object except to change the timing of frame-triggered events. ||
+|time_in_animation|i|r|ticks|How many cycles the object is into the current animation.||
 |timer_frequency|i|?|ticks|How often {{{on_timer}}} is fired. {{{on_process}}} behaves like {{{on_timer}}} with a {{{timer_frequency}}} of {{{1}}}.||
 |tmp| |rw| |A temporary variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(tmp.variable, 10). These values are _not_ saved.|v|
-|traction|i|r|1000 = 100%|How strongly an object is able to accelerate itself in the x direction (does not affect y) when its feet are touching ground.  Internally, it reduces or increases accel_x proportionally; a value of 500 will reduce an object's acceleration by half.  (Note: {{{traction_in_air}}} and {{{traction_in_water}}} could reasonably be replaced by boolean flags, since any objects that travel between mediums generally change their type upon entering a new medium, which could provide a different numerical value if necessary.) Defaults to 1000 if not specified.||
 |traction_in_air|i|r|1000 = 100%|Like {{{traction}}}, but affects an object regardless of whether its feet are touching the ground.  Separate from traction, because fliers should always be able to propel themselves anywhere, but walkers should only be able to propel themselves on land.  Not cumulative with {{{traction.}}}||
 |traction_in_water|i|r|1000 = 100%|Like {{{traction}}}, but affects an object only when underwater.  Separate from {{{traction_in_air}}} because swimmers can propel themselves whilst their feet aren't touching the ground, but can only do so if underwater.  Not cumulative with {{{traction.}}}||
+|traction|i|r|1000 = 100%|How strongly an object is able to accelerate itself in the x direction (does not affect y) when its feet are touching ground.  Internally, it reduces or increases accel_x proportionally; a value of 500 will reduce an object's acceleration by half.  (Note: {{{traction_in_air}}} and {{{traction_in_water}}} could reasonably be replaced by boolean flags, since any objects that travel between mediums generally change their type upon entering a new medium, which could provide a different numerical value if necessary.) Defaults to 1000 if not specified.||
 |type|s|r| |'Type' is what the object is. black_ant is a type, as is frogatto_playable.|v|
 |underwater|s|r|t/f|Returns true if the object is in water.||
-|up|i|r|{{{-1,1}}}|Returns the negative value of {{{down}}}, which returns the value of {{{upside_down}}}.|?|
 |upside_down|i|rw|{{{-1,1}}}|Objects flagged with this will automatically have their graphics vertically flipped; the person scripting the object is expected to query this value to change the physics.  Because this value is just positive/negative, it's often directly useful in making that change, since multiplying vertical velocities (or quantities in general) by it correctly flips them.||
+|up|i|r|{{{-1,1}}}|Returns the negative value of {{{down}}}, which returns the value of {{{upside_down}}}.|?|
 |variations|l|rw| |A list of modes for the object.  Variations contain a series of "overrides" for existing animations and event handlers, and can be used to "as a group", change how the object looks, and how it acts, to different sets of behavior.  This is used, for example, to make frogatto's powerups and fat state easy to switch between.||
 |vars| |rw| |A variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(vars.variable, 10). These values are saved.||
 |velocity_x|i|rw|cpx/frame|The horizontal velocity, a positive value being right and negative being left.|?|
