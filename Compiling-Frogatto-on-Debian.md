@@ -1,5 +1,25 @@
 These instructions will install the tools you need to compile and run Frogatto on Debian 8 (Jesse).  Debian was installed with the following tools: Debian desktop, MATE, print server, ssh server, standard system utilities. Your selections may be viewed and updated by running `tasksel`.
 
+## Update for 2023-06-04
+
+These instructions are still somewhat good, but we've switched to vcpkg for dep resolution to work around [issue 586](https://github.com/frogatto/frogatto/issues/586), "text corruption on Linux". I don't quite have a good handle on what system packages are needed now, but generally the install process should go something like this:
+
+Somewhere convenient, [install vcpkg](https://vcpkg.io/en/getting-started.html). In a nutshell:
+```bash
+sudo apt install git autoconf autoconf-archive bison gperf
+sudo apt install build-essential libx11-dev libxft-dev libxext-dev
+git clone https://github.com/Microsoft/vcpkg.git
+vcpkg/bootstrap.sh
+```
+Add the vcpkg binary to you PATH or use an absolute path or something. Then in the Anura base directory, run:
+```
+vpckg install
+make -j`nproc`
+./anura
+```
+
+When you find where this is incorrect, please update this wiki page to show the right way.
+
 ## Installing Tools
 
 The first task is to enable non-free software on Debian. To view current software sources, run `cat /etc/apt/sources.list`. The sources.list should have contrib and non-free enabled like this:
