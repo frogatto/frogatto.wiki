@@ -65,33 +65,12 @@
 			
 	
 	- Windows assets file, `anura-win.zip`
-		- Visual Studio
-			- Build Anura "Relase|Win-64"
-			- Clean the solution with the following script. (Run it in your build root, in my case, ~Anura/build-Win32.)
-				```bash
-					rm -rf .git/
-					rm -rf modules/frogatto/.git/
-					rm -rf modules/frogatto4/.git/
-					rm -rf modules/Cube_Trains
-					rm -rf modules/elisa
-					rm -rf modules/lib_dialog
-					rm -rf modules/tbs
-					rm -rf modules/citadel
-					rm -rf modules/elisa_ref
-					rm -rf MacOS
-					rm -rf vs2013
-					rm -rf build
-					rm -rf android
-					rm -rf imgui
-					rm -rf external
-					rm -rf src
-					rm -rf utils
-					rm -rf windows
-					rm Makefile*
-					rm modules/frogatto4
-					mv modules/frogatto modules/frogatto4
-				```
-		- Zip up the build-Win32 folder, such that - again - there is a top-level folder called `modules`.
+		- In Visual Studio, build Anura in Release mode. (ctrl-shift-b).
+		- Zip up the contents of the `~\windows\x64-Release` folder, less the modules folder in it, such that there is a file in the top level of the .zip called `anura`.
+				<a href=https://github.com/frogatto/frogatto/assets/862627/fc813fd1-207b-4a28-af44-39d5c7d4bf6f style="cursor: zoom-in;"><img height=400 src="https://github.com/frogatto/frogatto/assets/862627/fc813fd1-207b-4a28-af44-39d5c7d4bf6f"></a>
+
+
+
 	- Linux assets file, `anura-linux.zip`:
 		```
 		> rsync -a --delete Anura/ anura-linux/
