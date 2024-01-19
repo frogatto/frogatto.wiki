@@ -1,0 +1,3 @@
+* `hide_window()` — Makes the main window go away. Note that there is no way to *restore* the window right now - if your script does not call `quit_to_desktop()` or `update_and_restart()`, you cannot restore the game window. You will have to kill it from your OS.
+* `quit_to_desktop()` — Cleanly shuts the game down. Useful for automated testing or an FFL-based pause menu.
+* `update_and_restart()` — Updates the engine with a new version from ArgentLark.com... which no longer exists. Obsoleted by Steam.
