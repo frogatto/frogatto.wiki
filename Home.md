@@ -1,4 +1,5 @@
-![Frogatto Banner Image](http://frogatto.github.io/frogatto/images/wiki-banner.png)
+![](http://frogatto.github.io/frogatto/images/wiki-banner.png)
+
 This wiki provides documentation for the latest, in-development version of Frogatto. (For the old 1.3 release which is currently floating around the net, rewind this wiki repo to 2012 using Git.) If you are looking for the latest stable release, Discord, and news, please visit **<http://www.frogatto.com/>**. Enjoy the game!
 
 **[SEARCH ALL DOCUMENTATION](https://www.google.com/cse/publicurl?cx=000115727618772711016:hkzy3hz60xc)**
@@ -11,7 +12,7 @@ This wiki provides documentation for the latest, in-development version of Froga
 Frogatto is built on an engine called [Anura](https://github.com/anura-engine/anura), which provides its own markup language, **FSON**, its own logic language, **FFL**, and comes with its own graphical level-editor.  It even comes with a lightweight, built-in code editor (accessible from inside the level editor).
 
 ## For Translators
-We use [`gettext`](https://www.gnu.org/software/gettext/manual/html_node/Overview.html) for [translating Frogatto]. If you'd like to help get the game into your language, swing by the [#translations channel on our Discord](https://discord.gg/fzN9c5zncA) and get in touch! See the [translating Frogatto] wiki page here for the technical details of how we do it.
+If you'd like to help get the game into your language, swing by the [#translations channel on our Discord](https://discord.gg/fzN9c5zncA) and get in touch! See the [[translating Frogatto]] wiki page here for the technical details of how we do it. We appreciate any help we can get! ♥
 
 ### Getting a Dev Build
 The easiest way to get a dev build is to [follow this tutorial](Getting-a-Developer-Build); you'll get a copy of the engine which auto-updates itself.  
