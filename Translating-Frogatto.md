@@ -24,7 +24,18 @@ To submit your changes, you can work through Github to submit a pull request or 
 
 ## Programmer's Guide
 
-The system we use for [[translating Frogatto]] is called [`gettext`](https://www.gnu.org/software/gettext/manual/html_node/Overview.html). The way it works for us is that Anura, our engine, reads the various `.po` files in the module `locale/` folder. It uses these as a dictionary to look up the translatable `~curly strings~` in the source `.cfg` files, or `_("quoted strings")` in Anura's `.cpp` files. Plain `"Quoted strings"`, single or double, are not translated.
+The system we use for [[translating Frogatto]] is called [`gettext`](https://www.gnu.org/software/gettext/manual/html_node/Overview.html). 
+ Gettext works via a series of steps — ultimately resulting in a set of mappings from "an original english line of text" to "a line of text in the desired language".
+
+* First, a step in our build process (`po/Makefile`) triggers a script that we wrote, called `msgmerge`, which scans through our engine and our game, seeking out "translatable strings".  Not all strings are meant to be translated — many strings are internal values the player never sees directly; it's only the stuff that appears on-screen that we want to have translated between languages.  We indicate which is which, inside the game, by using a different delineation — normally most programming languages (whether C++ for our engine, or FFL for our game module) use quote marks, like so: `"Quoted strings"` or `'Quoted strings'`.  In order to indicate that a string is a special one we specifically want translated, we instead use `~curly strings~` for the FFL files in the game module's `.cfg` files, or `_("quoted strings")` in the Anura engine's `.cpp` files.
+
+* This script creates or updates a series of `.po` files in the game module (frogatto's) `locale/` folder.   These `.po` files contain a set of matched pairs; the original string, and what we want the translation to be.
+
+* The aforementioned [Poedit](https://poedit.net/) is a website app you can use to open and edit these files with a GUI.
+
+* Upon launching the game, the engine will intake these files, and use the replacement translated strings in place of the original english strings.
+
+### Details:
 
 To generate the `.po` files, and the `.pot` file they depend on, we have a Makefile in the [`po/`](https://github.com/frogatto/frogatto/tree/master/po) folder. On a Linux with `make`, `gettext` and `python3` installed; you run `make update-pot` and then `make update-po` to update the translation files. This pulls out the translatable strings with a regex in [`utils/make-pot.sh`](https://github.com/frogatto/frogatto/blob/master/utils/make-pot.sh).
 
