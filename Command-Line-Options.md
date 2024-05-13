@@ -62,6 +62,8 @@
 
 ## Developer Options
 
+  * **--profile** - displays a "flame graph" profile onscreen which can be drilled into via mouse clicks, to diagnose which code is consuming large amounts of CPU time.   More about this here:  https://github.com/frogatto/frogatto/wiki/Profiling
+
   * **--benchmarks** - runs all the game's benchmarks (intended to measure the speed of certain low-level functions), prints the results to the console, and then immediately exits the program.   Generally only useful if you're actually hacking on the engine to optimize the speed of these.
 
   * **--benchmarks=name** - runs just the named benchmark, rather than all of them.
