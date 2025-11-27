@@ -47,11 +47,11 @@ Installing ccache (`doas apk add ccache`) will speed up future builds, but is no
 
 To compile Frogatto, in your `anura` folder, run
 
-	`cmake buildsystem/linux-dynamic --preset=Debug`
-	`cmake --build buildsystem/linux-dynamic/build/Debug`
+	cmake buildsystem/linux-dynamic --preset=Debug
+	cmake --build buildsystem/linux-dynamic/build/Debug
 
 To make faster, you can add `--parallel "$(getconf _NPROCESSORS_ONLN)"` to the `cmake --build` command which will use all available cores.
 
 To run Frogatto:
 
-	`./buildsystem/linux-dynamic/build/Debug/anura` from the `anura` folder.
+`./buildsystem/linux-dynamic/build/Debug/anura` from the `anura` folder.
