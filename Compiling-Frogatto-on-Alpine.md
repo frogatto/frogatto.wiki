@@ -25,16 +25,17 @@ This will take a while, the frogatto repo is quite large.
 	doas apk add build-base \
 	sdl2-dev \
 	freetype-dev \
-	boost1.80-dev \
+	boost-dev \
 	glm-dev \
 	sdl2_image-dev \
+	sdl2_mixer-dev \
 	sdl2_ttf-dev \
 	glew-dev \
 	libvorbis-dev \
 	libogg-dev \
 	cairo-dev \
 
-A standalone version of libexecinfo needs to be installed from https://github.com/ronchaine/libexecinfo:
+In alpine v3.17 a standalone version of libexecinfo needs to be installed from https://github.com/ronchaine/libexecinfo. With alpine v3.22 this was no longer required.
 
 	git clone https://github.com/ronchaine/libexecinfo
 	cd libexecinfo
@@ -46,10 +47,11 @@ Installing ccache (`doas apk add ccache`) will speed up future builds, but is no
 
 To compile Frogatto, in your `anura` folder, run
 
-	make
+	`cmake buildsystem/linux-dynamic --preset=Debug`
+	`cmake --build buildsystem/linux-dynamic/build/Debug`
 
-To make faster, you can use `make -j2`, where 2 is the number of cores you have.
+To make faster, you can add `--parallel "$(getconf _NPROCESSORS_ONLN)"` to the `cmake --build` command which will use all available cores.
 
 To run Frogatto:
 
-	./anura
+	`./buildsystem/linux-dynamic/build/Debug/anura` from the `anura` folder.
