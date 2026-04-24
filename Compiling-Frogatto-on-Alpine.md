@@ -34,12 +34,15 @@ This will take a while, the frogatto repo is quite large.
 	libvorbis-dev \
 	libogg-dev \
 	cairo-dev \
+	cmake
 
 In alpine v3.17 a standalone version of libexecinfo needs to be installed from https://github.com/ronchaine/libexecinfo. With alpine v3.22 this was no longer required.
 
 	git clone https://github.com/ronchaine/libexecinfo
 	cd libexecinfo
 	doas make install
+
+**Update for Alpine v3.23 and v5 anura code:** I also needed to install `ccache` was required to prevent exiting with a `make[2]: /usr/bin/ccache: No such file or directory` error.
 
 Installing ccache (`doas apk add ccache`) will speed up future builds, but is not required.
 
