@@ -1,1 +1,1 @@
-Moved to [Compiling Frogatto on Linux](../wiki/Compiling-Frogatto-on-Linux).
+Moved to [Compiling Frogatto on Linux](./Compiling-Frogatto-on-Linux).
